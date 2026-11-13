@@ -9,7 +9,7 @@ export const AccoladesSectionV4: React.FC = () => {
   return (
     <section
       id="accolades-v4"
-      className="relative w-full min-h-screen snap-start flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none"
+      className="relative w-full min-h-full snap-start flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none"
     >
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 right-1/4 w-80 h-80 bg-teal-500/10 rounded-full blur-[160px] pointer-events-none" />

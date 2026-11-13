@@ -94,7 +94,7 @@ const Starfield = () => {
 
 export const GlobalStardustCanvas: React.FC = () => {
   return (
-    <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+    <div className="absolute inset-0 w-full h-full pointer-events-none z-[-1] overflow-hidden">
       {/* Background ambient aubergine gradient layers with lightened central radial depth */}
       <div className="absolute inset-0 bg-[#07020d]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(98,34,165,0.32)_0%,rgba(55,18,95,0.2)_40%,transparent_75%)] pointer-events-none" />

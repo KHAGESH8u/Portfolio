@@ -7,7 +7,7 @@ export const AboutSectionV6: React.FC = () => {
   const statIcons = [Crown, Landmark, Feather, Sparkles];
 
   return (
-    <section id="about-v6" className="relative w-full min-h-screen snap-start flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none">
+    <section id="about-v6" className="relative w-full min-h-full snap-start flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none">
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-10 w-96 h-96 bg-emerald-950/20 rounded-full blur-[150px] pointer-events-none" />
 

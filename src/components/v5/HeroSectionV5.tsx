@@ -7,7 +7,7 @@ export const HeroSectionV5: React.FC = () => {
   return (
     <section
       id="hero-v5"
-      className="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-32 pb-20 pointer-events-none"
+      className="relative w-full min-h-full flex items-center justify-center overflow-hidden pt-32 pb-20 pointer-events-none"
     >
       {/* Royal aubergine & antique gold ambient illumination */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[850px] bg-[radial-gradient(circle_at_center,rgba(126,34,206,0.2)_0%,rgba(88,28,135,0.14)_40%,transparent_70%)] rounded-full blur-3xl pointer-events-none" />

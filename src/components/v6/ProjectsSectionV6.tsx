@@ -4,7 +4,7 @@ import { PROJECTS_DATA } from '../../data/portfolioData';
 
 export const ProjectsSectionV6: React.FC = () => {
   return (
-    <section id="projects-v6" className="relative w-full min-h-screen snap-start flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none">
+    <section id="projects-v6" className="relative w-full min-h-full snap-start flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none">
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 right-10 w-96 h-96 bg-emerald-950/20 rounded-full blur-[170px] pointer-events-none" />
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-teal-950/20 rounded-full blur-[170px] pointer-events-none" />

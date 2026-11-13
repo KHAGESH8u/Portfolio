@@ -6,7 +6,7 @@ export const ProjectsSectionV3: React.FC = () => {
   return (
     <section
       id="projects-v3"
-      className="relative w-full min-h-screen snap-start flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none"
+      className="relative w-full min-h-full snap-start flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none"
     >
       {/* Radiant ambient purple light */}
       <div className="absolute top-1/4 right-10 w-96 h-96 bg-purple-600/10 rounded-full blur-[170px] pointer-events-none" />

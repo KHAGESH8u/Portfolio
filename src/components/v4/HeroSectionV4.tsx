@@ -7,7 +7,7 @@ export const HeroSectionV4: React.FC = () => {
   return (
     <section
       id="hero-v4"
-      className="relative w-full min-h-screen snap-start flex items-center justify-center overflow-hidden py-20 pointer-events-none"
+      className="relative w-full min-h-full snap-start flex items-center justify-center overflow-hidden py-20 pointer-events-none"
     >
       {/* Radiant Deep Teal & Porcelain Ambient Halo */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[850px] bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.25)_0%,rgba(13,78,77,0.18)_40%,transparent_70%)] rounded-full blur-3xl pointer-events-none" />

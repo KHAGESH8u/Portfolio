@@ -6,7 +6,7 @@ import { HERO_DATA } from '../../data/portfolioData';
 
 export const HeroSectionV2: React.FC = () => {
   return (
-    <section id="hero-v2" className="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-32 pb-20">
+    <section id="hero-v2" className="relative w-full min-h-full flex items-center justify-center overflow-hidden pt-32 pb-20">
       {/* 3D Gold Monolith Canvas Scene in Background */}
       <MonolithHeroCanvas />
 

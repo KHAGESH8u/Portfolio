@@ -16,7 +16,7 @@ export const PortfolioV2_1: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   return (
-    <div className="relative min-h-screen bg-[#07020d] text-slate-100 selection:bg-[#d4af37] selection:text-black overflow-x-hidden font-sans">
+    <div className="relative w-full h-full overflow-y-auto overflow-x-hidden bg-black text-slate-100 selection:bg-[#d4af37] selection:text-black font-sans">
       {/* Version 2.1 Custom Regal Boot Sequence Loader */}
       <AnimatePresence mode="wait">
         {isLoading && <BootSequenceV2 onComplete={() => setIsLoading(false)} />}
@@ -26,7 +26,7 @@ export const PortfolioV2_1: React.FC = () => {
       <GlobalStardustCanvas />
 
       {/* Subtle royal background grid texture overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none z-0" />
+      <div className="absolute inset-0 w-full h-full bg-grid-pattern opacity-30 pointer-events-none z-[-1]" />
 
       {/* Floating Haute-Couture Navigation */}
       <NavbarV2 />

@@ -28,7 +28,7 @@ export const PortfolioV2_2: React.FC = () => {
   const isUiReady = phase === 'ui-ready';
 
   return (
-    <div className="relative min-h-screen text-slate-100 selection:bg-[#d4af37] selection:text-black overflow-x-hidden font-sans isolate">
+    <div className="relative w-full h-full overflow-y-auto overflow-x-hidden bg-black text-slate-100 selection:bg-[#d4af37] selection:text-black font-sans isolate">
       {/* Version 2.2 Custom Tech-Driven Biometric AI Core Boot Loader */}
       <AnimatePresence mode="wait">
         {phase === 'booting' && (
@@ -40,7 +40,7 @@ export const PortfolioV2_2: React.FC = () => {
       <GlobalNeuralGoldCanvas />
 
       {/* Subtle royal background grid texture overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-15 pointer-events-none z-0" />
+      <div className="absolute inset-0 w-full h-full bg-grid-pattern opacity-15 pointer-events-none z-[-1]" />
 
       {/* Staggered Fade & Float of UI Navigation & Main Architecture (0.5s delay after 3D canvas reveal) */}
       <motion.div

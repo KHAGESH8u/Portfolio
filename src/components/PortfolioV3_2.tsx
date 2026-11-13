@@ -16,7 +16,7 @@ export const PortfolioV3_2: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   return (
-    <div className="relative min-h-screen w-full isolate bg-[#030108] text-gray-100 selection:bg-purple-500 selection:text-black font-sans overflow-x-hidden v3-font-override">
+    <div className="relative w-full h-full overflow-y-auto overflow-x-hidden bg-black text-gray-100 selection:bg-purple-500 selection:text-black font-sans snap-y snap-mandatory scroll-smooth isolate v3-font-override">
       {/* Version 3.2 Custom Boot Loader with Font Override Notice */}
       <AnimatePresence mode="wait">
         {isLoading && <BootSequenceV3_2 onComplete={() => setIsLoading(false)} />}
@@ -26,7 +26,7 @@ export const PortfolioV3_2: React.FC = () => {
       <GlobalCyberCanvas />
 
       {/* Subtle background ambient cyber grid overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none z-0" />
+      <div className="absolute inset-0 w-full h-full bg-grid-pattern opacity-20 pointer-events-none z-[-1]" />
 
       {/* Floating Modern Header Navigation */}
       <NavbarV3 />

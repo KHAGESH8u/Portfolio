@@ -7,7 +7,7 @@ export const SkillsSectionV6: React.FC = () => {
   const [languages, frontend, ai, backend] = SKILL_CATEGORIES;
 
   return (
-    <section id="skills-v6" className="relative w-full min-h-screen snap-start flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none">
+    <section id="skills-v6" className="relative w-full min-h-full snap-start flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none">
       {/* Background ambient light */}
       <div className="absolute top-1/3 right-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-[160px] pointer-events-none" />
 

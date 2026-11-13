@@ -7,7 +7,7 @@ export const AccoladesSectionV6: React.FC = () => {
   const iconList = [Crown, Trophy, Award, Medal];
 
   return (
-    <section id="accolades-v6" className="relative w-full min-h-screen snap-start flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none">
+    <section id="accolades-v6" className="relative w-full min-h-full snap-start flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none">
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 right-1/4 w-80 h-80 bg-emerald-950/20 rounded-full blur-[160px] pointer-events-none" />
 

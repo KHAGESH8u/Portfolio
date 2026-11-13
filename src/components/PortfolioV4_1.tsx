@@ -28,7 +28,7 @@ export const PortfolioV4_1: React.FC = () => {
   const isUiReady = phase === 'ui-ready';
 
   return (
-    <div className="relative min-h-screen w-full isolate bg-[#011414] text-teal-50 selection:bg-teal-300 selection:text-black font-sans overflow-x-hidden">
+    <div className="relative w-full h-full overflow-y-auto overflow-x-hidden bg-black text-teal-50 selection:bg-teal-300 selection:text-black font-sans snap-y snap-mandatory scroll-smooth isolate">
       {/* Version 4.1 Custom Sharp Angular Tensor Graph Boot Loader */}
       <AnimatePresence mode="wait">
         {phase === 'booting' && (
@@ -40,7 +40,7 @@ export const PortfolioV4_1: React.FC = () => {
       <GlobalNeuralTealCanvas />
 
       {/* Subtle royal background grid texture overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-15 pointer-events-none z-0" />
+      <div className="absolute inset-0 w-full h-full bg-grid-pattern opacity-15 pointer-events-none z-[-1]" />
 
       {/* Staggered Fade-in of UI Navigation & Main Architecture (0.5s delay after 3D canvas reveal) */}
       <motion.div

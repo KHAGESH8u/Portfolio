@@ -7,7 +7,7 @@ export const HeroSectionV6: React.FC = () => {
   return (
     <section
       id="hero-v6"
-      className="relative w-full min-h-screen snap-start flex items-center justify-center overflow-hidden py-24 pointer-events-none"
+      className="relative w-full min-h-full snap-start flex items-center justify-center overflow-hidden py-24 pointer-events-none"
     >
       {/* Volcanic black & ivy green ambient illumination */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[850px] bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.18)_0%,rgba(5,150,105,0.1)_40%,transparent_70%)] rounded-full blur-3xl pointer-events-none" />

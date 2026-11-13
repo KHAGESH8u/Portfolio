@@ -605,7 +605,7 @@ export const App: React.FC = () => {
           ========================================================================= */}
       {!isCompareMode ? (
         /* Single Selected Version Full-Screen */
-        <div className="w-full h-screen overflow-y-auto overflow-x-hidden">
+        <div className="w-screen h-screen overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeVersion}
@@ -613,7 +613,7 @@ export const App: React.FC = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.35 }}
-              className="w-full min-h-screen"
+              className="w-full h-full"
             >
               <ActiveComponent />
             </motion.div>
@@ -632,7 +632,7 @@ export const App: React.FC = () => {
               <span className="text-cyan-300">{leftMeta.name}</span>
             </div>
 
-            <div className="absolute top-0 left-0 w-[200%] h-[200%] origin-top-left scale-50 overflow-y-auto overflow-x-hidden">
+            <div className="absolute top-0 left-0 w-[200%] h-[200%] origin-top-left scale-50 overflow-hidden">
               <LeftComponent />
             </div>
           </div>
@@ -647,7 +647,7 @@ export const App: React.FC = () => {
               <span className="text-emerald-300">{rightMeta.name}</span>
             </div>
 
-            <div className="absolute top-0 left-0 w-[200%] h-[200%] origin-top-left scale-50 overflow-y-auto overflow-x-hidden">
+            <div className="absolute top-0 left-0 w-[200%] h-[200%] origin-top-left scale-50 overflow-hidden">
               <RightComponent />
             </div>
           </div>

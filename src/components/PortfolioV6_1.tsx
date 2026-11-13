@@ -28,7 +28,7 @@ export const PortfolioV6_1: React.FC = () => {
   const isUiReady = phase === 'ui-ready';
 
   return (
-    <div className="relative min-h-screen w-full isolate text-slate-100 selection:bg-emerald-400 selection:text-black overflow-x-hidden font-sans">
+    <div className="relative w-full h-full overflow-y-auto overflow-x-hidden bg-black text-slate-100 selection:bg-emerald-400 selection:text-black font-sans snap-y snap-mandatory scroll-smooth isolate">
       {/* Version 6.1 Custom Bio-Digital Engine Boot Loader */}
       <AnimatePresence mode="wait">
         {phase === 'booting' && (
@@ -40,7 +40,7 @@ export const PortfolioV6_1: React.FC = () => {
       <GlobalBioDigitalCanvas />
 
       {/* Subtle organic volcanic background grid texture overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none z-0" />
+      <div className="absolute inset-0 w-full h-full bg-grid-pattern opacity-10 pointer-events-none z-[-1]" />
 
       {/* Staggered Fade & Float of UI Navigation & Main Architecture (0.5s delay after 3D canvas reveal) */}
       <motion.div

@@ -14,7 +14,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   isUiReady = true
 }) => {
   return (
-    <section id="hero" className="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-16">
+    <section id="hero" className="relative w-full min-h-full flex items-center justify-center overflow-hidden pt-28 pb-16">
       {/* 3D WebGL Canvas Scene in Background */}
       <motion.div
         initial={{ opacity: 0 }}

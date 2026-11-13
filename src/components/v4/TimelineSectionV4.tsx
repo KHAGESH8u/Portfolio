@@ -14,7 +14,7 @@ export const TimelineSectionV4: React.FC = () => {
   return (
     <section
       id="timeline-v4"
-      className="relative w-full min-h-screen snap-start flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pointer-events-none"
+      className="relative w-full min-h-full snap-start flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pointer-events-none"
     >
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-teal-500/10 rounded-full blur-[160px] pointer-events-none" />

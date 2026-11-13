@@ -26,7 +26,7 @@ export const PortfolioV1: React.FC = () => {
   const isUiReady = phase === 'ready';
 
   return (
-    <div className="relative min-h-screen bg-[#030712] text-slate-100 selection:bg-cyan-500 selection:text-black overflow-x-hidden">
+    <div className="relative w-full h-full overflow-y-auto overflow-x-hidden bg-black text-slate-100 selection:bg-cyan-500 selection:text-black">
       {/* Immersive High-Tech Boot Sequence Loader */}
       <AnimatePresence mode="wait">
         {phase === 'booting' && (
@@ -35,7 +35,7 @@ export const PortfolioV1: React.FC = () => {
       </AnimatePresence>
 
       {/* Background ambient subtle grid overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-100 pointer-events-none z-0" />
+      <div className="absolute inset-0 w-full h-full bg-grid-pattern opacity-100 pointer-events-none z-[-1]" />
 
       {/* Floating Glass Navigation Header - Fades in during Stage 2 */}
       <motion.div

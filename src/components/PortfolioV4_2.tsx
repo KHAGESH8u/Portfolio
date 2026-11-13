@@ -26,7 +26,7 @@ export const PortfolioV4_2: React.FC = () => {
   const isUiReady = phase === 'ui-ready';
 
   return (
-    <div className="relative min-h-screen w-full isolate bg-[#011112] text-slate-300 selection:bg-teal-500/30 selection:text-white font-sans overflow-x-hidden [&_.text-white]:text-slate-300 [&_.text-teal-50]:text-cyan-100">
+    <div className="relative w-full h-full overflow-y-auto overflow-x-hidden bg-black text-slate-300 selection:bg-teal-500/30 selection:text-white font-sans snap-y snap-mandatory scroll-smooth isolate [&_.text-white]:text-slate-300 [&_.text-teal-50]:text-cyan-100">
       {/* Version 4.2 Subdued Neural Tensor Boot Loader */}
       <AnimatePresence mode="wait">
         {phase === 'booting' && (
@@ -38,7 +38,7 @@ export const PortfolioV4_2: React.FC = () => {
       <GlobalNeuralTealCanvasV4_2 />
 
       {/* Subtle royal background grid texture overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none z-0" />
+      <div className="absolute inset-0 w-full h-full bg-grid-pattern opacity-10 pointer-events-none z-[-1]" />
 
       {/* Staggered Fade-in of UI Navigation & Main Architecture */}
       <motion.div
