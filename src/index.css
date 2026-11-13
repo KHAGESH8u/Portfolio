@@ -73,4 +73,14 @@
   .gradient-mask-b {
     mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
   }
+
+  /* V3.2 Font Override: Exact V1 Typography Stack (Inter Sans + JetBrains Mono) */
+  .v3-font-override,
+  .v3-font-override * {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  }
+  .v3-font-override .font-mono,
+  .v3-font-override [class*="font-mono"] {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
+  }
 }
