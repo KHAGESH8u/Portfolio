@@ -37,7 +37,7 @@ export const BootSequenceV2: React.FC<BootSequenceV2Props> = ({ onComplete }) =>
         filter: 'blur(10px)',
         transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] }
       }}
-      className="fixed inset-0 z-50 bg-[#07020d] flex flex-col items-center justify-center p-6 select-none overflow-hidden"
+      className="absolute inset-0 z-50 bg-[#07020d] flex flex-col items-center justify-center p-6 select-none overflow-hidden"
     >
       {/* Royal Aubergine & Antique Gold Ambient Radial Glow */}
       <div className="absolute w-[700px] h-[700px] rounded-full bg-[radial-gradient(circle_at_center,rgba(126,34,206,0.22)_0%,rgba(55,18,95,0.15)_45%,transparent_70%)] blur-3xl pointer-events-none" />

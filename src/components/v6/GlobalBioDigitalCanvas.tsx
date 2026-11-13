@@ -334,7 +334,7 @@ const CyberVinesMesh = () => {
 
 export const GlobalBioDigitalCanvas: React.FC = () => {
   return (
-    <div className="fixed inset-0 w-full h-full pointer-events-none z-[-1] overflow-hidden bg-[#050707]">
+    <div className="absolute inset-0 w-full h-full pointer-events-none z-[-1] overflow-hidden bg-[#050707]">
       {/* Volcanic Black & Toxic Ivy Radial Depth */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(16,185,129,0.20)_0%,rgba(5,150,105,0.10)_45%,transparent_75%)] pointer-events-none" />
       <div className="absolute top-1/4 right-1/4 w-[750px] h-[750px] bg-emerald-500/10 rounded-full blur-[200px] pointer-events-none" />

@@ -25,7 +25,7 @@ export const PortfolioV6_2: React.FC = () => {
   const isUiReady = phase === 'ui-ready';
 
   return (
-    <div className="relative h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth isolate bg-[#040a08] text-emerald-100 selection:bg-emerald-400 selection:text-black font-sans overflow-x-hidden [&_.border-emerald-500\/20]:border-emerald-400/25 [&_.text-emerald-400]:text-emerald-300">
+    <div className="relative min-h-screen w-full isolate bg-[#040a08] text-emerald-100 selection:bg-emerald-400 selection:text-black font-sans overflow-x-hidden [&_.border-emerald-500\/20]:border-emerald-400/25 [&_.text-emerald-400]:text-emerald-300">
       {/* Version 6.2 Fresh Bio-Digital Blooming Seed Boot Loader */}
       <AnimatePresence mode="wait">
         {phase === 'booting' && (
@@ -37,7 +37,7 @@ export const PortfolioV6_2: React.FC = () => {
       <GlobalBioDigitalCanvasV6_2 />
 
       {/* Subtle organic mesh grid pattern */}
-      <div className="fixed inset-0 bg-grid-pattern opacity-10 pointer-events-none z-0" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none z-0" />
 
       {/* UI Navigation & Main Content Architecture */}
       <motion.div

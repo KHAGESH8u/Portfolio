@@ -16,7 +16,7 @@ export const PortfolioV3_1: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   return (
-    <div className="relative h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth isolate bg-[#030108] text-gray-100 selection:bg-purple-500 selection:text-black font-sans overflow-x-hidden">
+    <div className="relative min-h-screen w-full isolate bg-[#030108] text-gray-100 selection:bg-purple-500 selection:text-black font-sans overflow-x-hidden">
       {/* Version 3.1 Custom Hyper-Computational Boot Sequence Loader */}
       <AnimatePresence mode="wait">
         {isLoading && <BootSequenceV3 onComplete={() => setIsLoading(false)} />}
@@ -26,7 +26,7 @@ export const PortfolioV3_1: React.FC = () => {
       <GlobalCyberCanvas />
 
       {/* Subtle background ambient cyber grid overlay */}
-      <div className="fixed inset-0 bg-grid-pattern opacity-20 pointer-events-none z-0" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none z-0" />
 
       {/* Floating Modern Header Navigation */}
       <NavbarV3 />

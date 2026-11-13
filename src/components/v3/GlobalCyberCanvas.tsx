@@ -255,7 +255,7 @@ const CyberStardust = () => {
 
 export const GlobalCyberCanvas: React.FC = () => {
   return (
-    <div className="fixed inset-0 z-[-1] w-full h-full pointer-events-none overflow-hidden select-none">
+    <div className="absolute inset-0 z-[-1] w-full h-full pointer-events-none overflow-hidden select-none">
       {/* Deep Void with Layered Neon Violet Atmospheric Radial Glows */}
       <div className="absolute inset-0 bg-[#030108]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_25%,rgba(168,85,247,0.25)_0%,rgba(88,28,135,0.16)_45%,transparent_75%)] pointer-events-none" />

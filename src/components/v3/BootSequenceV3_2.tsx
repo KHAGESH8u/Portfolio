@@ -77,7 +77,7 @@ export const BootSequenceV3_2: React.FC<BootSequenceV3_2Props> = ({ onComplete }
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.02 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black font-sans select-none overflow-hidden"
+      className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-black font-sans select-none overflow-hidden"
     >
       {/* Radiant Cyber Purple Ambient Glow */}
       <div className="absolute w-[500px] h-[500px] rounded-full bg-purple-600/20 blur-[150px] pointer-events-none" />

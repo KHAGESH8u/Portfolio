@@ -238,7 +238,7 @@ const NeuralStardust = () => {
 
 export const GlobalNeuralTealCanvas: React.FC = () => {
   return (
-    <div className="fixed inset-0 z-[-1] w-full h-full pointer-events-none overflow-hidden select-none">
+    <div className="absolute inset-0 z-[-1] w-full h-full pointer-events-none overflow-hidden select-none">
       {/* Deep Teal Background with Layered Porcelain Radiance */}
       <div className="absolute inset-0 bg-[#011414]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(20,184,166,0.24)_0%,rgba(13,78,77,0.18)_45%,transparent_75%)] pointer-events-none" />

@@ -36,11 +36,11 @@ export const PortfolioV2_2: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* 1. Global Viewport-Fixed Glowing Antique Gold Neural Mesh & Cosmic Starfield (Revealed FIRST, fixed inset-0 z-[-1]) */}
+      {/* 1. Global Viewport-Fixed Glowing Antique Gold Neural Mesh & Cosmic Starfield (Revealed FIRST, absolute inset-0 z-[-1]) */}
       <GlobalNeuralGoldCanvas />
 
       {/* Subtle royal background grid texture overlay */}
-      <div className="fixed inset-0 bg-grid-pattern opacity-15 pointer-events-none z-0" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-15 pointer-events-none z-0" />
 
       {/* Staggered Fade & Float of UI Navigation & Main Architecture (0.5s delay after 3D canvas reveal) */}
       <motion.div

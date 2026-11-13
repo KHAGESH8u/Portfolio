@@ -605,7 +605,7 @@ export const App: React.FC = () => {
           ========================================================================= */}
       {!isCompareMode ? (
         /* Single Selected Version Full-Screen */
-        <div className="w-full h-screen overflow-hidden">
+        <div className="w-full h-screen overflow-y-auto overflow-x-hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeVersion}
@@ -613,17 +613,17 @@ export const App: React.FC = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.35 }}
-              className="w-full h-full"
+              className="w-full min-h-screen"
             >
               <ActiveComponent />
             </motion.div>
           </AnimatePresence>
         </div>
       ) : (
-        /* Split-Screen Compare Mode with CSS Scale Wrapper Fix */
-        <div className="flex w-full h-screen overflow-hidden divide-x divide-white/20 select-none bg-black">
-          {/* Left Viewport Pane */}
-          <div className="w-1/2 h-screen overflow-hidden relative">
+        /* Split-Screen Compare Mode with Exact Strict Structure */
+        <div className="flex w-full h-screen overflow-hidden bg-black">
+          {/* LEFT SIDE */}
+          <div className="relative w-1/2 h-screen overflow-hidden border-r border-white/10">
             {/* Viewport Indicator Badge */}
             <div className="absolute top-4 left-4 z-40 pointer-events-none inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-cyan-500/40 text-xs font-mono shadow-[0_0_20px_rgba(0,242,254,0.25)]">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
@@ -632,14 +632,13 @@ export const App: React.FC = () => {
               <span className="text-cyan-300">{leftMeta.name}</span>
             </div>
 
-            {/* Scale Wrapper: renders at full desktop width & height then scales down 50% */}
-            <div className="w-[200%] h-[200%] origin-top-left scale-50">
+            <div className="absolute top-0 left-0 w-[200%] h-[200%] origin-top-left scale-50 overflow-y-auto overflow-x-hidden">
               <LeftComponent />
             </div>
           </div>
 
-          {/* Right Viewport Pane */}
-          <div className="w-1/2 h-screen overflow-hidden relative">
+          {/* RIGHT SIDE */}
+          <div className="relative w-1/2 h-screen overflow-hidden">
             {/* Viewport Indicator Badge */}
             <div className="absolute top-4 right-4 z-40 pointer-events-none inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-emerald-500/40 text-xs font-mono shadow-[0_0_20px_rgba(16,185,129,0.25)]">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -648,8 +647,7 @@ export const App: React.FC = () => {
               <span className="text-emerald-300">{rightMeta.name}</span>
             </div>
 
-            {/* Scale Wrapper: renders at full desktop width & height then scales down 50% */}
-            <div className="w-[200%] h-[200%] origin-top-left scale-50">
+            <div className="absolute top-0 left-0 w-[200%] h-[200%] origin-top-left scale-50 overflow-y-auto overflow-x-hidden">
               <RightComponent />
             </div>
           </div>

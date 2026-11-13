@@ -28,7 +28,7 @@ export const PortfolioV6_1: React.FC = () => {
   const isUiReady = phase === 'ui-ready';
 
   return (
-    <div className="relative h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth isolate text-slate-100 selection:bg-emerald-400 selection:text-black overflow-x-hidden font-sans">
+    <div className="relative min-h-screen w-full isolate text-slate-100 selection:bg-emerald-400 selection:text-black overflow-x-hidden font-sans">
       {/* Version 6.1 Custom Bio-Digital Engine Boot Loader */}
       <AnimatePresence mode="wait">
         {phase === 'booting' && (
@@ -36,11 +36,11 @@ export const PortfolioV6_1: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* 1. Global Viewport-Fixed Glowing Ivy Green Cyber-Vines & Bio-Spore Canvas (Revealed FIRST, fixed inset-0 z-[-1]) */}
+      {/* 1. Global Viewport-Fixed Glowing Ivy Green Cyber-Vines & Bio-Spore Canvas (Revealed FIRST, absolute inset-0 z-[-1]) */}
       <GlobalBioDigitalCanvas />
 
       {/* Subtle organic volcanic background grid texture overlay */}
-      <div className="fixed inset-0 bg-grid-pattern opacity-10 pointer-events-none z-0" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none z-0" />
 
       {/* Staggered Fade & Float of UI Navigation & Main Architecture (0.5s delay after 3D canvas reveal) */}
       <motion.div

@@ -108,7 +108,7 @@ export const BootSequenceV6_2: React.FC<BootSequenceV6_2Props> = ({ onComplete }
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.02 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#040a08] overflow-hidden select-none"
+      className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#040a08] overflow-hidden select-none"
     >
       {/* Spring Mint Radiant Bloom */}
       <div className="absolute w-[680px] h-[680px] rounded-full bg-[radial-gradient(circle_at_center,rgba(52,211,153,0.24)_0%,rgba(16,185,129,0.12)_45%,transparent_70%)] blur-3xl pointer-events-none" />

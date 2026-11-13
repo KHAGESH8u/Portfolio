@@ -45,7 +45,7 @@ export const BootSequenceV4_2: React.FC<BootSequenceV4_2Props> = ({ onComplete }
         filter: 'blur(10px)',
         transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] }
       }}
-      className="fixed inset-0 z-50 bg-[#011112] flex flex-col items-center justify-center p-6 select-none overflow-hidden"
+      className="absolute inset-0 z-50 bg-[#011112] flex flex-col items-center justify-center p-6 select-none overflow-hidden"
     >
       {/* Subdued Teal Atmospheric Core Glow */}
       <div className="absolute w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle_at_center,rgba(15,118,110,0.16)_0%,rgba(8,51,51,0.1)_45%,transparent_75%)] blur-3xl pointer-events-none" />

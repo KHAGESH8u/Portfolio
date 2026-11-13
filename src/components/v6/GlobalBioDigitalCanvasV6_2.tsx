@@ -326,7 +326,7 @@ const FreshCyberVinesMesh = () => {
 
 export const GlobalBioDigitalCanvasV6_2: React.FC = () => {
   return (
-    <div className="fixed inset-0 w-full h-full pointer-events-none z-[-1] overflow-hidden bg-[#040a08]">
+    <div className="absolute inset-0 w-full h-full pointer-events-none z-[-1] overflow-hidden bg-[#040a08]">
       {/* Spring Mint Daylight Bioluminescent Atmosphere */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(52,211,153,0.18)_0%,rgba(16,185,129,0.10)_45%,transparent_75%)] pointer-events-none" />
       <div className="absolute top-1/4 right-1/4 w-[750px] h-[750px] bg-emerald-400/12 rounded-full blur-[200px] pointer-events-none" />

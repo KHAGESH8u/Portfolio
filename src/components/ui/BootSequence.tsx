@@ -62,7 +62,7 @@ export const BootSequence: React.FC<BootSequenceProps> = ({ onComplete }) => {
         filter: 'blur(10px)',
         transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] }
       }}
-      className="fixed inset-0 z-[100] bg-[#030712] flex flex-col items-center justify-center p-4 sm:p-6 select-none overflow-hidden"
+      className="absolute inset-0 z-[100] bg-[#030712] flex flex-col items-center justify-center p-4 sm:p-6 select-none overflow-hidden"
     >
       {/* Background radial glow */}
       <div className="absolute w-[600px] h-[600px] rounded-full bg-cyan-500/10 blur-[150px] pointer-events-none" />

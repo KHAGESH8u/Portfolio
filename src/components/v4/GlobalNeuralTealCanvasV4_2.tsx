@@ -238,7 +238,7 @@ const NeuralStardustSubdued = () => {
 
 export const GlobalNeuralTealCanvasV4_2: React.FC = () => {
   return (
-    <div className="fixed inset-0 z-[-1] w-full h-full pointer-events-none overflow-hidden select-none">
+    <div className="absolute inset-0 z-[-1] w-full h-full pointer-events-none overflow-hidden select-none">
       {/* Subdued Deep Teal Background with Softer Radial Ambience */}
       <div className="absolute inset-0 bg-[#011112]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(15,118,110,0.14)_0%,rgba(8,51,51,0.12)_45%,transparent_75%)] pointer-events-none" />

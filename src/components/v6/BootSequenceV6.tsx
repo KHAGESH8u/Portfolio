@@ -118,7 +118,7 @@ export const BootSequenceV6: React.FC<BootSequenceV6Props> = ({ onComplete }) =>
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.02 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050707] overflow-hidden select-none"
+      className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#050707] overflow-hidden select-none"
     >
       {/* Volcanic Void Ambient Radial Bloom */}
       <div className="absolute w-[650px] h-[650px] rounded-full bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.22)_0%,rgba(5,150,105,0.12)_45%,transparent_70%)] blur-3xl pointer-events-none" />

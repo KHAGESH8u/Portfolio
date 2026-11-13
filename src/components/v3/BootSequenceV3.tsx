@@ -87,7 +87,7 @@ export const BootSequenceV3: React.FC<BootSequenceV3Props> = ({ onComplete }) =>
         filter: 'brightness(1.8) blur(14px)',
         transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
       }}
-      className="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center p-4 sm:p-6 select-none overflow-hidden"
+      className="absolute inset-0 z-50 bg-black flex flex-col items-center justify-center p-4 sm:p-6 select-none overflow-hidden"
     >
       {/* Piercing Neon Violet Flare Background */}
       <div className="absolute w-[650px] h-[650px] rounded-full bg-purple-600/18 blur-[180px] pointer-events-none" />

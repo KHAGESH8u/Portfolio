@@ -26,7 +26,7 @@ export const PortfolioV2_1: React.FC = () => {
       <GlobalStardustCanvas />
 
       {/* Subtle royal background grid texture overlay */}
-      <div className="fixed inset-0 bg-grid-pattern opacity-30 pointer-events-none z-0" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none z-0" />
 
       {/* Floating Haute-Couture Navigation */}
       <NavbarV2 />

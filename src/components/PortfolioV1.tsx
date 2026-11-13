@@ -35,7 +35,7 @@ export const PortfolioV1: React.FC = () => {
       </AnimatePresence>
 
       {/* Background ambient subtle grid overlay */}
-      <div className="fixed inset-0 bg-grid-pattern opacity-100 pointer-events-none z-0" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-100 pointer-events-none z-0" />
 
       {/* Floating Glass Navigation Header - Fades in during Stage 2 */}
       <motion.div

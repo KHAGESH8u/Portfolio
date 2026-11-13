@@ -318,7 +318,7 @@ const NeuralGoldMesh = () => {
 
 export const GlobalNeuralGoldCanvas: React.FC = () => {
   return (
-    <div className="fixed inset-0 w-full h-full pointer-events-none z-[-1] overflow-hidden bg-[#07020d]">
+    <div className="absolute inset-0 w-full h-full pointer-events-none z-[-1] overflow-hidden bg-[#07020d]">
       {/* Deep Aubergine Ambient Radial Depth */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(126,34,206,0.35)_0%,rgba(55,18,95,0.22)_45%,transparent_75%)] pointer-events-none" />
       <div className="absolute top-1/4 right-1/4 w-[750px] h-[750px] bg-[#d4af37]/12 rounded-full blur-[200px] pointer-events-none" />
