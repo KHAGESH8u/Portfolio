@@ -124,7 +124,7 @@ export const BootSequenceV2: React.FC<BootSequenceV2Props> = ({ onComplete }) =>
           INITIALIZING SYSTEM
         </div>
         <div className="text-[10px] font-mono tracking-[0.25em] text-[#d4af37]/70 uppercase">
-          ALEXANDER VANCE // PRINCIPAL ARCHITECT // MMXXVI
+          KHAGESH // PRINCIPAL ARCHITECT // MMXXVI
         </div>
       </motion.div>
     </motion.div>

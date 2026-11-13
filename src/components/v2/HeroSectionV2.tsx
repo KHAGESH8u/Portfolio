@@ -51,7 +51,7 @@ export const HeroSectionV2: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-xs font-serif font-bold text-[#eed98d] tracking-wider">
-                          ALEXANDER VANCE
+                          KHAGESH
                         </div>
                         <div className="text-[10px] font-mono text-[#d4af37]/80 tracking-widest mt-0.5">
                           PRINCIPAL ARCHITECT
@@ -98,7 +98,7 @@ export const HeroSectionV2: React.FC = () => {
             >
               <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-white leading-[1.04]">
                 <span className="bg-gradient-to-r from-[#fcf8e8] via-[#e5c158] to-[#d4af37] bg-clip-text text-transparent drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)]">
-                  Alexander Vance
+                  Khagesh
                 </span>
               </h1>
             </motion.div>

@@ -127,7 +127,7 @@ export const AboutSectionV6: React.FC = () => {
                 &quot;The boundary between biological cognition and synthetic computation dissolves where elegance becomes vitality.&quot;
               </div>
               <div className="mt-4 text-xs font-serif text-emerald-300 tracking-widest uppercase">
-                // ALEXANDER VANCE, PRINCIPAL ARCHITECT
+                // KHAGESH, PRINCIPAL ARCHITECT
               </div>
             </motion.div>
           </div>

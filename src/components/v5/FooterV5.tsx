@@ -16,7 +16,7 @@ export const FooterV5: React.FC = () => {
           </div>
           <div>
             <div className="font-serif text-sm font-semibold text-white tracking-wider">
-              ALEXANDER VANCE
+              KHAGESH
             </div>
             <div className="text-[10px] font-mono text-[#d4af37]/75">
               HAUTE-COUTURE SYSTEMS ARCHITECTURE
@@ -45,7 +45,7 @@ export const FooterV5: React.FC = () => {
             <Linkedin className="w-4 h-4" />
           </a>
           <a
-            href="mailto:alexander.vance@example.com"
+            href="mailto:contact@khagesh.dev"
             className="p-2.5 rounded-full bg-[#150826]/80 hover:bg-[#261042] border border-[#d4af37]/25 text-slate-300 hover:text-[#e5c158] transition-colors"
             aria-label="Email"
           >
@@ -69,7 +69,7 @@ export const FooterV5: React.FC = () => {
           DESIGNED FOR ULTRA-HIGH CONCURRENCY ARCHITECTURE.
         </div>
         <div className="font-mono text-[10px] text-[#d4af37]/70">
-          SAN FRANCISCO, CALIFORNIA // COPYRIGHT 2026 ALEXANDER VANCE
+          SAN FRANCISCO, CALIFORNIA // COPYRIGHT 2026 KHAGESH
         </div>
       </div>
     </footer>

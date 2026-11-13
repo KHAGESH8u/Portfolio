@@ -126,7 +126,7 @@ export const AboutSectionV5: React.FC = () => {
               &quot;True engineering mastery lies in the elimination of the superfluous, until what remains resembles digital divinity.&quot;
             </div>
             <div className="mt-4 text-xs font-serif text-[#eed98d] tracking-widest uppercase">
-              // ALEXANDER VANCE, PRINCIPAL ARCHITECT
+              // KHAGESH, PRINCIPAL ARCHITECT
             </div>
           </motion.div>
         </div>

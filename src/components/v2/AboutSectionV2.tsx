@@ -124,7 +124,7 @@ export const AboutSectionV2: React.FC = () => {
               &quot;Excellence in computing is an act of proportion, discipline, and quiet mastery. We build systems that endure.&quot;
             </p>
             <div className="mt-5 pt-3 border-t border-[#d4af37]/15 flex items-center justify-between text-xs font-serif text-[#eed98d]">
-              <span>Alexander Vance</span>
+              <span>Khagesh</span>
               <span className="text-[10px] font-mono text-[#d4af37]/70">MMXXVI</span>
             </div>
           </div>

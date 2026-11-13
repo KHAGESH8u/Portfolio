@@ -194,7 +194,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/10 flex items-center justify-between pointer-events-none">
                     <div>
                       <div className="text-xs font-bold text-white font-mono">
-                        ALEXANDER VANCE
+                        KHAGESH
                       </div>
                       <div className="text-[11px] text-cyan-400 font-mono">
                         ARCHITECT & CREATIVE TECH

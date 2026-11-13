@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
           </div>
           <div>
             <div className="font-sans text-sm font-bold text-white">
-              Alexander Vance
+              Khagesh
             </div>
             <div className="text-xs text-slate-400">
               AI & Full-Stack Systems Engineer
@@ -45,7 +45,7 @@ export const Footer: React.FC = () => {
             <Linkedin className="w-4 h-4" />
           </a>
           <a
-            href="mailto:alexander.vance@example.com"
+            href="mailto:contact@khagesh.dev"
             className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-purple-300 transition-colors"
             aria-label="Email Me"
           >
@@ -69,7 +69,7 @@ export const Footer: React.FC = () => {
           <span>Engineered with React, Three.js & Tailwind CSS.</span>
         </div>
         <div>
-          San Francisco, California // Copyright 2026 Alexander Vance
+          San Francisco, California // Copyright 2026 Khagesh
         </div>
       </div>
     </footer>

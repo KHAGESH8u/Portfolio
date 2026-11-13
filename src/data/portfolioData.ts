@@ -16,7 +16,7 @@ export const HERO_DATA = {
   statusBadge: "Available for Senior & Advisory Opportunities",
   location: "San Francisco, CA & Global Remote",
   greeting: "Hello, my name is",
-  name: "Alexander Vance",
+  name: "Khagesh",
   role: "AI & Full-Stack Systems Engineer",
   tagline: "Bridging complex artificial intelligence models with intuitive, high-performance web experiences.",
   summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",

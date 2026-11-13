@@ -59,10 +59,10 @@ export const ContactSection: React.FC = () => {
                     DIRECT EMAIL
                   </div>
                   <a
-                    href="mailto:alexander.vance@example.com"
+                    href="mailto:contact@khagesh.dev"
                     className="text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors mt-0.5 block"
                   >
-                    alexander.vance@example.com
+                    contact@khagesh.dev
                   </a>
                 </div>
               </div>
@@ -193,7 +193,7 @@ export const ContactSection: React.FC = () => {
                   <textarea
                     required
                     rows={5}
-                    placeholder="Hello Alexander, I came across your portfolio and wanted to reach out regarding..."
+                    placeholder="Hello Khagesh, I came across your portfolio and wanted to reach out regarding..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 text-sm text-white placeholder-slate-600 transition-colors resize-none"

@@ -69,10 +69,10 @@ export const ContactSectionV2: React.FC = () => {
                     PRIMARY DISPATCH
                   </div>
                   <a
-                    href="mailto:alexander.vance@example.com"
+                    href="mailto:contact@khagesh.dev"
                     className="text-sm font-serif text-slate-100 hover:text-[#e5c158] transition-colors mt-0.5 block"
                   >
-                    alexander.vance@example.com
+                    contact@khagesh.dev
                   </a>
                 </div>
               </div>
@@ -134,7 +134,7 @@ export const ContactSectionV2: React.FC = () => {
                   Transmission Recorded
                 </h4>
                 <p className="text-sm text-slate-300 font-light max-w-md mx-auto leading-relaxed font-sans">
-                  Thank you for initiating contact. Your inquiry has been prioritized and routed to Alexander Vance.
+                  Thank you for initiating contact. Your inquiry has been prioritized and routed to Khagesh.
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}

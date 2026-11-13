@@ -12,7 +12,7 @@ const BOOT_LOGS = [
   { step: 32, tag: 'NEURAL', text: 'Loading transformer topologies and synaptic weights...' },
   { step: 48, tag: 'WEBGL', text: 'Compiling high-performance GLSL vertex & fragment shaders...' },
   { step: 64, tag: 'PHYSICS', text: 'Binding spatial raycaster and reactive repulsion fields...' },
-  { step: 78, tag: 'PROFILE', text: 'Mounting profile vectors: Alexander Vance // AI Systems...' },
+  { step: 78, tag: 'PROFILE', text: 'Mounting profile vectors: Khagesh // AI Systems...' },
   { step: 92, tag: 'PIPELINE', text: 'Verifying client-side asset cache & responsive viewports...' },
   { step: 100, tag: 'COMPLETE', text: 'Model synthesis finished. Initializing neural viewport...' }
 ];

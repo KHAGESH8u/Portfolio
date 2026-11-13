@@ -12,11 +12,11 @@ export const FooterV6: React.FC = () => {
         {/* Brand identity */}
         <div className="flex items-center space-x-3">
           <div className="w-9 h-9 rounded-full border border-emerald-500/60 flex items-center justify-center text-emerald-400 font-serif text-sm shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-            AV
+            KG
           </div>
           <div>
             <div className="font-serif text-sm font-semibold text-white tracking-wider">
-              ALEXANDER VANCE
+              KHAGESH
             </div>
             <div className="text-[10px] font-mono text-emerald-400/80">
               BIO-DIGITAL CYBER-ORGANIC ARCHITECTURE
@@ -45,7 +45,7 @@ export const FooterV6: React.FC = () => {
             <Linkedin className="w-4 h-4" />
           </a>
           <a
-            href="mailto:alexander.vance@example.com"
+            href="mailto:contact@khagesh.dev"
             className="p-2.5 rounded-full bg-black/40 hover:bg-black/70 border border-emerald-500/20 text-slate-300 hover:text-emerald-400 transition-colors"
             aria-label="Email"
           >
@@ -69,7 +69,7 @@ export const FooterV6: React.FC = () => {
           DEVELOPED FOR BIO-DIGITAL SYMBIOSIS & ULTRA-HIGH SCALE.
         </div>
         <div className="font-mono text-[10px] text-emerald-500/70">
-          SAN FRANCISCO, CALIFORNIA // COPYRIGHT 2026 ALEXANDER VANCE
+          SAN FRANCISCO, CALIFORNIA // COPYRIGHT 2026 KHAGESH
         </div>
       </div>
     </footer>

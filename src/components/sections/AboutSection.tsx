@@ -114,7 +114,7 @@ export const AboutSection: React.FC = () => {
               &quot;I believe exceptional digital products reside at the intersection of rigorous systems engineering, cinematic visual interaction, and deep empathy for the end user.&quot;
             </p>
             <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
-              <span>Alexander Vance</span>
+              <span>Khagesh</span>
               <span className="text-cyan-400">San Francisco, CA</span>
             </div>
           </GlassCard>

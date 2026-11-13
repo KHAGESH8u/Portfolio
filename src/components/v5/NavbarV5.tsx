@@ -44,7 +44,7 @@ export const NavbarV5: React.FC = () => {
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-sm font-semibold tracking-wider text-slate-100 group-hover:text-[#e5c158] transition-colors">
-                ALEXANDER VANCE
+                KHAGESH
               </span>
               <span className="text-[9px] font-mono tracking-widest text-[#d4af37]/70 uppercase">
                 NEURAL ARCHITECTURE

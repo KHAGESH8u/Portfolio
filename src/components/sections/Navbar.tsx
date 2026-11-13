@@ -44,7 +44,7 @@ export const Navbar: React.FC = () => {
             </div>
             <div className="flex flex-col">
               <span className="font-sans text-sm font-bold tracking-tight text-white group-hover:text-cyan-300 transition-colors">
-                Alexander Vance
+                Khagesh
               </span>
               <span className="text-[10px] font-mono tracking-wider text-slate-400">
                 AI & Systems Engineer

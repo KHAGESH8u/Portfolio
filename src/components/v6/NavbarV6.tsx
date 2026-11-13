@@ -40,11 +40,11 @@ export const NavbarV6: React.FC = () => {
           {/* Brand Insignia */}
           <a href="#hero-v6" className="flex items-center space-x-3 group">
             <div className="w-8 h-8 rounded-full border border-emerald-500/60 flex items-center justify-center text-emerald-400 font-serif text-xs tracking-widest group-hover:scale-105 group-hover:border-emerald-300 transition-all duration-300 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-              AV
+              KG
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-sm font-semibold tracking-wider text-slate-100 group-hover:text-emerald-300 transition-colors">
-                ALEXANDER VANCE
+                KHAGESH
               </span>
               <span className="text-[9px] font-mono tracking-widest text-emerald-400 uppercase">
                 BIO-DIGITAL AI

@@ -5,7 +5,8 @@ import {
   Columns,
   ChevronDown,
   ChevronUp,
-  ArrowLeftRight
+  ArrowLeftRight,
+  Check
 } from 'lucide-react';
 
 import { PortfolioV1 } from './components/PortfolioV1';
@@ -29,7 +30,7 @@ export type VersionKey =
   | 'v6.1'
   | 'v6.2';
 
-interface VersionMeta {
+export interface VersionMeta {
   key: VersionKey;
   label: string;
   name: string;
@@ -39,95 +40,146 @@ interface VersionMeta {
   component: React.ComponentType;
 }
 
-const VERSIONS: VersionMeta[] = [
+export interface VersionGroup {
+  id: string;
+  label: string;
+  name: string;
+  accent: string;
+  subversions: VersionMeta[];
+}
+
+const VERSION_GROUPS: VersionGroup[] = [
   {
-    key: 'v1',
+    id: 'v1',
     label: 'V1',
     name: 'Cyber Blue',
-    subtitle: 'Original High-Tech Cybernetic Interface',
     accent: '#00f2fe',
-    badgeClass: 'border-cyan-500/50 text-cyan-300 shadow-[0_0_15px_rgba(0,242,254,0.3)]',
-    component: PortfolioV1
+    subversions: [
+      {
+        key: 'v1',
+        label: 'V1',
+        name: 'Cyber Blue Architecture',
+        subtitle: 'Original High-Tech Cybernetic Interface',
+        accent: '#00f2fe',
+        badgeClass: 'border-cyan-500/50 text-cyan-300 shadow-[0_0_15px_rgba(0,242,254,0.3)]',
+        component: PortfolioV1
+      }
+    ]
   },
   {
-    key: 'v2.1',
-    label: 'V2.1',
-    name: 'Aubergine Gold',
-    subtitle: 'Editorial Luxury // Classical Geometry',
+    id: 'v2',
+    label: 'V2',
+    name: 'Aubergine & Gold',
     accent: '#d4af37',
-    badgeClass: 'border-[#d4af37]/50 text-[#eed98d] font-serif shadow-[0_0_15px_rgba(212,175,55,0.3)]',
-    component: PortfolioV2_1
+    subversions: [
+      {
+        key: 'v2.1',
+        label: 'V2.1',
+        name: 'Aubergine Classic',
+        subtitle: 'Editorial Luxury // Classical Geometry',
+        accent: '#d4af37',
+        badgeClass: 'border-[#d4af37]/50 text-[#eed98d] font-serif shadow-[0_0_15px_rgba(212,175,55,0.3)]',
+        component: PortfolioV2_1
+      },
+      {
+        key: 'v2.2',
+        label: 'V2.2',
+        name: 'Aubergine Neural',
+        subtitle: 'Antique Gold Synapse Mesh // AI Core',
+        accent: '#d4af37',
+        badgeClass: 'border-[#d4af37]/60 text-[#eed98d] font-serif shadow-[0_0_15px_rgba(212,175,55,0.35)]',
+        component: PortfolioV2_2
+      }
+    ]
   },
   {
-    key: 'v2.2',
-    label: 'V2.2',
-    name: 'Aubergine Neural',
-    subtitle: 'Antique Gold Synapse Mesh // AI Core',
-    accent: '#d4af37',
-    badgeClass: 'border-[#d4af37]/60 text-[#eed98d] font-serif shadow-[0_0_15px_rgba(212,175,55,0.35)]',
-    component: PortfolioV2_2
-  },
-  {
-    key: 'v3.1',
-    label: 'V3.1',
+    id: 'v3',
+    label: 'V3',
     name: 'Neon Violet',
-    subtitle: 'Cybernetic AI // Glassmorphic Architecture',
     accent: '#a855f7',
-    badgeClass: 'border-purple-500/50 text-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.3)]',
-    component: PortfolioV3_1
+    subversions: [
+      {
+        key: 'v3.1',
+        label: 'V3.1',
+        name: 'Neon Violet Original',
+        subtitle: 'Cybernetic AI // Glassmorphic Architecture',
+        accent: '#a855f7',
+        badgeClass: 'border-purple-500/50 text-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.3)]',
+        component: PortfolioV3_1
+      },
+      {
+        key: 'v3.2',
+        label: 'V3.2',
+        name: 'Violet + V1 Font',
+        subtitle: 'Neon Violet with V1 Bold Typography Stack',
+        accent: '#c084fc',
+        badgeClass: 'border-purple-400/50 text-purple-200 shadow-[0_0_15px_rgba(192,132,252,0.3)]',
+        component: PortfolioV3_2
+      }
+    ]
   },
   {
-    key: 'v3.2',
-    label: 'V3.2',
-    name: 'Violet + V1 Font',
-    subtitle: 'Neon Violet with V1 Bold Typography Stack',
-    accent: '#c084fc',
-    badgeClass: 'border-purple-400/50 text-purple-200 shadow-[0_0_15px_rgba(192,132,252,0.3)]',
-    component: PortfolioV3_2
-  },
-  {
-    key: 'v4.1',
-    label: 'V4.1',
+    id: 'v4',
+    label: 'V4',
     name: 'Teal & Porcelain',
-    subtitle: 'High-Contrast Angular Tensor Graph',
     accent: '#2dd4bf',
-    badgeClass: 'border-teal-400/50 text-teal-200 shadow-[0_0_15px_rgba(45,212,191,0.35)]',
-    component: PortfolioV4_1
+    subversions: [
+      {
+        key: 'v4.1',
+        label: 'V4.1',
+        name: 'Teal & Porcelain Original',
+        subtitle: 'High-Contrast Angular Tensor Graph',
+        accent: '#2dd4bf',
+        badgeClass: 'border-teal-400/50 text-teal-200 shadow-[0_0_15px_rgba(45,212,191,0.35)]',
+        component: PortfolioV4_1
+      },
+      {
+        key: 'v4.2',
+        label: 'V4.2',
+        name: 'Subdued Teal',
+        subtitle: 'Soft Ice Silver / Cyan-Grey Ambient Synapse',
+        accent: '#67e8f9',
+        badgeClass: 'border-cyan-400/50 text-cyan-200 shadow-[0_0_15px_rgba(103,232,249,0.3)]',
+        component: PortfolioV4_2
+      }
+    ]
   },
   {
-    key: 'v4.2',
-    label: 'V4.2',
-    name: 'Subdued Teal',
-    subtitle: 'Soft Ice Silver / Cyan-Grey Ambient Synapse',
-    accent: '#67e8f9',
-    badgeClass: 'border-cyan-400/50 text-cyan-200 shadow-[0_0_15px_rgba(103,232,249,0.3)]',
-    component: PortfolioV4_2
-  },
-  {
-    key: 'v6.1',
-    label: 'V6.1',
-    name: 'Volcanic Ivy',
-    subtitle: 'Volcanic Black & Toxic Ivy Cyber-Vines',
+    id: 'v6',
+    label: 'V6',
+    name: 'Bio-Digital',
     accent: '#10b981',
-    badgeClass: 'border-emerald-500/50 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.35)]',
-    component: PortfolioV6_1
-  },
-  {
-    key: 'v6.2',
-    label: 'V6.2',
-    name: 'Fresh Bio-Digital',
-    subtitle: 'Lush Spring Mint & Blooming Eco-System',
-    accent: '#34d399',
-    badgeClass: 'border-emerald-400/50 text-emerald-200 shadow-[0_0_15px_rgba(52,211,153,0.35)]',
-    component: PortfolioV6_2
+    subversions: [
+      {
+        key: 'v6.1',
+        label: 'V6.1',
+        name: 'Volcanic Ivy',
+        subtitle: 'Volcanic Black & Toxic Ivy Cyber-Vines',
+        accent: '#10b981',
+        badgeClass: 'border-emerald-500/50 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.35)]',
+        component: PortfolioV6_1
+      },
+      {
+        key: 'v6.2',
+        label: 'V6.2',
+        name: 'Fresh Bio-Digital',
+        subtitle: 'Lush Spring Mint & Blooming Eco-System',
+        accent: '#34d399',
+        badgeClass: 'border-emerald-400/50 text-emerald-200 shadow-[0_0_15px_rgba(52,211,153,0.35)]',
+        component: PortfolioV6_2
+      }
+    ]
   }
 ];
+
+// Flat list for quick lookup
+const ALL_VERSIONS: VersionMeta[] = VERSION_GROUPS.flatMap((g) => g.subversions);
 
 export const App: React.FC = () => {
   // 1. Single Version State
   const [activeVersion, setActiveVersion] = useState<VersionKey>(() => {
     const saved = localStorage.getItem('portfolio_active_version');
-    const valid = VERSIONS.some((v) => v.key === saved);
+    const valid = ALL_VERSIONS.some((v) => v.key === saved);
     return valid ? (saved as VersionKey) : 'v6.2';
   });
 
@@ -139,17 +191,23 @@ export const App: React.FC = () => {
   // 3. Side-by-Side Versions for Compare Mode
   const [leftVersion, setLeftVersion] = useState<VersionKey>(() => {
     const saved = localStorage.getItem('portfolio_compare_left');
-    const valid = VERSIONS.some((v) => v.key === saved);
+    const valid = ALL_VERSIONS.some((v) => v.key === saved);
     return valid ? (saved as VersionKey) : 'v4.1';
   });
 
   const [rightVersion, setRightVersion] = useState<VersionKey>(() => {
     const saved = localStorage.getItem('portfolio_compare_right');
-    const valid = VERSIONS.some((v) => v.key === saved);
+    const valid = ALL_VERSIONS.some((v) => v.key === saved);
     return valid ? (saved as VersionKey) : 'v4.2';
   });
 
-  // 4. Panel Minimized/Expanded State
+  // 4. Compare Mode Active Target Slot (Which slot to assign next when clicking a subversion)
+  const [targetSlot, setTargetSlot] = useState<'left' | 'right'>('left');
+
+  // 5. Accordion Group State (Initially all collapsed, or group containing active version)
+  const [openGroupId, setOpenGroupId] = useState<string | null>(null);
+
+  // 6. Panel Minimized/Expanded State
   const [isMinimized, setIsMinimized] = useState<boolean>(false);
 
   // Save changes to localStorage
@@ -182,21 +240,40 @@ export const App: React.FC = () => {
     localStorage.setItem('portfolio_compare_right', temp);
   };
 
+  // Subversion selection handler depending on Compare Mode
+  const handleSubversionClick = (key: VersionKey) => {
+    if (!isCompareMode) {
+      handleSelectVersion(key);
+    } else {
+      if (targetSlot === 'left') {
+        handleSelectLeft(key);
+        setTargetSlot('right');
+      } else {
+        handleSelectRight(key);
+        setTargetSlot('left');
+      }
+    }
+  };
+
+  const toggleGroup = (groupId: string) => {
+    setOpenGroupId((prev) => (prev === groupId ? null : groupId));
+  };
+
   // Sync document title
   useEffect(() => {
     if (isCompareMode) {
       document.title = `Compare // ${leftVersion.toUpperCase()} vs ${rightVersion.toUpperCase()} // Khagesh Portfolio`;
     } else {
-      const current = VERSIONS.find((v) => v.key === activeVersion);
+      const current = ALL_VERSIONS.find((v) => v.key === activeVersion);
       if (current) {
         document.title = `Khagesh // ${current.label} (${current.name})`;
       }
     }
   }, [isCompareMode, activeVersion, leftVersion, rightVersion]);
 
-  const activeMeta = VERSIONS.find((v) => v.key === activeVersion) || VERSIONS[0];
-  const leftMeta = VERSIONS.find((v) => v.key === leftVersion) || VERSIONS[5];
-  const rightMeta = VERSIONS.find((v) => v.key === rightVersion) || VERSIONS[6];
+  const activeMeta = ALL_VERSIONS.find((v) => v.key === activeVersion) || ALL_VERSIONS[0];
+  const leftMeta = ALL_VERSIONS.find((v) => v.key === leftVersion) || ALL_VERSIONS[5];
+  const rightMeta = ALL_VERSIONS.find((v) => v.key === rightVersion) || ALL_VERSIONS[6];
 
   const ActiveComponent = activeMeta.component;
   const LeftComponent = leftMeta.component;
@@ -205,7 +282,7 @@ export const App: React.FC = () => {
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-black text-white select-none">
       {/* =========================================================================
-          1. FLOATING DRAGGABLE GLASSMORPHIC CONTROL PALETTE (Framer Motion)
+          1. FLOATING DRAGGABLE GLASSMORPHIC ACCORDION CONTROL PALETTE
           ========================================================================= */}
       <motion.div
         drag
@@ -213,9 +290,9 @@ export const App: React.FC = () => {
         initial={{ x: 0, y: 0 }}
         className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[300] pointer-events-auto"
       >
-        <div className="w-[320px] sm:w-[360px] rounded-2xl bg-black/85 backdrop-blur-2xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-4 text-xs transition-all duration-200">
+        <div className="w-[330px] sm:w-[370px] max-h-[88vh] flex flex-col rounded-2xl bg-black/85 backdrop-blur-2xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-4 text-xs transition-all duration-200">
           {/* Header Bar & Drag Handle */}
-          <div className="flex items-center justify-between pb-3 border-b border-white/10 cursor-grab active:cursor-grabbing select-none">
+          <div className="flex items-center justify-between pb-3 border-b border-white/10 cursor-grab active:cursor-grabbing select-none shrink-0">
             <div className="flex items-center space-x-2">
               <GripVertical className="w-4 h-4 text-white/50 shrink-0" />
               <div className="flex flex-col">
@@ -253,7 +330,7 @@ export const App: React.FC = () => {
             </button>
           </div>
 
-          {/* Palette Content (collapsible) */}
+          {/* Palette Content (Collapsible) */}
           <AnimatePresence initial={false}>
             {!isMinimized && (
               <motion.div
@@ -261,10 +338,10 @@ export const App: React.FC = () => {
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.2 }}
-                className="overflow-hidden"
+                className="overflow-y-auto pr-1 mt-3 space-y-3 scrollbar-none"
               >
                 {/* Compare Mode Toggle Switch */}
-                <div className="mt-3 flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 border border-white/10">
+                <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 border border-white/10">
                   <div className="flex items-center space-x-2 font-mono text-[11px] text-white/90">
                     <Columns className="w-3.5 h-3.5 text-cyan-400" />
                     <span>COMPARE MODE</span>
@@ -288,134 +365,235 @@ export const App: React.FC = () => {
                   </button>
                 </div>
 
-                {/* MODE A: Single Version Selector Grid (When Compare Mode is OFF) */}
-                {!isCompareMode ? (
-                  <div className="mt-3 space-y-3">
-                    <div className="flex items-center justify-between text-[10px] font-mono text-white/60 tracking-wider">
-                      <span>SELECT VERSION</span>
-                      <span>9 EDITIONS</span>
-                    </div>
-
-                    {/* Version Buttons Grid */}
-                    <div className="grid grid-cols-3 gap-1.5">
-                      {VERSIONS.map((v) => {
-                        const isCurrent = activeVersion === v.key;
-                        return (
-                          <button
-                            key={v.key}
-                            onClick={() => handleSelectVersion(v.key)}
-                            style={{
-                              borderColor: isCurrent ? v.accent : undefined,
-                              backgroundColor: isCurrent ? `${v.accent}20` : undefined,
-                              color: isCurrent ? '#ffffff' : undefined
-                            }}
-                            className={`px-2 py-1.5 rounded-lg border text-center transition-all duration-150 ${
-                              isCurrent
-                                ? 'border-current font-bold shadow-[0_0_12px_rgba(255,255,255,0.2)]'
-                                : 'border-white/10 bg-white/[0.03] text-white/70 hover:bg-white/[0.08] hover:border-white/20'
-                            }`}
-                          >
-                            <div className="font-mono text-xs">{v.label}</div>
-                            <div className="text-[9px] truncate opacity-80">{v.name}</div>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {/* Active Version Details Card */}
-                    <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 space-y-1">
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] text-white/50 uppercase">
-                          ACTIVE ARCHITECTURE
-                        </span>
-                        <span
-                          className="text-[10px] font-mono px-2 py-0.5 rounded-full border"
-                          style={{
-                            borderColor: `${activeMeta.accent}60`,
-                            color: activeMeta.accent
-                          }}
-                        >
-                          {activeMeta.label}
-                        </span>
-                      </div>
-                      <div className="font-sans font-semibold text-white text-xs">
-                        {activeMeta.name}
-                      </div>
-                      <div className="text-[10px] text-white/60 leading-tight">
-                        {activeMeta.subtitle}
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  /* MODE B: Dual Split-Screen Selectors (When Compare Mode is ON) */
-                  <div className="mt-3 space-y-3">
-                    <div className="flex items-center justify-between text-[10px] font-mono text-white/60 tracking-wider">
-                      <span>SPLIT-SCREEN COMPARISON</span>
+                {/* Compare Mode Target Slot Selector (Visible when Compare Mode is ON) */}
+                {isCompareMode && (
+                  <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 space-y-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono text-white/60">
+                      <span>ASSIGNING TARGET</span>
                       <button
                         onClick={handleSwapVersions}
                         className="inline-flex items-center space-x-1 text-cyan-400 hover:text-cyan-300 font-mono transition-colors"
                         title="Swap Left and Right"
                       >
                         <ArrowLeftRight className="w-3 h-3" />
-                        <span>SWAP</span>
+                        <span>SWAP SLOTS</span>
                       </button>
                     </div>
 
-                    {/* Selectors for Left and Right Viewports */}
-                    <div className="grid grid-cols-2 gap-2">
-                      {/* Left Viewport Selection */}
-                      <div className="p-2 rounded-xl bg-white/[0.04] border border-white/10 space-y-1.5">
-                        <div className="flex items-center space-x-1 text-[10px] font-mono text-cyan-300">
-                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                          <span>LEFT PANE</span>
+                    <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
+                      {/* Left Slot Button */}
+                      <button
+                        onClick={() => setTargetSlot('left')}
+                        className={`p-2 rounded-lg border text-left transition-all ${
+                          targetSlot === 'left'
+                            ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200 shadow-[0_0_12px_rgba(0,242,254,0.25)]'
+                            : 'border-white/10 bg-white/[0.02] text-white/60 hover:bg-white/[0.06]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between text-[9px] uppercase tracking-wider mb-0.5">
+                          <span>LEFT SLOT</span>
+                          {targetSlot === 'left' && <span className="text-cyan-300 font-bold">ACTIVE</span>}
                         </div>
-                        <select
-                          value={leftVersion}
-                          onChange={(e) => handleSelectLeft(e.target.value as VersionKey)}
-                          className="w-full bg-black/90 border border-white/20 rounded-lg px-2 py-1 text-xs text-white outline-none cursor-pointer font-mono"
-                          aria-label="Select Left Version"
-                        >
-                          {VERSIONS.map((v) => (
-                            <option key={v.key} value={v.key} className="bg-black text-white">
-                              {v.label} - {v.name}
-                            </option>
-                          ))}
-                        </select>
-                        <div className="text-[9px] text-white/50 truncate">
-                          {leftMeta.subtitle}
-                        </div>
-                      </div>
+                        <div className="font-bold text-white truncate">{leftMeta.label}</div>
+                        <div className="text-[9px] truncate opacity-80">{leftMeta.name}</div>
+                      </button>
 
-                      {/* Right Viewport Selection */}
-                      <div className="p-2 rounded-xl bg-white/[0.04] border border-white/10 space-y-1.5">
-                        <div className="flex items-center space-x-1 text-[10px] font-mono text-emerald-300">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                          <span>RIGHT PANE</span>
+                      {/* Right Slot Button */}
+                      <button
+                        onClick={() => setTargetSlot('right')}
+                        className={`p-2 rounded-lg border text-left transition-all ${
+                          targetSlot === 'right'
+                            ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200 shadow-[0_0_12px_rgba(52,211,153,0.25)]'
+                            : 'border-white/10 bg-white/[0.02] text-white/60 hover:bg-white/[0.06]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between text-[9px] uppercase tracking-wider mb-0.5">
+                          <span>RIGHT SLOT</span>
+                          {targetSlot === 'right' && <span className="text-emerald-300 font-bold">ACTIVE</span>}
                         </div>
-                        <select
-                          value={rightVersion}
-                          onChange={(e) => handleSelectRight(e.target.value as VersionKey)}
-                          className="w-full bg-black/90 border border-white/20 rounded-lg px-2 py-1 text-xs text-white outline-none cursor-pointer font-mono"
-                          aria-label="Select Right Version"
-                        >
-                          {VERSIONS.map((v) => (
-                            <option key={v.key} value={v.key} className="bg-black text-white">
-                              {v.label} - {v.name}
-                            </option>
-                          ))}
-                        </select>
-                        <div className="text-[9px] text-white/50 truncate">
-                          {rightMeta.subtitle}
-                        </div>
-                      </div>
+                        <div className="font-bold text-white truncate">{rightMeta.label}</div>
+                        <div className="text-[9px] truncate opacity-80">{rightMeta.name}</div>
+                      </button>
                     </div>
 
-                    <div className="text-[10px] text-white/40 font-mono text-center leading-tight">
-                      Scroll and interact with each side independently to compare layouts, 3D
-                      interactivity, and typography.
+                    <div className="text-[9px] text-white/40 font-mono text-center">
+                      Click any sub-version below to assign to the active {targetSlot.toUpperCase()} slot.
                     </div>
                   </div>
                 )}
+
+                {/* ACCORDION CATEGORY GROUPS (V1, V2, V3, V4, V6) */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-white/60 px-1 tracking-wider uppercase">
+                    <span>ARCHITECTURAL CATEGORIES</span>
+                    <span>5 SERIES</span>
+                  </div>
+
+                  {VERSION_GROUPS.map((group) => {
+                    const isOpen = openGroupId === group.id;
+                    const hasActive = isCompareMode
+                      ? group.subversions.some((s) => s.key === leftVersion || s.key === rightVersion)
+                      : group.subversions.some((s) => s.key === activeVersion);
+
+                    return (
+                      <div
+                        key={group.id}
+                        className="rounded-xl border border-white/10 bg-white/[0.02] overflow-hidden transition-colors"
+                      >
+                        {/* Accordion Category Header */}
+                        <button
+                          onClick={() => toggleGroup(group.id)}
+                          className="w-full px-3 py-2.5 flex items-center justify-between hover:bg-white/[0.05] transition-colors select-none text-left"
+                        >
+                          <div className="flex items-center space-x-2.5">
+                            {/* Group Badge */}
+                            <span
+                              className="px-2 py-0.5 rounded font-mono text-[10px] font-bold border"
+                              style={{
+                                borderColor: `${group.accent}60`,
+                                color: group.accent,
+                                backgroundColor: `${group.accent}15`
+                              }}
+                            >
+                              {group.label}
+                            </span>
+
+                            {/* Group Name */}
+                            <span className="font-sans font-semibold text-xs text-white">
+                              {group.name}
+                            </span>
+
+                            {/* Has Active Subversion Dot */}
+                            {hasActive && (
+                              <span
+                                className="w-1.5 h-1.5 rounded-full animate-pulse"
+                                style={{ backgroundColor: group.accent }}
+                              />
+                            )}
+                          </div>
+
+                          <div className="flex items-center space-x-2 text-white/50">
+                            <span className="text-[9px] font-mono">
+                              {group.subversions.length} {group.subversions.length === 1 ? 'Edition' : 'Editions'}
+                            </span>
+                            <motion.div
+                              animate={{ rotate: isOpen ? 180 : 0 }}
+                              transition={{ duration: 0.2 }}
+                            >
+                              <ChevronDown className="w-3.5 h-3.5 text-white/60" />
+                            </motion.div>
+                          </div>
+                        </button>
+
+                        {/* Accordion Body (Sub-versions) */}
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.22, ease: 'easeInOut' }}
+                              className="overflow-hidden border-t border-white/5 bg-black/40 px-2.5 py-2 space-y-1.5"
+                            >
+                              {group.subversions.map((sub) => {
+                                const isCurrentActive = !isCompareMode && activeVersion === sub.key;
+                                const isLeft = isCompareMode && leftVersion === sub.key;
+                                const isRight = isCompareMode && rightVersion === sub.key;
+
+                                return (
+                                  <div
+                                    key={sub.key}
+                                    onClick={() => handleSubversionClick(sub.key)}
+                                    className={`p-2 rounded-lg border transition-all cursor-pointer select-none ${
+                                      isCurrentActive
+                                        ? 'border-current bg-white/[0.08] shadow-[0_0_12px_rgba(255,255,255,0.2)]'
+                                        : isLeft || isRight
+                                        ? 'border-current bg-white/[0.06]'
+                                        : 'border-white/10 bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/20'
+                                    }`}
+                                    style={{
+                                      borderColor:
+                                        isCurrentActive || isLeft || isRight
+                                          ? sub.accent
+                                          : undefined,
+                                      color:
+                                        isCurrentActive || isLeft || isRight
+                                          ? sub.accent
+                                          : '#ffffff'
+                                    }}
+                                  >
+                                    <div className="flex items-center justify-between">
+                                      <div className="flex items-center space-x-1.5">
+                                        <span className="font-mono text-xs font-bold">
+                                          {sub.label}
+                                        </span>
+                                        <span className="text-white/40">//</span>
+                                        <span className="font-sans font-semibold text-xs text-white">
+                                          {sub.name}
+                                        </span>
+                                      </div>
+
+                                      {/* Selection Status Badge */}
+                                      <div className="flex items-center space-x-1">
+                                        {!isCompareMode && isCurrentActive && (
+                                          <span className="inline-flex items-center space-x-1 text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-white">
+                                            <Check className="w-2.5 h-2.5 text-emerald-400" />
+                                            <span>ACTIVE</span>
+                                          </span>
+                                        )}
+
+                                        {isCompareMode && (
+                                          <div className="flex items-center space-x-1">
+                                            {/* Set to Left Slot button */}
+                                            <button
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleSelectLeft(sub.key);
+                                              }}
+                                              className={`px-1.5 py-0.5 rounded text-[8px] font-mono border transition-colors ${
+                                                isLeft
+                                                  ? 'border-cyan-400 bg-cyan-400 text-black font-bold'
+                                                  : 'border-white/20 text-white/60 hover:text-cyan-300 hover:border-cyan-400/50'
+                                              }`}
+                                              title="Assign to Left Viewport"
+                                            >
+                                              L
+                                            </button>
+
+                                            {/* Set to Right Slot button */}
+                                            <button
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleSelectRight(sub.key);
+                                              }}
+                                              className={`px-1.5 py-0.5 rounded text-[8px] font-mono border transition-colors ${
+                                                isRight
+                                                  ? 'border-emerald-400 bg-emerald-400 text-black font-bold'
+                                                  : 'border-white/20 text-white/60 hover:text-emerald-300 hover:border-emerald-400/50'
+                                              }`}
+                                              title="Assign to Right Viewport"
+                                            >
+                                              R
+                                            </button>
+                                          </div>
+                                        )}
+                                      </div>
+                                    </div>
+
+                                    {/* Subtitle */}
+                                    <div className="text-[10px] text-white/60 font-sans mt-0.5">
+                                      {sub.subtitle}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  })}
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -442,38 +620,38 @@ export const App: React.FC = () => {
           </AnimatePresence>
         </div>
       ) : (
-        /* Split-Screen Compare Mode (Side-by-Side Viewports) */
+        /* Split-Screen Compare Mode with CSS Scale Wrapper Fix */
         <div className="flex w-full h-screen overflow-hidden divide-x divide-white/20 select-none bg-black">
           {/* Left Viewport Pane */}
-          <div
-            className="relative w-1/2 h-full overflow-y-auto"
-            style={{ transform: 'translate3d(0, 0, 0)' }}
-          >
+          <div className="w-1/2 h-screen overflow-hidden relative">
             {/* Viewport Indicator Badge */}
-            <div className="fixed top-4 left-4 z-40 pointer-events-none inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-cyan-500/40 text-xs font-mono shadow-[0_0_20px_rgba(0,242,254,0.25)]">
+            <div className="absolute top-4 left-4 z-40 pointer-events-none inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-cyan-500/40 text-xs font-mono shadow-[0_0_20px_rgba(0,242,254,0.25)]">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
               <span className="text-white font-bold">{leftMeta.label}</span>
               <span className="text-white/40">//</span>
               <span className="text-cyan-300">{leftMeta.name}</span>
             </div>
 
-            <LeftComponent />
+            {/* Scale Wrapper: renders at full desktop width & height then scales down 50% */}
+            <div className="w-[200%] h-[200%] origin-top-left scale-50">
+              <LeftComponent />
+            </div>
           </div>
 
           {/* Right Viewport Pane */}
-          <div
-            className="relative w-1/2 h-full overflow-y-auto"
-            style={{ transform: 'translate3d(0, 0, 0)' }}
-          >
+          <div className="w-1/2 h-screen overflow-hidden relative">
             {/* Viewport Indicator Badge */}
-            <div className="fixed top-4 left-4 z-40 pointer-events-none inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-emerald-500/40 text-xs font-mono shadow-[0_0_20px_rgba(16,185,129,0.25)]">
+            <div className="absolute top-4 right-4 z-40 pointer-events-none inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-emerald-500/40 text-xs font-mono shadow-[0_0_20px_rgba(16,185,129,0.25)]">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-white font-bold">{rightMeta.label}</span>
               <span className="text-white/40">//</span>
               <span className="text-emerald-300">{rightMeta.name}</span>
             </div>
 
-            <RightComponent />
+            {/* Scale Wrapper: renders at full desktop width & height then scales down 50% */}
+            <div className="w-[200%] h-[200%] origin-top-left scale-50">
+              <RightComponent />
+            </div>
           </div>
         </div>
       )}
