@@ -1,21 +1,22 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles, Github, Linkedin, FileText, Compass } from 'lucide-react';
+import { ArrowDown, Sparkles, Github, Linkedin, Mail } from 'lucide-react';
 import { HERO_DATA } from '../../data/portfolioData';
+import { TypewriterText } from '../ui/TypewriterText';
 
 export const HeroSectionV4: React.FC = () => {
   return (
     <section
       id="hero-v4"
-      className="relative w-full min-h-full snap-start flex items-center justify-center overflow-hidden py-20 pointer-events-none"
+      className="relative w-full min-h-screen snap-start flex items-center justify-center overflow-hidden py-16 pointer-events-none"
     >
       {/* Radiant Deep Teal & Porcelain Ambient Halo */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[850px] bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.25)_0%,rgba(13,78,77,0.18)_40%,transparent_70%)] rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/4 right-1/4 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-white/10 rounded-full blur-[170px] pointer-events-none" />
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-teal-500/15 rounded-full blur-[160px] pointer-events-none" />
 
-      {/* Foreground Container: Cloned V2 Editorial Layout (Headshot on LEFT, Typography on RIGHT) */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-none">
+      {/* Foreground Container: Substantial top padding prevents navbar collision and breathes */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-none pt-28 sm:pt-32 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center pointer-events-none">
           
           {/* Left Column (lg:col-span-5): High-Fashion Luxury Headshot Container */}
@@ -50,23 +51,26 @@ export const HeroSectionV4: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-xs font-serif font-bold text-white tracking-wider">
-                          KHAGESH
+                          {HERO_DATA.name}
                         </div>
                         <div className="text-[10px] font-mono text-teal-300 tracking-widest mt-0.5">
-                          PRINCIPAL ARCHITECT
+                          AI SYSTEMS ARCHITECT
                         </div>
                       </div>
-                      <div className="text-[10px] font-serif px-2 py-0.5 rounded border border-white/40 text-white">
-                        NO. 01
+                      <div className="text-[10px] font-mono px-2.5 py-1 rounded-md border border-teal-400/40 text-teal-200 bg-teal-950/60 font-medium uppercase tracking-wider">
+                        ALL SYSTEMS NOMINAL
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Bottom luxury insignia */}
-                <div className="mt-3 flex items-center justify-between text-[10px] font-serif text-teal-200/80 px-2">
-                  <span>METICULOUS PARADIGMS</span>
-                  <span>NEURAL SYSTEMS</span>
+                {/* Archival metadata under Portrait */}
+                <div className="mt-3.5 px-2 flex items-center justify-between text-[11px] font-mono text-teal-100">
+                  <span className="flex items-center space-x-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-300 animate-pulse shrink-0" />
+                    <span>{HERO_DATA.location}</span>
+                  </span>
+                  <span className="text-teal-300 font-bold uppercase">ONLINE</span>
                 </div>
               </div>
             </motion.div>
@@ -97,7 +101,7 @@ export const HeroSectionV4: React.FC = () => {
             >
               <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-white leading-[1.04]">
                 <span className="bg-gradient-to-r from-white via-slate-100 to-teal-200 bg-clip-text text-transparent drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)]">
-                  Khagesh
+                  {HERO_DATA.name}
                 </span>
               </h1>
             </motion.div>
@@ -110,10 +114,10 @@ export const HeroSectionV4: React.FC = () => {
               className="mt-6 max-w-2xl pointer-events-none"
             >
               <h2 className="font-serif text-xl sm:text-2xl text-white font-light tracking-wide leading-snug">
-                AI & Autonomous Systems Architect // Creative Technologist
+                <TypewriterText text={HERO_DATA.role} speed={30} cursorClassName="text-teal-300" />
               </h2>
               <p className="mt-4 text-base sm:text-lg text-teal-50/90 font-light font-sans leading-relaxed">
-                Engineering at the intersection of deep neural networks, accelerated spatial graphics, and high-concurrency runtime environments with porcelain clarity.
+                {HERO_DATA.summary}
               </p>
             </motion.div>
 
@@ -130,44 +134,44 @@ export const HeroSectionV4: React.FC = () => {
                 className="group relative inline-flex items-center space-x-3 px-8 py-4 rounded-full font-serif text-xs tracking-widest text-[#011414] bg-gradient-to-r from-teal-200 via-white to-teal-300 font-bold uppercase transition-all duration-300 shadow-[0_0_30px_rgba(45,212,191,0.45)] hover:shadow-[0_0_45px_rgba(45,212,191,0.7)] hover:scale-[1.03] pointer-events-auto"
               >
                 <Sparkles className="w-4 h-4 text-[#011414] group-hover:rotate-45 transition-transform duration-300" />
-                <span>INITIATE CONSULTATION</span>
+                <span>{HERO_DATA.ctaPrimary}</span>
               </a>
 
               {/* Secondary Archival CTA */}
               <a
                 href="#projects-v4"
-                className="inline-flex items-center space-x-2 px-8 py-4 rounded-full font-serif text-xs tracking-widest text-white bg-[#021b1b]/70 hover:bg-[#021b1b]/95 border border-white/30 backdrop-blur-xl transition-all duration-300 hover:border-white/60 hover:shadow-[0_0_20px_rgba(45,212,191,0.2)] hover:scale-[1.03] pointer-events-auto"
+                className="inline-flex items-center space-x-2 px-8 py-4 rounded-full font-serif text-xs font-bold tracking-widest uppercase text-white bg-[#021b1b]/85 hover:bg-[#021b1b] border border-white/40 backdrop-blur-xl transition-all duration-300 hover:border-teal-300 hover:shadow-[0_0_20px_rgba(45,212,191,0.25)] hover:scale-[1.03] pointer-events-auto shadow-md"
               >
-                <span>CURATED ARCHIVE</span>
-                <Compass className="w-3.5 h-3.5 text-teal-300" />
+                <ArrowDown className="w-3.5 h-3.5 text-teal-200" />
+                <span>{HERO_DATA.ctaSecondary}</span>
               </a>
 
-              {/* Social Pillars */}
+              {/* Three circular social icons: GitHub, LinkedIn, Email */}
               <div className="flex items-center space-x-2.5 pt-2 sm:pt-0 pointer-events-none">
                 <a
-                  href="https://github.com"
+                  href={HERO_DATA.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3.5 rounded-full bg-[#021b1b]/70 hover:bg-[#021b1b]/95 border border-white/25 text-teal-100 hover:text-white hover:border-white/60 transition-all duration-200 pointer-events-auto shadow-[0_0_15px_rgba(45,212,191,0.15)]"
-                  aria-label="GitHub Archive"
+                  className="p-3.5 rounded-full bg-[#021b1b]/80 hover:bg-[#021b1b] border border-white/30 text-teal-100 hover:text-white hover:border-teal-300 transition-all duration-200 pointer-events-auto shadow-[0_0_15px_rgba(45,212,191,0.15)]"
+                  aria-label="GitHub Profile"
                 >
                   <Github className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href={HERO_DATA.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3.5 rounded-full bg-[#021b1b]/70 hover:bg-[#021b1b]/95 border border-white/25 text-teal-100 hover:text-white hover:border-white/60 transition-all duration-200 pointer-events-auto shadow-[0_0_15px_rgba(45,212,191,0.15)]"
+                  className="p-3.5 rounded-full bg-[#021b1b]/80 hover:bg-[#021b1b] border border-white/30 text-teal-100 hover:text-white hover:border-teal-300 transition-all duration-200 pointer-events-auto shadow-[0_0_15px_rgba(45,212,191,0.15)]"
                   aria-label="LinkedIn Profile"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
                 <a
-                  href="#about-v4"
-                  className="p-3.5 rounded-full bg-[#021b1b]/70 hover:bg-[#021b1b]/95 border border-white/25 text-teal-100 hover:text-white hover:border-white/60 transition-all duration-200 pointer-events-auto shadow-[0_0_15px_rgba(45,212,191,0.15)]"
-                  aria-label="Curator Bio"
+                  href={`mailto:${HERO_DATA.email}`}
+                  className="p-3.5 rounded-full bg-[#021b1b]/80 hover:bg-[#021b1b] border border-white/30 text-teal-100 hover:text-white hover:border-teal-300 transition-all duration-200 pointer-events-auto shadow-[0_0_15px_rgba(45,212,191,0.15)]"
+                  aria-label="Email Transmission"
                 >
-                  <FileText className="w-4 h-4" />
+                  <Mail className="w-4 h-4" />
                 </a>
               </div>
             </motion.div>

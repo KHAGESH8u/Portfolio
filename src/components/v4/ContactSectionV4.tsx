@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MapPin, CheckCircle, ArrowRight, Clock, Send } from 'lucide-react';
+import { Mail, CheckCircle, Clock, Send, Github, Shield } from 'lucide-react';
 
 export const ContactSectionV4: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -25,7 +25,7 @@ export const ContactSectionV4: React.FC = () => {
   return (
     <section
       id="contact-v4"
-      className="relative w-full min-h-full snap-start flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none"
+      className="relative w-full min-h-screen snap-start flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-auto"
     >
       {/* Background ambient lighting */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-teal-500/10 rounded-full blur-[170px] pointer-events-none" />
@@ -34,17 +34,15 @@ export const ContactSectionV4: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 pointer-events-none">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#042626] border border-white/30 text-xs font-serif text-white tracking-widest uppercase mb-3 pointer-events-auto">
-            <span>CHAPTER VI</span>
-            <span>//</span>
-            <span>COMMUNICATION</span>
+            <span>TERMINAL // TRANSMISSION</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
             <span className="bg-gradient-to-r from-white via-slate-100 to-teal-200 bg-clip-text text-transparent">
-              Initiate Consultation
+              Initiate Transmission
             </span>
           </h2>
           <p className="mt-3 text-base sm:text-lg text-teal-50 font-light font-sans max-w-xl mx-auto leading-relaxed">
-            Open to executive leadership roles, high-dimensional AI advisory, and select creative technology commissions.
+            Direct neural uplink for research collaborations, autonomous systems architecture, and technical advisory.
           </p>
         </div>
 
@@ -60,7 +58,7 @@ export const ContactSectionV4: React.FC = () => {
           >
             <div className="rounded-3xl bg-[#021b1b]/85 backdrop-blur-3xl border border-white/25 p-7 sm:p-8 shadow-2xl pointer-events-auto">
               <h3 className="font-serif text-2xl font-normal text-white mb-6 pb-4 border-b border-white/15">
-                Studio Despatch
+                Transmission Uplink
               </h3>
 
               <div className="space-y-5 text-sm font-sans font-light">
@@ -70,31 +68,33 @@ export const ContactSectionV4: React.FC = () => {
                   </div>
                   <div>
                     <div className="text-[10px] font-mono text-teal-300 uppercase tracking-widest">
-                      ELECTRONIC COMMUNIQUE
+                      DIRECT EMAIL
                     </div>
                     <a
-                      href="mailto:contact@khagesh.dev"
+                      href="mailto:khagesh@khagesh.dev"
                       className="text-white hover:text-teal-200 transition-colors font-serif text-base"
                     >
-                      contact@khagesh.dev
+                      khagesh@khagesh.dev
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-3.5">
                   <div className="w-8 h-8 rounded-full bg-[#042626] border border-white/20 flex items-center justify-center text-white shrink-0 mt-0.5">
-                    <MapPin className="w-4 h-4" />
+                    <Github className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="text-[10px] font-mono text-teal-300 uppercase tracking-widest">
-                      PHYSICAL LOCATION
+                      GITHUB REPOSITORY
                     </div>
-                    <div className="text-white font-serif text-base">
-                      San Francisco, California
-                    </div>
-                    <div className="text-xs text-teal-200/80 mt-0.5">
-                      Available for worldwide deployment & executive advisory
-                    </div>
+                    <a
+                      href="https://github.com/KHAGESH8u"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-white hover:text-teal-200 transition-colors font-serif text-base"
+                    >
+                      @KHAGESH8u
+                    </a>
                   </div>
                 </div>
 
@@ -109,33 +109,18 @@ export const ContactSectionV4: React.FC = () => {
                     <div className="text-white font-serif text-base">
                       &lt; 24 Hours Guaranteed
                     </div>
-                    <div className="text-xs text-teal-200/80 mt-0.5">
-                      PCP protocol encrypted routing
-                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Direct channels */}
-              <div className="mt-8 pt-6 border-t border-white/15 flex items-center justify-between text-xs font-serif text-white">
+              {/* Quick action button for secure email */}
+              <div className="mt-8 pt-6 border-t border-white/15">
                 <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center space-x-1.5 hover:text-teal-200 transition-colors"
+                  href="mailto:khagesh@khagesh.dev?subject=Transmission%20Initiative"
+                  className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full bg-[#042626] border border-white/40 hover:border-white text-white font-serif text-xs tracking-widest uppercase transition-all duration-300 shadow-[0_0_20px_rgba(45,212,191,0.2)]"
                 >
-                  <span>GITHUB ARCHIVE</span>
-                  <ArrowRight className="w-3 h-3 text-teal-300" />
-                </a>
-                <span className="text-white/20">•</span>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center space-x-1.5 hover:text-teal-200 transition-colors"
-                >
-                  <span>LINKEDIN DOSSIER</span>
-                  <ArrowRight className="w-3 h-3 text-teal-300" />
+                  <Shield className="w-4 h-4 text-teal-300" />
+                  <span>[ SECURE EMAIL ]</span>
                 </a>
               </div>
             </div>
@@ -181,7 +166,7 @@ export const ContactSectionV4: React.FC = () => {
                       <input
                         type="text"
                         required
-                        placeholder="Lady Jane Sterling"
+                        placeholder="Dr. Julian Vance"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="w-full px-4 py-3 rounded-2xl bg-[#011414]/80 border border-white/20 focus:border-white focus:outline-none focus:ring-1 focus:ring-white text-sm text-white placeholder-teal-600 font-serif transition-colors"
@@ -195,7 +180,7 @@ export const ContactSectionV4: React.FC = () => {
                       <input
                         type="email"
                         required
-                        placeholder="jane@sterling-corp.com"
+                        placeholder="julian.vance@quantum-ai.org"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full px-4 py-3 rounded-2xl bg-[#011414]/80 border border-white/20 focus:border-white focus:outline-none focus:ring-1 focus:ring-white text-sm text-white placeholder-teal-600 font-serif transition-colors"
@@ -212,7 +197,7 @@ export const ContactSectionV4: React.FC = () => {
                       onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
                       className="w-full px-4 py-3 rounded-2xl bg-[#011414]/80 border border-white/20 focus:border-white focus:outline-none focus:ring-1 focus:ring-white text-sm text-white font-serif transition-colors"
                     >
-                      <option value="executive" className="bg-[#021b1b] text-white">Staff / Senior Engineering Appointment</option>
+                      <option value="executive" className="bg-[#021b1b] text-white">AI Research & Engineering Opportunity</option>
                       <option value="advisory" className="bg-[#021b1b] text-white">High-Dimensional AI Architecture & Strategy Advisory</option>
                       <option value="creative" className="bg-[#021b1b] text-white">Spatial Computing & High-Performance WebGL Commission</option>
                       <option value="general" className="bg-[#021b1b] text-white">General Inquiry or Colloquium Invitation</option>

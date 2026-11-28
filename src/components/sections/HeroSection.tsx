@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles, Mail, Github, Linkedin, FileText, MapPin, CheckCircle2 } from 'lucide-react';
-import { HeroCanvas } from '../3d/HeroCanvas';
+import { ArrowDown, Sparkles, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { HERO_DATA } from '../../data/portfolioData';
+import { TypewriterText } from '../ui/TypewriterText';
 
 interface HeroSectionProps {
   isCanvasReady?: boolean;
@@ -10,26 +10,15 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  isCanvasReady = true,
   isUiReady = true
 }) => {
   return (
-    <section id="hero" className="relative w-full min-h-full flex items-center justify-center overflow-hidden pt-28 pb-16">
-      {/* 3D WebGL Canvas Scene in Background */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isCanvasReady ? 1 : 0 }}
-        transition={{ duration: 1.2, ease: 'easeOut' }}
-        className="absolute inset-0 w-full h-full"
-      >
-        <HeroCanvas />
-      </motion.div>
-
+    <section id="hero" className="relative w-full min-h-screen snap-start flex items-center justify-center overflow-hidden py-16">
       {/* Radiant ambient glow spots */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute top-1/3 right-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
 
-      {/* Foreground Container: Pointer events none allows full 3D mouse interaction */}
+      {/* Foreground Container: Substantial top padding prevents navbar collision and breathes */}
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         animate={{
@@ -42,7 +31,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           damping: 18,
           delay: 0.15
         }}
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-none"
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-none pt-28 sm:pt-32 pb-10"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center pointer-events-none">
           
@@ -71,8 +60,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <p className="text-sm font-mono text-cyan-400 uppercase tracking-widest mb-1">
                 {HERO_DATA.greeting}
               </p>
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
-                <span className="bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
+              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-[1.04]">
+                <span className="bg-gradient-to-r from-white via-cyan-100 to-slate-300 bg-clip-text text-transparent">
                   {HERO_DATA.name}
                 </span>
               </h1>
@@ -85,28 +74,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ type: 'spring', stiffness: 140, damping: 20, delay: 0.2 }}
               className="mt-3 pointer-events-none select-none"
             >
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-                {HERO_DATA.role}
+              <h2 className="text-lg sm:text-xl lg:text-2xl font-mono font-bold tracking-wider text-cyan-300">
+                <TypewriterText text={HERO_DATA.role} speed={30} cursorClassName="text-cyan-400" />
               </h2>
               <p className="mt-3 text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-xl">
-                {HERO_DATA.tagline}
+                {HERO_DATA.summary}
               </p>
             </motion.div>
 
-            {/* Location & Intro paragraph */}
+            {/* Location */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: 'spring', stiffness: 140, damping: 20, delay: 0.3 }}
               className="mt-4 pointer-events-none"
             >
-              <div className="flex items-center space-x-2 text-xs font-mono text-slate-400 mb-3">
+              <div className="flex items-center space-x-2 text-xs font-mono text-slate-400 mb-1">
                 <MapPin className="w-4 h-4 text-cyan-400" />
                 <span>{HERO_DATA.location}</span>
               </div>
-              <p className="text-sm text-slate-400 leading-relaxed max-w-xl select-none">
-                {HERO_DATA.summary}
-              </p>
             </motion.div>
 
             {/* CTA Buttons & Social Links */}
@@ -117,47 +103,47 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="mt-8 flex flex-wrap items-center gap-4 pointer-events-none"
             >
               <a
-                href="#projects"
-                className="group inline-flex items-center space-x-2 px-6 py-3 rounded-xl font-mono text-xs font-bold tracking-wider text-black bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 transition-all duration-300 shadow-[0_0_25px_rgba(0,242,254,0.35)] hover:shadow-[0_0_35px_rgba(0,242,254,0.5)] hover:scale-[1.02] pointer-events-auto"
+                href="#contact"
+                className="group inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl font-mono text-xs font-bold tracking-wider text-black bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 transition-all duration-300 shadow-[0_0_25px_rgba(0,242,254,0.35)] hover:shadow-[0_0_35px_rgba(0,242,254,0.5)] hover:scale-[1.02] pointer-events-auto"
               >
                 <Sparkles className="w-4 h-4 text-black group-hover:rotate-12 transition-transform duration-300" />
                 <span>{HERO_DATA.ctaPrimary}</span>
               </a>
 
               <a
-                href="#contact"
-                className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl font-mono text-xs font-semibold tracking-wider text-slate-200 bg-slate-900/80 hover:bg-slate-800/80 border border-white/10 hover:border-cyan-500/50 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] pointer-events-auto"
+                href="#projects"
+                className="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl font-mono text-xs font-bold tracking-wider text-white bg-slate-900/90 hover:bg-slate-800 border border-white/20 hover:border-cyan-400 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] shadow-[0_0_15px_rgba(0,0,0,0.5)] pointer-events-auto"
               >
-                <Mail className="w-4 h-4 text-cyan-400" />
+                <ArrowDown className="w-4 h-4 text-cyan-400" />
                 <span>{HERO_DATA.ctaSecondary}</span>
               </a>
 
-              {/* Icon links */}
-              <div className="flex items-center space-x-2 ml-1 pointer-events-none">
+              {/* Three circular social icons: GitHub, LinkedIn, Email */}
+              <div className="flex items-center space-x-2.5 ml-1 pointer-events-none">
                 <a
-                  href="https://github.com"
+                  href={HERO_DATA.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white transition-all duration-200 pointer-events-auto"
+                  className="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 hover:text-white hover:border-cyan-400/50 transition-all duration-200 pointer-events-auto shadow-sm"
                   aria-label="GitHub Profile"
                 >
                   <Github className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href={HERO_DATA.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-cyan-300 transition-all duration-200 pointer-events-auto"
+                  className="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 transition-all duration-200 pointer-events-auto shadow-sm"
                   aria-label="LinkedIn Profile"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
                 <a
-                  href="#about"
-                  className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-purple-300 transition-all duration-200 pointer-events-auto"
-                  aria-label="About Me & Resume"
+                  href={`mailto:${HERO_DATA.email}`}
+                  className="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 transition-all duration-200 pointer-events-auto shadow-sm"
+                  aria-label="Email Transmission"
                 >
-                  <FileText className="w-4 h-4" />
+                  <Mail className="w-4 h-4" />
                 </a>
               </div>
             </motion.div>
@@ -191,28 +177,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent pointer-events-none" />
 
                   {/* Corner Accent Badge */}
-                  <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/10 flex items-center justify-between pointer-events-none">
+                  <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-slate-950/90 backdrop-blur-md border border-white/10 flex items-center justify-between pointer-events-none">
                     <div>
                       <div className="text-xs font-bold text-white font-mono">
-                        KHAGESH
+                        {HERO_DATA.name}
                       </div>
-                      <div className="text-[11px] text-cyan-400 font-mono">
-                        ARCHITECT & CREATIVE TECH
+                      <div className="text-[10px] text-cyan-400 font-mono tracking-wider mt-0.5">
+                        AI SYSTEMS ARCHITECT
                       </div>
                     </div>
-                    <div className="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
-                      <CheckCircle2 className="w-4 h-4" />
+                    <div className="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-400/30 text-[10px] font-mono text-cyan-300 font-semibold uppercase">
+                      ALL SYSTEMS NOMINAL
                     </div>
                   </div>
                 </div>
 
-                {/* Floating Tech Pill Highlights */}
-                <div className="mt-3 flex items-center justify-between text-[11px] font-mono px-2 py-1 text-slate-400 pointer-events-none">
+                {/* Archival metadata under Portrait */}
+                <div className="mt-3 flex items-center justify-between text-[11px] font-mono px-2 py-1 text-slate-300 pointer-events-none">
                   <span className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                    FULL-STACK & 3D
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                    <span>{HERO_DATA.location}</span>
                   </span>
-                  <span className="text-slate-500">SAN FRANCISCO</span>
+                  <span className="text-cyan-400/80 font-semibold uppercase">ONLINE</span>
                 </div>
               </div>
 

@@ -1,343 +1,225 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 interface BootSequenceV5Props {
   onComplete: () => void;
 }
 
-const TERMINAL_LOGS = [
-  'INITIALIZING TENSOR CORES (128/128 CLUSTERS ONLINE)...',
-  'LOADING NEURAL WEIGHTS (TRANSFORMER-XL FP16 KERNEL)...',
-  'ALLOCATING SPATIAL SYNAPSE MESH (150 ACTIVE NODES)...',
-  'CALIBRATING RETINAL OPTIC SENSORS & PARALLAX...',
-  'CONNECTING AUBERGINE & GOLD VOLUMETRIC CHANNELS...',
-  'DISTRIBUTED CONSENSUS ACHIEVED // LATENCY: 0.08ms...',
-  'BIOMETRIC TARGET LOCK: RETINAL MATRIX ACQUIRED...',
-  'SYSTEM V5 // NEURAL ARCHITECTURE ONLINE.'
-];
-
 export const BootSequenceV5: React.FC<BootSequenceV5Props> = ({ onComplete }) => {
-  const targetText = 'SYSTEM V5 // NEURAL ARCHITECTURE ONLINE';
-  const [displayText, setDisplayText] = useState('');
-  const [isDecrypted, setIsDecrypted] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [activeLogs, setActiveLogs] = useState<string[]>([]);
-  const logsContainerRef = useRef<HTMLDivElement>(null);
+  const [isStabilized, setIsStabilized] = useState(false);
 
-  // Cryptographic text scrambling and terminal log streaming
   useEffect(() => {
-    const chars = '0189XZAQKV#$&%0123456789';
-    let frame = 0;
-    const totalFrames = 55; // ~1.8 seconds
+    const startTime = Date.now();
+    const duration = 2400;
 
     const interval = setInterval(() => {
-      frame++;
-      const currentProgress = Math.min(frame / totalFrames, 1);
-      const pct = Math.round(currentProgress * 100);
+      const elapsed = Date.now() - startTime;
+      const pct = Math.min(100, Math.floor((elapsed / duration) * 100));
       setProgress(pct);
 
-      // Stream terminal logs based on progress percentage
-      const logIndex = Math.min(
-        Math.floor(currentProgress * TERMINAL_LOGS.length),
-        TERMINAL_LOGS.length - 1
-      );
-      setActiveLogs(TERMINAL_LOGS.slice(0, logIndex + 1));
-
-      // Decrypt text letter-by-letter
-      const revealedChars = Math.floor(currentProgress * targetText.length);
-      let scrambled = '';
-      for (let i = 0; i < targetText.length; i++) {
-        if (targetText[i] === ' ' || targetText[i] === '/') {
-          scrambled += targetText[i];
-        } else if (i < revealedChars) {
-          scrambled += targetText[i];
-        } else {
-          scrambled += chars[Math.floor(Math.random() * chars.length)];
-        }
-      }
-      setDisplayText(scrambled);
-
-      // Auto-scroll terminal logs to bottom
-      if (logsContainerRef.current) {
-        logsContainerRef.current.scrollTop = logsContainerRef.current.scrollHeight;
+      if (elapsed > 1500) {
+        setIsStabilized(true);
       }
 
-      if (frame >= totalFrames) {
+      if (pct >= 100) {
         clearInterval(interval);
-        setDisplayText(targetText);
-        setIsDecrypted(true);
-        setActiveLogs(TERMINAL_LOGS);
-
-        // Hold completed state for exactly 1.0 second, then dissolve to reveal 3D canvas
         setTimeout(() => {
           onComplete();
-        }, 1000);
+        }, 300);
       }
-    }, 32);
+    }, 25);
 
     return () => clearInterval(interval);
-  }, [onComplete, targetText]);
+  }, [onComplete]);
 
   return (
     <motion.div
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.02 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#07020d] overflow-hidden select-none"
+      exit={{
+        opacity: 0,
+        scale: 1.05,
+        filter: 'blur(10px)',
+        transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] }
+      }}
+      className="fixed inset-0 z-[999] bg-[#07020d] flex flex-col items-center justify-center p-6 select-none overflow-hidden"
     >
-      {/* Deep Aubergine Ambient Radial Bloom */}
-      <div className="absolute w-[650px] h-[650px] rounded-full bg-[radial-gradient(circle_at_center,rgba(126,34,206,0.22)_0%,rgba(88,28,135,0.12)_45%,transparent_70%)] blur-3xl pointer-events-none" />
-      <div className="absolute w-[420px] h-[420px] rounded-full bg-[#d4af37]/10 blur-[130px] pointer-events-none" />
+      {/* Deep Aubergine & Antique Gold Ambient Radial Depth */}
+      <div className="absolute w-[700px] h-[700px] rounded-full bg-[radial-gradient(circle_at_center,rgba(126,34,206,0.22)_0%,rgba(55,18,95,0.15)_45%,transparent_70%)] blur-3xl pointer-events-none" />
+      <div className="absolute w-[500px] h-[500px] rounded-full bg-[#d4af37]/10 blur-[160px] pointer-events-none" />
 
-      {/* High-Precision Concentric Circuit Rings & Biometric Retinal Scanner */}
-      <div className="relative w-72 h-72 sm:w-84 sm:h-84 flex items-center justify-center">
-        <svg
-          viewBox="0 0 400 400"
-          className="w-full h-full filter drop-shadow-[0_0_24px_rgba(212,175,55,0.45)]"
-        >
-          <defs>
-            <linearGradient id="goldCircuitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#fcf8e8" />
-              <stop offset="45%" stopColor="#eed98d" />
-              <stop offset="100%" stopColor="#d4af37" />
-            </linearGradient>
-            <radialGradient id="retinalGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#fcf8e8" stopOpacity="0.95" />
-              <stop offset="40%" stopColor="#eed98d" stopOpacity="0.55" />
-              <stop offset="75%" stopColor="#d4af37" stopOpacity="0.15" />
-              <stop offset="100%" stopColor="#07020d" stopOpacity="0" />
-            </radialGradient>
-          </defs>
+      {/* Centerpiece: Antique Gold Neural Synapse "K" Constellation */}
+      <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center pointer-events-none">
+        
+        {/* Precision Concentric AI Circuit Rings */}
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ repeat: Infinity, duration: 24, ease: 'linear' }}
+          className="absolute inset-0 rounded-full border border-[#d4af37]/25 border-dashed"
+        />
 
-          {/* 1. Outer Calibration Caliper Track (Clockwise Continuous Spin) */}
-          <motion.circle
-            cx="200"
-            cy="200"
-            r="185"
-            fill="none"
-            stroke="#d4af37"
-            strokeWidth="0.8"
-            strokeOpacity="0.35"
-            strokeDasharray="4 8"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-            style={{ originX: '200px', originY: '200px' }}
-          />
+        <motion.div
+          animate={{ rotate: -360 }}
+          transition={{ repeat: Infinity, duration: 16, ease: 'linear' }}
+          className="absolute w-52 h-52 sm:w-64 sm:h-64 rounded-full border border-[#eed98d]/20 border-dotted"
+        />
 
-          {/* Precision Degree Calibrator Ticks */}
-          {Array.from({ length: 36 }).map((_, i) => {
-            const rot = (i * 360) / 36;
-            const isMajor = i % 9 === 0;
-            const isMid = i % 3 === 0;
-            return (
-              <line
-                key={`tick-${i}`}
-                x1="200"
-                y1="18"
-                x2="200"
-                y2={isMajor ? '30' : isMid ? '25' : '22'}
-                stroke="#eed98d"
-                strokeWidth={isMajor ? '1.8' : isMid ? '1.2' : '0.7'}
-                strokeOpacity={isMajor ? '0.9' : isMid ? '0.6' : '0.35'}
-                transform={`rotate(${rot} 200 200)`}
-              />
-            );
-          })}
-
-          {/* 2. Concentric Stepped Circuit Bus Rings (Counter-Rotating) */}
-          <motion.circle
-            cx="200"
-            cy="200"
-            r="164"
-            fill="none"
-            stroke="url(#goldCircuitGrad)"
-            strokeWidth="1.4"
-            strokeOpacity="0.65"
-            strokeDasharray="28 14 6 14"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
-            style={{ originX: '200px', originY: '200px' }}
-          />
-
-          {/* Circuit PCB Vias / Solder Nodes */}
-          {Array.from({ length: 8 }).map((_, i) => {
-            const angle = (i * 360) / 8;
-            const rad = (angle * Math.PI) / 180;
-            const vx = 200 + 164 * Math.cos(rad);
-            const vy = 200 + 164 * Math.sin(rad);
-            return (
-              <g key={`via-${i}`}>
-                <circle cx={vx} cy={vy} r="3" fill="#07020d" stroke="#fcf8e8" strokeWidth="1" />
-                <circle cx={vx} cy={vy} r="1.2" fill="#eed98d" />
-              </g>
-            );
-          })}
-
-          {/* 3. Mid Retinal Segmented Iris Aperture Ring */}
-          <motion.circle
-            cx="200"
-            cy="200"
-            r="120"
-            fill="none"
-            stroke="#d4af37"
-            strokeWidth="1.8"
-            strokeOpacity="0.5"
-            strokeDasharray="16 8 4 8"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
-            style={{ originX: '200px', originY: '200px' }}
-          />
-
-          <motion.circle
-            cx="200"
-            cy="200"
-            r="90"
-            fill="none"
-            stroke="#eed98d"
-            strokeWidth="1.2"
-            strokeOpacity="0.75"
-            strokeDasharray="32 16"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-            style={{ originX: '200px', originY: '200px' }}
-          />
-
-          {/* 4. Retinal Targeting Crosshairs & Corner Brackets */}
-          {/* Top-Left Bracket */}
-          <motion.path
-            d="M 140 170 L 140 140 L 170 140"
-            fill="none"
-            stroke="#fcf8e8"
-            strokeWidth="2"
-            initial={{ scale: 1.2, opacity: 0 }}
-            animate={{ scale: isDecrypted ? 0.95 : 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            style={{ originX: '200px', originY: '200px' }}
-          />
-          {/* Top-Right Bracket */}
-          <motion.path
-            d="M 230 140 L 260 140 L 260 170"
-            fill="none"
-            stroke="#fcf8e8"
-            strokeWidth="2"
-            initial={{ scale: 1.2, opacity: 0 }}
-            animate={{ scale: isDecrypted ? 0.95 : 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            style={{ originX: '200px', originY: '200px' }}
-          />
-          {/* Bottom-Left Bracket */}
-          <motion.path
-            d="M 140 230 L 140 260 L 170 260"
-            fill="none"
-            stroke="#fcf8e8"
-            strokeWidth="2"
-            initial={{ scale: 1.2, opacity: 0 }}
-            animate={{ scale: isDecrypted ? 0.95 : 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            style={{ originX: '200px', originY: '200px' }}
-          />
-          {/* Bottom-Right Bracket */}
-          <motion.path
-            d="M 230 260 L 260 260 L 260 230"
-            fill="none"
-            stroke="#fcf8e8"
-            strokeWidth="2"
-            initial={{ scale: 1.2, opacity: 0 }}
-            animate={{ scale: isDecrypted ? 0.95 : 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            style={{ originX: '200px', originY: '200px' }}
-          />
-
-          {/* Retinal Scanner Crosshair Lines */}
-          <line x1="175" y1="200" x2="192" y2="200" stroke="#fcf8e8" strokeWidth="1.4" />
-          <line x1="208" y1="200" x2="225" y2="200" stroke="#fcf8e8" strokeWidth="1.4" />
-          <line x1="200" y1="175" x2="200" y2="192" stroke="#fcf8e8" strokeWidth="1.4" />
-          <line x1="200" y1="208" x2="200" y2="225" stroke="#fcf8e8" strokeWidth="1.4" />
-
-          {/* 5. Central AI Retinal Pupil Core */}
-          <motion.circle
-            cx="200"
-            cy="200"
-            r="44"
-            fill="url(#retinalGlow)"
-            initial={{ scale: 0.2, opacity: 0 }}
-            animate={{ scale: isDecrypted ? [1, 1.15, 1] : 1, opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            style={{ originX: '200px', originY: '200px' }}
-          />
-
-          {/* Central Target Singularity */}
-          <circle cx="200" cy="200" r="5" fill="#fcf8e8" />
-          <motion.circle
-            cx="200"
-            cy="200"
-            r="18"
-            fill="none"
-            stroke="#eed98d"
-            strokeWidth="1.2"
-            animate={{ scale: [1, 1.3, 1], opacity: [0.8, 0.2, 0.8] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ originX: '200px', originY: '200px' }}
-          />
-        </svg>
-
-        {/* Ambient Pulsing Scanner Glow */}
+        {/* Primary Neural "K" Synapse Network (Antique Gold) */}
         <motion.div
           animate={{
-            scale: [1, 1.15, 1],
-            opacity: [0.25, 0.5, 0.25]
+            scale: isStabilized ? [1, 1.03, 1] : 1,
+            filter: isStabilized
+              ? 'drop-shadow(0 0 25px rgba(212, 175, 55, 0.9)) drop-shadow(0 0 50px rgba(212, 175, 55, 0.4))'
+              : 'drop-shadow(0 0 15px rgba(212, 175, 55, 0.55))'
           }}
-          transition={{ duration: 2.0, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute w-44 h-44 rounded-full bg-[#eed98d]/20 blur-xl pointer-events-none"
+          transition={{ duration: 1.8, repeat: isStabilized ? Infinity : 0, ease: 'easeInOut' }}
+          className="relative z-10 flex items-center justify-center text-[#eed98d]"
+        >
+          <svg viewBox="0 0 200 200" className="w-44 h-44 sm:w-52 sm:h-52 fill-none">
+            <defs>
+              <linearGradient id="v22NeuralGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#fef3c7" />
+                <stop offset="45%" stopColor="#d4af37" />
+                <stop offset="100%" stopColor="#92400e" />
+              </linearGradient>
+              <radialGradient id="v22NodeGoldGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#ffffff" />
+                <stop offset="40%" stopColor="#eed98d" />
+                <stop offset="100%" stopColor="#d4af37" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            {/* Neural Cross-Axon Webbing Lines */}
+            <motion.line
+              x1="65" y1="68" x2="96" y2="76"
+              stroke="#eed98d" strokeWidth="1.2" strokeOpacity="0.45"
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            />
+            <motion.line
+              x1="65" y1="132" x2="94" y2="116"
+              stroke="#eed98d" strokeWidth="1.2" strokeOpacity="0.45"
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            />
+            <motion.line
+              x1="96" y1="76" x2="94" y2="116"
+              stroke="#eed98d" strokeWidth="1.2" strokeOpacity="0.5"
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            />
+
+            {/* Main Neural Axon Pathways Forming "K" */}
+            {/* 1. Vertical Neural Trunk */}
+            <motion.path
+              d="M 65 36 L 65 68 L 65 100 L 65 132 L 65 164"
+              stroke="url(#v22NeuralGoldGrad)"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.0, ease: 'easeOut' }}
+            />
+
+            {/* 2. Upper Synaptic Branch */}
+            <motion.path
+              d="M 65 100 L 96 76 L 122 54 L 148 36"
+              stroke="url(#v22NeuralGoldGrad)"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.2, delay: 0.25, ease: 'easeOut' }}
+            />
+
+            {/* 3. Lower Synaptic Branch */}
+            <motion.path
+              d="M 65 100 L 94 116 L 120 140 L 148 164"
+              stroke="url(#v22NeuralGoldGrad)"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.2, delay: 0.4, ease: 'easeOut' }}
+            />
+
+            {/* Serif Terminals */}
+            <motion.line
+              x1="52" y1="36" x2="78" y2="36"
+              stroke="#eed98d" strokeWidth="1.5" strokeOpacity="0.6"
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+            />
+            <motion.line
+              x1="52" y1="164" x2="78" y2="164"
+              stroke="#eed98d" strokeWidth="1.5" strokeOpacity="0.6"
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            />
+            <motion.line
+              x1="138" y1="36" x2="158" y2="36"
+              stroke="#eed98d" strokeWidth="1.5" strokeOpacity="0.6"
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+              transition={{ duration: 0.6, delay: 0.7 }}
+            />
+
+            {/* Central Nexus Synaptic Pulse Ring */}
+            <motion.circle
+              cx="65" cy="100" r="14"
+              stroke="#eed98d" strokeWidth="1" strokeOpacity="0.7"
+              animate={{ r: [10, 18, 10], opacity: [0.8, 0.2, 0.8] }}
+              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            />
+
+            {/* Synaptic Nodes along the Vertical Trunk */}
+            <circle cx="65" cy="36" r="5" fill="url(#v22NodeGoldGlow)" />
+            <circle cx="65" cy="36" r="2" fill="#ffffff" />
+            <circle cx="65" cy="68" r="3.5" fill="#eed98d" />
+            <circle cx="65" cy="100" r="6.5" fill="url(#v22NodeGoldGlow)" />
+            <circle cx="65" cy="100" r="2.5" fill="#ffffff" />
+            <circle cx="65" cy="132" r="3.5" fill="#eed98d" />
+            <circle cx="65" cy="164" r="5" fill="url(#v22NodeGoldGlow)" />
+            <circle cx="65" cy="164" r="2" fill="#ffffff" />
+
+            {/* Synaptic Nodes along the Upper Branch */}
+            <circle cx="96" cy="76" r="3.5" fill="#eed98d" />
+            <circle cx="122" cy="54" r="3.5" fill="#eed98d" />
+            <circle cx="148" cy="36" r="5" fill="url(#v22NodeGoldGlow)" />
+            <circle cx="148" cy="36" r="2" fill="#ffffff" />
+
+            {/* Synaptic Nodes along the Lower Branch */}
+            <circle cx="94" cy="116" r="3.5" fill="#eed98d" />
+            <circle cx="120" cy="140" r="3.5" fill="#eed98d" />
+            <circle cx="148" cy="164" r="5" fill="url(#v22NodeGoldGlow)" />
+            <circle cx="148" cy="164" r="2" fill="#ffffff" />
+          </svg>
+        </motion.div>
+
+        {/* Ambient Pulsing Core */}
+        <motion.div
+          animate={{
+            scale: [1, 1.08, 1],
+            opacity: [0.35, 0.7, 0.35]
+          }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute w-28 h-28 rounded-full bg-[#d4af37]/20 blur-xl pointer-events-none"
         />
       </div>
 
-      {/* Decrypted String Header */}
-      <div className="mt-5 text-center max-w-lg px-4 space-y-2 z-10">
-        <div className="flex items-center justify-center space-x-2 text-[10px] font-mono tracking-[0.25em] text-[#d4af37] uppercase">
-          <span>RETINAL BIOMETRIC SCAN</span>
-          <span>//</span>
-          <span>{progress}%</span>
+      {/* Classical Haute-Couture Status Typography */}
+      <motion.div
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className="mt-8 text-center pointer-events-none z-10"
+      >
+        <div className="font-serif text-sm tracking-[0.35em] text-[#eed98d] uppercase font-medium mb-1 drop-shadow-[0_0_15px_rgba(212,175,55,0.6)]">
+          V2.2 // AUBERGINE NEURAL SIGNATURE [K]
         </div>
-
-        {/* Target Decrypted String */}
-        <div className="text-sm sm:text-base font-mono font-bold tracking-[0.2em] text-[#eed98d] h-7 flex items-center justify-center">
-          <span className="drop-shadow-[0_0_12px_rgba(238,217,141,0.6)]">
-            {displayText}
-          </span>
+        <div className="text-[10px] font-mono tracking-[0.25em] text-[#d4af37]/80 uppercase">
+          SYNAPSE CALIBRATED // MMXXVI // {progress}%
         </div>
-
-        {/* Precision Progress Hairline */}
-        <div className="w-64 sm:w-80 h-[1.5px] bg-[#d4af37]/25 mx-auto overflow-hidden relative rounded-full">
-          <div
-            className="h-full bg-gradient-to-r from-[#d4af37] via-[#eed98d] to-[#fcf8e8] shadow-[0_0_10px_#eed98d]"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-      </div>
-
-      {/* Rapid Stream of Technical Terminal Logs Scrolling Underneath Core */}
-      <div className="mt-4 w-full max-w-md sm:max-w-lg px-4 z-10">
-        <div
-          ref={logsContainerRef}
-          className="h-24 sm:h-28 overflow-y-auto rounded-xl bg-black/60 border border-[#d4af37]/30 backdrop-blur-md p-3 font-mono text-[10px] sm:text-[11px] space-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.8)] scrollbar-none"
-        >
-          {activeLogs.map((log, index) => (
-            <div
-              key={index}
-              className={`flex items-start space-x-2 leading-tight ${
-                index === activeLogs.length - 1 ? 'text-[#fcf8e8] font-bold' : 'text-[#d4af37]/75'
-              }`}
-            >
-              <span className="text-[#e5c158] select-none">&gt;</span>
-              <span>{log}</span>
-            </div>
-          ))}
-          {activeLogs.length < TERMINAL_LOGS.length && (
-            <div className="inline-block w-2 h-3.5 bg-[#eed98d] animate-pulse ml-4" />
-          )}
-        </div>
-      </div>
+      </motion.div>
     </motion.div>
   );
 };

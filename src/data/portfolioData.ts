@@ -3,6 +3,7 @@ import { ProjectItem, SkillCategory, TimelineItem, AchievementItem } from '../ty
 export interface AboutData {
   title: string;
   subtitle: string;
+  heading: string;
   bioParagraph1: string;
   bioParagraph2: string;
   quickFacts: {
@@ -13,228 +14,189 @@ export interface AboutData {
 }
 
 export const HERO_DATA = {
-  statusBadge: "Available for Senior & Advisory Opportunities",
-  location: "San Francisco, CA & Global Remote",
-  greeting: "Hello, my name is",
-  name: "Khagesh",
-  role: "AI & Full-Stack Systems Engineer",
-  tagline: "Bridging complex artificial intelligence models with intuitive, high-performance web experiences.",
-  summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
+  statusBadge: "ALL SYSTEMS NOMINAL // AUTONOMOUS RUNTIME ACTIVE",
+  location: "GLOBAL REMOTE // RESEARCH ARCHITECTURE",
+  greeting: "AUTONOMOUS AGENT // DIRECTORY 0xK",
+  name: "KHAGESH",
+  role: "AI & AUTONOMOUS SYSTEMS ARCHITECT // CREATIVE TECHNOLOGIST",
+  tagline: "Bridging applied intelligence with scalable distributed systems. Designing high-throughput machine learning infrastructure, multimodal neural architectures, and intelligent spatial software.",
+  summary: "Bridging applied intelligence with scalable distributed systems. Designing high-throughput machine learning infrastructure, multimodal neural architectures, and intelligent spatial software.",
   avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-  ctaPrimary: "View Projects",
-  ctaSecondary: "Get in Touch"
+  ctaPrimary: "INITIATE TRANSMISSION",
+  ctaSecondary: "VIEW ARCHIVE",
+  githubUrl: "https://github.com/KHAGESH8u",
+  linkedinUrl: "https://linkedin.com",
+  email: "khagesh@khagesh.dev"
 };
 
 export const ABOUT_DATA: AboutData = {
-  title: "About Me",
-  subtitle: "Engineer, Architect & Creative Developer",
-  bioParagraph1: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras sed felis ut arcu bibendum elementum. Ut fermentum sapien nec mauris dapibus, non sodales urna sagittis. Vivamus ac dolor ut justo cursus varius vitae non sapien. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Morbi sit amet est nec ipsum consequat auctor ac ac sapien.",
-  bioParagraph2: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent scelerisque velit ac tellus finibus, vel dictum mauris pulvinar. Nullam et ex sit amet eros eleifend vulputate. Integer id nulla vel est suscipit bibendum. Fusce fermentum leo nec lectus facilisis, at commodo eros pharetra. Proin facilisis felis non dolor gravida cursus.",
+  title: "PROLOGUE // ENGINEERING PHILOSOPHY",
+  subtitle: "AI & AUTONOMOUS SYSTEMS ARCHITECT",
+  heading: "Artistry & Architecture",
+  bioParagraph1: "I am an AI engineering student specializing in the intersection of deep learning research and production-grade software architecture. I do not just train models; I build the autonomous systems, high-performance backends, and spatial web interfaces required to deploy them in the real world.",
+  bioParagraph2: "From fine-tuning multimodal architectures like SigLIP, to orchestrating containerized enterprise network simulations, my work is defined by precision, scalability, and quiet mastery.",
   quickFacts: [
-    { label: "Experience", value: "7+ Years" },
-    { label: "Shipped Projects", value: "24+ Products" },
-    { label: "Open Source", value: "12k+ Stars" },
-    { label: "Global Users", value: "500k+ Active" }
+    { label: "FOCUS", value: "Multimodal AI & CV" },
+    { label: "DEPLOYMENTS", value: "Next.js & FastAPI" },
+    { label: "INFRASTRUCTURE", value: "Docker & FRR" }
   ],
   focusAreas: [
-    "Full-Stack Web Architectures",
-    "Real-time WebGL & Creative Coding",
-    "Applied Machine Learning & LLMs",
-    "Distributed Backend Infrastructure"
+    "Multimodal AI (SigLIP + Causal BERT)",
+    "Computer Vision & U-Net Segmentation",
+    "Containerized Enterprise Routing (FRR / OSPF)",
+    "High-Performance WebGL & Spatial Interfaces"
   ]
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    id: "languages-core",
-    title: "Languages & Core Runtimes",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fundamental programming languages and core runtime environments.",
-    iconName: "Code2",
-    skills: [
-      { name: "TypeScript", level: 95 },
-      { name: "Python", level: 92 },
-      { name: "Rust", level: 85 },
-      { name: "Go", level: 88 },
-      { name: "JavaScript (ESNext)", level: 96 },
-      { name: "SQL & PostgreSQL", level: 90 },
-      { name: "C++", level: 82 }
-    ]
-  },
-  {
-    id: "frontend-creative",
-    title: "Frontend & Creative Tech",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Modern UI frameworks, 3D graphics engines, and motion libraries.",
-    iconName: "Palette",
-    skills: [
-      { name: "React 18 / Next.js", level: 96 },
-      { name: "Three.js / React Three Fiber", level: 92 },
-      { name: "Tailwind CSS", level: 95 },
-      { name: "Framer Motion", level: 94 },
-      { name: "GLSL & Shaders", level: 84 },
-      { name: "Web Audio API", level: 80 },
-      { name: "Vite & Build Tooling", level: 90 }
-    ]
-  },
-  {
-    id: "ai-systems",
-    title: "AI & Machine Learning",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deep learning frameworks, embeddings, and intelligent agent workflows.",
+    id: "neural-ml-systems",
+    title: "NEURAL & ML SYSTEMS",
+    description: "Multimodal vision-language models, convolutional segmentation pipelines, transformer fine-tuning, and reinforcement learning policy optimization.",
     iconName: "Brain",
     skills: [
-      { name: "PyTorch", level: 90 },
-      { name: "TensorFlow", level: 86 },
-      { name: "LangChain & LlamaIndex", level: 92 },
-      { name: "Vector Databases", level: 91 },
-      { name: "Hugging Face Models", level: 89 },
-      { name: "Fine-Tuning & Quantization", level: 85 }
+      { name: "PyTorch", level: 98 },
+      { name: "TensorFlow/Keras", level: 90 },
+      { name: "Hugging Face", level: 96 },
+      { name: "U-Net CV", level: 94 },
+      { name: "SigLIP + Causal BERT", level: 97 },
+      { name: "Reinforcement Learning / PPO", level: 92 }
     ]
   },
   {
-    id: "backend-cloud",
-    title: "Backend & Cloud Infrastructure",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Scalable cloud architectures, container orchestration, and serverless.",
+    id: "spatial-frontend",
+    title: "SPATIAL & FRONTEND",
+    description: "GPU-accelerated 3D WebGL scenes, reactive spatial computing, interactive GLSL shaders, and ultra-high-fidelity typography hierarchies.",
+    iconName: "Palette",
+    skills: [
+      { name: "React", level: 98 },
+      { name: "Next.js", level: 96 },
+      { name: "TypeScript", level: 97 },
+      { name: "Tailwind CSS", level: 98 },
+      { name: "Framer Motion", level: 95 },
+      { name: "@react-three/fiber", level: 94 }
+    ]
+  },
+  {
+    id: "backend-distributed-infra",
+    title: "BACKEND & DISTRIBUTED INFRASTRUCTURE",
+    description: "High-concurrency asynchronous microservices, type-safe persistence layers, container orchestration, and virtual network topology simulation.",
     iconName: "Cloud",
     skills: [
-      { name: "Docker & Kubernetes", level: 89 },
-      { name: "Amazon Web Services (AWS)", level: 91 },
-      { name: "FastAPI & Express", level: 94 },
-      { name: "Redis & Caching", level: 88 },
-      { name: "GraphQL & RESTful APIs", level: 93 },
-      { name: "CI/CD & GitHub Actions", level: 90 }
+      { name: "FastAPI", level: 97 },
+      { name: "Prisma ORM", level: 94 },
+      { name: "PostgreSQL", level: 93 },
+      { name: "Docker", level: 95 },
+      { name: "Containerlab", level: 96 },
+      { name: "Free Range Routing (FRR)", level: 94 },
+      { name: "Ansible", level: 90 }
     ]
   }
 ];
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
-    id: "ai-workspace-platform",
-    title: "AI WORKSPACE",
-    subtitle: "Synapse: Real-Time Collaborative Canvas",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A modern web application allowing cross-functional engineering teams to orchestrate AI workflows, draft architectures, and deploy intelligent assistance in real time.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-    tags: ["React", "TypeScript", "Python", "FastAPI", "WebSockets"],
+    id: "mystica-ai",
+    title: "MYSTICA // APPLIED INTELLIGENCE",
+    subtitle: "AI-Based Palmistry & Tarot Intelligence Platform",
+    description: "An AI-based Palmistry and Tarot Intelligence platform. Engineered a FastAPI backend integrating a custom U-Net computer vision mini-service, connected to a highly interactive Next.js frontend via Prisma ORM.",
+    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+    tags: ["FastAPI", "U-Net", "Next.js", "PostgreSQL"],
     metrics: [
-      { label: "Active Users", value: "45,000+" },
-      { label: "Sync Latency", value: "< 16ms" },
-      { label: "Productivity", value: "+42%" }
+      { label: "Vision Core", value: "Custom U-Net" },
+      { label: "Architecture", value: "FastAPI Microservice" },
+      { label: "Interface", value: "Next.js + Prisma" }
     ],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com"
+    githubUrl: "https://github.com/KHAGESH8u",
+    liveUrl: "https://github.com/KHAGESH8u"
   },
   {
-    id: "spatial-analytics-dashboard",
-    title: "DATA ANALYTICS",
-    subtitle: "Horizon: Spatial Observability & Metrics",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. An interactive data observability platform featuring 3D dimensional cluster visualization, performance telemetry, and automated anomaly alerts.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-    tags: ["Next.js", "Three.js", "Tailwind CSS", "Go", "PostgreSQL"],
+    id: "moscnet-v4",
+    title: "MoScNet v4 // MULTIMODAL NEURAL ARCHITECTURE",
+    subtitle: "SigLIP + Causal BERT Vision-Language Processing",
+    description: "Developed and evaluated a complex multimodal AI architecture pairing SigLIP with a Causal BERT Decoder. Fine-tuned utilizing PyTorch, Hugging Face Transformers, and Seq2SeqTrainer for advanced vision-language processing.",
+    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+    tags: ["PyTorch", "SigLIP", "Causal BERT"],
     metrics: [
-      { label: "Daily Events", value: "12M+" },
-      { label: "Frame Rate", value: "60 FPS" },
-      { label: "Crash Rate", value: "< 0.01%" }
+      { label: "Vision Encoder", value: "SigLIP ViT" },
+      { label: "Language Decoder", value: "Causal BERT" },
+      { label: "Training Stack", value: "Seq2SeqTrainer" }
     ],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com"
+    githubUrl: "https://github.com/KHAGESH8u",
+    liveUrl: "https://github.com/KHAGESH8u"
   },
   {
-    id: "fintech-payments-app",
-    title: "MODERN FINTECH",
-    subtitle: "Aura: Digital Asset & Wealth Management",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A modern banking interface offering intelligent portfolio balancing, real-time transaction streaming, and institutional-grade biometric security.",
-    image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80",
-    tags: ["React Native", "TypeScript", "Node.js", "Stripe API", "AWS"],
+    id: "predictive-copilot",
+    title: "PREDICTIVE-COPILOT // ENTERPRISE BACKBONE",
+    subtitle: "Containerized Routing Protocols & Network Validation",
+    description: "Phase 1 enterprise network simulation deploying containerized routing protocols. Orchestrated FRR routers (Zebra/OSPF) via Containerlab and Docker, featuring automated ping validation and infrastructure anomaly detection.",
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    tags: ["Containerlab", "Docker", "FRR", "Python"],
     metrics: [
-      { label: "Volume Processed", value: "$80M+" },
-      { label: "App Rating", value: "4.9 / 5.0" },
-      { label: "Conversion", value: "+28%" }
+      { label: "Network Simulation", value: "Containerlab" },
+      { label: "Routing Engine", value: "FRR (Zebra/OSPF)" },
+      { label: "Validation", value: "Automated Ping & Anomaly" }
     ],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com"
+    githubUrl: "https://github.com/KHAGESH8u",
+    liveUrl: "https://github.com/KHAGESH8u"
   },
   {
-    id: "creative-cloud-studio",
-    title: "CREATIVE COMPUTING",
-    subtitle: "Prism: Shader Studio & Asset Pipeline",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A browser-based creative coding suite allowing digital artists to build, preview, and export high-performance GLSL shader effects and 3D assets.",
-    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
-    tags: ["WebGL", "Three.js", "WebAssembly", "Rust", "Tailwind CSS"],
+    id: "autonomous-sec-ops",
+    title: "AUTONOMOUS SEC-OPS // RL SIMULATION",
+    subtitle: "AI-Driven Web Traffic Defense & Anomaly Repulsion",
+    description: "An AI-driven web traffic security simulation system. Fused Isolation Forest anomaly detection with Proximal Policy Optimization (PPO) Reinforcement Learning to autonomously repulse adversarial traffic.",
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+    tags: ["Reinforcement Learning", "PPO", "Scikit-Learn"],
     metrics: [
-      { label: "Community Shaders", value: "18,000+" },
-      { label: "Export Speed", value: "Instant" },
-      { label: "Satisfaction", value: "98%" }
+      { label: "Anomaly Detection", value: "Isolation Forest" },
+      { label: "Defense Agent", value: "PPO Policy" },
+      { label: "Execution", value: "Autonomous Repulsion" }
     ],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com"
+    githubUrl: "https://github.com/KHAGESH8u",
+    liveUrl: "https://github.com/KHAGESH8u"
   }
 ];
 
 export const TIMELINE_DATA: TimelineItem[] = [
   {
-    id: "exp-1",
-    period: "2024 - Present",
-    role: "Lead Machine Learning Architect",
-    organization: "Neural Dynamics Labs",
-    location: "San Francisco, CA",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Leading full-stack architecture for enterprise generative AI workflows, scaling platform infrastructure from inception to hundreds of thousands of users.",
+    id: "exp-internship-2026",
+    period: "OCT 2026",
+    role: "Engineering Intern // AI Intelligence Platform",
+    organization: "AI Intelligence Platform Labs",
+    location: "Global Remote",
+    description: "Led the development of an AI-based intelligence platform, delivering custom U-Net computer vision pipelines, FastAPI microservices, and reactive full-stack interfaces.",
     type: "experience",
     highlights: [
-      "Architected distributed agent workflows reducing model execution latency by 35%.",
-      "Mentored a team of 8 frontend and machine learning engineers across two time zones.",
-      "Collaborated with product leadership to ship the flagship generative canvas."
+      "Engineered end-to-end computer vision inference pipelines connected via Prisma ORM.",
+      "Architected high-throughput FastAPI services with PostgreSQL backends.",
+      "Shipped production-grade reactive interfaces with Next.js."
     ]
   },
   {
-    id: "exp-2",
-    period: "2022 - 2024",
-    role: "Senior Full-Stack & Graphics Engineer",
-    organization: "Quantum Computing Initiative",
-    location: "Boston, MA",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Built interactive WebGL simulation dashboards and distributed client-server applications for scientific computing teams.",
+    id: "exp-multimodal-research",
+    period: "2025 - 2026",
+    role: "Multimodal AI & Autonomous Systems Researcher",
+    organization: "Autonomous Systems & Neural Computing Lab",
+    location: "Academic Research",
+    description: "Engineered multimodal vision-language architectures combining SigLIP visual embeddings with Causal BERT decoders, and simulated multi-node enterprise network backbones with Containerlab.",
     type: "experience",
     highlights: [
-      "Engineered real-time 3D simulation tools utilized daily by academic partners.",
-      "Spearheaded transition to TypeScript and modern micro-frontend architecture.",
-      "Reduced build and bundle deployment times by over 40%."
+      "Fine-tuned vision-language models with PyTorch, Hugging Face, and Seq2SeqTrainer.",
+      "Orchestrated containerized FRR Zebra/OSPF routers with automated verification.",
+      "Developed autonomous security systems fusing Isolation Forests with PPO RL."
     ]
   },
   {
-    id: "exp-3",
-    period: "2020 - 2022",
-    role: "Software Engineer",
-    organization: "Synapse Computational Lab",
-    location: "Austin, TX",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Designed frontend user interfaces and RESTful backend APIs for data visualization and client analytics.",
-    type: "experience",
-    highlights: [
-      "Developed high-throughput data tables and interactive chart components.",
-      "Authored extensive documentation and component design guidelines."
-    ]
-  },
-  {
-    id: "edu-1",
-    period: "2018 - 2020",
-    role: "Master of Science in Computer Science & AI",
-    organization: "Institute of Advanced Technology",
-    location: "Cambridge, MA",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Graduate studies in machine learning, distributed computing systems, and human-computer interaction.",
+    id: "edu-ai-engineering",
+    period: "2024 - 2028 (IN PROGRESS)",
+    role: "Undergraduate AI & Systems Engineering Student",
+    organization: "School of Computing & Artificial Intelligence",
+    location: "Campus & Research Labs",
+    description: "Specializing in the intersection of deep learning research, distributed systems architecture, and spatial computing.",
     type: "education",
     highlights: [
-      "Graduated with Highest Academic Distinction.",
-      "Graduate Research Assistant in Interactive Graphics and Computer Vision.",
-      "Published research in premier academic symposiums."
-    ]
-  },
-  {
-    id: "edu-2",
-    period: "2014 - 2018",
-    role: "Bachelor of Science in Computer Science & Mathematics",
-    organization: "State Polytechnic University",
-    location: "Atlanta, GA",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Core focus in algorithms, linear algebra, software engineering, and web development.",
-    type: "education",
-    highlights: [
-      "Summa Cum Laude Honors.",
-      "President of Student Software Development Organization."
+      "Deep focus on Transformer models, Computer Vision, and Reinforcement Learning.",
+      "Practical mastery of FastAPI, Next.js, Docker, Linux, and WebGL architectures."
     ]
   }
 ];
@@ -242,34 +204,34 @@ export const TIMELINE_DATA: TimelineItem[] = [
 export const ACHIEVEMENTS_DATA: AchievementItem[] = [
   {
     id: "ach-1",
-    title: "Outstanding Engineering Leadership",
-    organization: "Tech Innovation Guild",
-    year: "2024",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Awarded for driving high-impact technical initiatives and open engineering culture.",
-    badge: "Leadership Award"
+    title: "AI Intelligence Platform Leadership",
+    organization: "Engineering Internship (Oct 2026)",
+    year: "2026",
+    description: "Spearheaded the engineering of an AI-based intelligence platform from deep learning inference to full-stack deployment.",
+    badge: "Engineering Lead"
   },
   {
     id: "ach-2",
-    title: "Best Web Application Design",
-    organization: "Design & Developer Awards",
-    year: "2023",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Recognized for creative execution, WebGL interactions, and accessibility standards.",
-    badge: "First Place"
+    title: "Multimodal Vision-Language Innovation",
+    organization: "Deep Learning Research",
+    year: "2026",
+    description: "Successfully evaluated SigLIP vision encoding coupled with Causal BERT decoding for generative multimodal sequence prediction.",
+    badge: "Multimodal AI"
   },
   {
     id: "ach-3",
-    title: "Open Source Creator Grant",
-    organization: "Open Software Foundation",
-    year: "2022",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Funded grant for community contributions to 3D web tooling and developer ergonomics.",
-    badge: "Grant Recipient"
+    title: "Enterprise Network Backbone Simulation",
+    organization: "Predictive-Copilot Project",
+    year: "2025",
+    description: "Engineered multi-node routing topologies using Containerlab, FRR Zebra, and OSPF protocol verification.",
+    badge: "Network Architecture"
   },
   {
     id: "ach-4",
-    title: "Global Hackathon Winner",
-    organization: "Autonomous Software Summit",
-    year: "2021",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Built an automated collaborative workflow tool within a 48-hour challenge.",
-    badge: "Champion"
+    title: "Autonomous Sec-Ops Simulation",
+    organization: "Cyber-Security Lab",
+    year: "2025",
+    description: "Integrated Isolation Forest anomaly detection with Proximal Policy Optimization (PPO) reinforcement learning.",
+    badge: "RL Security"
   }
 ];

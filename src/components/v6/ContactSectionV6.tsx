@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MapPin, CheckCircle, ArrowRight, Clock, MessageSquare } from 'lucide-react';
+import { Mail, CheckCircle, ArrowRight, Clock, MessageSquare, Github, Shield } from 'lucide-react';
 
 export const ContactSectionV6: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -23,7 +23,7 @@ export const ContactSectionV6: React.FC = () => {
   };
 
   return (
-    <section id="contact-v6" className="relative w-full min-h-full snap-start flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none">
+    <section id="contact-v6" className="relative w-full min-h-screen snap-start flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-auto">
       {/* Background ambient lighting */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[170px] pointer-events-none" />
 
@@ -31,17 +31,15 @@ export const ContactSectionV6: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-20 pointer-events-none">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-black/40 border border-emerald-500/20 backdrop-blur-lg text-xs font-serif text-emerald-300 tracking-widest uppercase mb-4 pointer-events-auto">
-            <span>CHAPTER VI</span>
-            <span>//</span>
-            <span>VASCULAR DIALOGUE</span>
+            <span>TERMINAL // TRANSMISSION</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
             <span className="bg-gradient-to-r from-emerald-200 via-emerald-400 to-teal-300 bg-clip-text text-transparent">
-              Initiate Bio-Consultation
+              Initiate Transmission
             </span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-300 font-light font-sans max-w-xl mx-auto leading-relaxed">
-            Open to principal engineering leadership appointments, bio-digital AI advisory, and select creative technology commissions.
+            Direct neural uplink for research collaborations, autonomous systems architecture, and technical advisory.
           </p>
         </div>
 
@@ -57,7 +55,7 @@ export const ContactSectionV6: React.FC = () => {
           >
             <div className="rounded-3xl bg-black/40 backdrop-blur-lg border border-emerald-500/20 p-8 sm:p-10 shadow-2xl">
               <h3 className="font-serif text-2xl font-normal text-white mb-8 pb-4 border-b border-emerald-500/15">
-                Bio-Digital Despatch
+                Transmission Uplink
               </h3>
 
               <div className="space-y-6">
@@ -67,28 +65,33 @@ export const ContactSectionV6: React.FC = () => {
                   </div>
                   <div>
                     <div className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest">
-                      PRIMARY DISPATCH
+                      DIRECT EMAIL
                     </div>
                     <a
-                      href="mailto:contact@khagesh.dev"
+                      href="mailto:khagesh@khagesh.dev"
                       className="text-sm font-serif text-slate-100 hover:text-emerald-300 transition-colors mt-0.5 block"
                     >
-                      contact@khagesh.dev
+                      khagesh@khagesh.dev
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
                   <div className="w-10 h-10 rounded-2xl bg-black/50 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-                    <MapPin className="w-5 h-5" />
+                    <Github className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest">
-                      STUDIO BASE
+                      GITHUB REPOSITORY
                     </div>
-                    <div className="text-sm font-serif text-slate-200 mt-0.5">
-                      San Francisco, California // Worldwide Engagements
-                    </div>
+                    <a
+                      href="https://github.com/KHAGESH8u"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-sm font-serif text-slate-200 hover:text-emerald-300 transition-colors mt-0.5 block"
+                    >
+                      @KHAGESH8u
+                    </a>
                   </div>
                 </div>
 
@@ -107,8 +110,15 @@ export const ContactSectionV6: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-10 p-5 rounded-2xl bg-black/30 border border-emerald-500/20 font-serif text-xs text-emerald-300/90 leading-relaxed italic">
-                &quot;Every architecture evolves through a dialogue between computational precision and biological resonance.&quot;
+              {/* Quick action button for secure email */}
+              <div className="mt-8 pt-6 border-t border-emerald-500/20">
+                <a
+                  href="mailto:khagesh@khagesh.dev?subject=Transmission%20Initiative"
+                  className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full bg-black/50 border border-emerald-500/40 hover:bg-black/80 text-emerald-300 font-serif text-xs tracking-widest uppercase transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.2)]"
+                >
+                  <Shield className="w-4 h-4 text-emerald-400" />
+                  <span>[ SECURE EMAIL ]</span>
+                </a>
               </div>
             </div>
           </motion.div>

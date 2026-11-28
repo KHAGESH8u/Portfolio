@@ -9,14 +9,14 @@ export const AboutSection: React.FC = () => {
   const statIcons = [Zap, Award, Code2, Terminal];
 
   return (
-    <section id="about" className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="about" className="relative w-full min-h-screen snap-start flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-auto">
       {/* Background ambient subtle glow */}
       <div className="absolute top-1/2 right-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       <SectionHeader
-        badge="BACKGROUND & PHILOSOPHY"
-        title="About Me"
-        subtitle="A closer look into my journey, core technical philosophy, and passion for building resilient digital products."
+        badge="PROLOGUE // ENGINEERING PHILOSOPHY"
+        title="Artistry & Architecture"
+        subtitle={ABOUT_DATA.subtitle}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -70,54 +70,37 @@ export const AboutSection: React.FC = () => {
           </GlassCard>
         </motion.div>
 
-        {/* Right Column: Key Metrics & Technical Focus */}
+        {/* Right Column: Key Metrics stacked vertically to match left bio card */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.15 }}
-          className="lg:col-span-5 flex flex-col justify-between gap-6"
+          className="lg:col-span-5 flex flex-col justify-between gap-4 h-full"
         >
-          {/* Quick Stats Grid */}
-          <div className="grid grid-cols-2 gap-4">
-            {ABOUT_DATA.quickFacts.map((fact, index) => {
-              const IconComp = statIcons[index % statIcons.length];
-              return (
-                <GlassCard
-                  key={index}
-                  glowColor="purple"
-                  interactive
-                  className="p-5 flex flex-col justify-between"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4">
-                    <IconComp className="w-4 h-4" />
+          {ABOUT_DATA.quickFacts.map((fact, index) => {
+            const IconComp = statIcons[index % statIcons.length];
+            return (
+              <GlassCard
+                key={index}
+                glowColor="purple"
+                interactive
+                className="p-6 flex-1 flex items-center justify-between gap-4"
+              >
+                <div>
+                  <div className="text-[11px] font-mono text-cyan-400 uppercase tracking-widest mb-1.5">
+                    {fact.label}
                   </div>
-                  <div>
-                    <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white tracking-tight">
-                      {fact.value}
-                    </div>
-                    <div className="text-xs font-mono text-slate-400 uppercase tracking-wider mt-1">
-                      {fact.label}
-                    </div>
+                  <div className="text-lg sm:text-xl font-bold font-mono text-white tracking-tight">
+                    {fact.value}
                   </div>
-                </GlassCard>
-              );
-            })}
-          </div>
-
-          {/* Philosophy Statement Card */}
-          <GlassCard glowColor="none" className="p-6">
-            <div className="text-xs font-mono text-cyan-400 uppercase tracking-wider mb-2">
-              ENGINEERING PHILOSOPHY
-            </div>
-            <p className="text-sm text-slate-300 italic leading-relaxed">
-              &quot;I believe exceptional digital products reside at the intersection of rigorous systems engineering, cinematic visual interaction, and deep empathy for the end user.&quot;
-            </p>
-            <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
-              <span>Khagesh</span>
-              <span className="text-cyan-400">San Francisco, CA</span>
-            </div>
-          </GlassCard>
+                </div>
+                <div className="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                  <IconComp className="w-5 h-5" />
+                </div>
+              </GlassCard>
+            );
+          })}
         </motion.div>
 
       </div>

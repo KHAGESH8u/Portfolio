@@ -43,14 +43,16 @@ export const TiltProjectCardV5: React.FC<TiltProjectCardV5Props> = ({ project, i
 
   const getBrowserUrl = () => {
     switch (project.id) {
-      case 'ai-workspace-platform':
-        return 'synapse.ai/workspace/canvas';
-      case 'spatial-analytics-dashboard':
-        return 'horizon.dev/analytics/cluster-view';
-      case 'fintech-payments-app':
-        return 'aura.finance/dashboard/assets';
+      case 'mystica-ai':
+        return 'mystica.ai/applied-intelligence';
+      case 'moscnet-v4':
+        return 'neural.research/moscnet-v4/siglip-bert';
+      case 'predictive-copilot':
+        return 'netlab.internal/copilot/frr-ospf-backbone';
+      case 'autonomous-sec-ops':
+        return 'sec-ops.ai/rl-simulation/ppo-telemetry';
       default:
-        return 'prism.studio/glsl/live-viewport';
+        return 'khagesh.dev/project/architecture';
     }
   };
 

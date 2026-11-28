@@ -1,20 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles, Mail, Github, Linkedin, FileText, Compass } from 'lucide-react';
+import { ArrowDown, Sparkles, Github, Linkedin, Mail } from 'lucide-react';
 import { HERO_DATA } from '../../data/portfolioData';
+import { TypewriterText } from '../ui/TypewriterText';
 
 export const HeroSectionV5: React.FC = () => {
   return (
     <section
       id="hero-v5"
-      className="relative w-full min-h-full flex items-center justify-center overflow-hidden pt-32 pb-20 pointer-events-none"
+      className="relative w-full min-h-screen snap-start flex items-center justify-center overflow-hidden py-16 pointer-events-none"
     >
       {/* Royal aubergine & antique gold ambient illumination */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[850px] bg-[radial-gradient(circle_at_center,rgba(126,34,206,0.2)_0%,rgba(88,28,135,0.14)_40%,transparent_70%)] rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/4 right-1/4 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-[#d4af37]/10 rounded-full blur-[170px] pointer-events-none" />
 
-      {/* Foreground Container: Editorial Layout with Headshot on LEFT, Typography on RIGHT */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-none">
+      {/* Foreground Container: Substantial top padding prevents navbar collision and breathes */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-none pt-28 sm:pt-32 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center pointer-events-none">
           
           {/* Left Column (lg:col-span-5): High-Fashion Luxury Headshot Container */}
@@ -49,28 +50,26 @@ export const HeroSectionV5: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-xs font-serif font-bold text-[#eed98d] tracking-wider">
-                          KHAGESH
+                          {HERO_DATA.name}
                         </div>
                         <div className="text-[10px] font-mono text-[#d4af37]/80 tracking-widest mt-0.5">
-                          PRINCIPAL NEURAL ARCHITECT
+                          AI SYSTEMS ARCHITECT
                         </div>
                       </div>
-                      <div className="text-[10px] font-serif px-2 py-0.5 rounded border border-[#d4af37]/40 text-[#e5c158]">
-                        PORTFOLIO V5
+                      <div className="text-[10px] font-mono px-2.5 py-1 rounded-md border border-[#d4af37]/40 text-[#e5c158] bg-[#d4af37]/10 font-medium uppercase tracking-wider">
+                        ALL SYSTEMS NOMINAL
                       </div>
                     </div>
                   </div>
                 </div>
 
                 {/* Archival Details under Portrait */}
-                <div className="mt-3.5 px-2 flex items-center justify-between text-[11px] font-serif text-[#eed98d]/80">
-                  <span className="flex items-center space-x-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#e5c158] animate-pulse" />
-                    <span>SAN FRANCISCO, CA</span>
+                <div className="mt-3.5 px-2 flex items-center justify-between text-[11px] font-mono text-[#eed98d]/90">
+                  <span className="flex items-center space-x-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#e5c158] animate-pulse shrink-0" />
+                    <span>{HERO_DATA.location}</span>
                   </span>
-                  <span className="font-mono text-[10px] text-[#d4af37]/70">
-                    LAT 37.77 // LON -122.41
-                  </span>
+                  <span className="text-[#d4af37]/80 font-bold uppercase">ONLINE</span>
                 </div>
               </div>
             </motion.div>
@@ -99,18 +98,18 @@ export const HeroSectionV5: React.FC = () => {
                 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-white leading-[1.05]"
               >
                 <span className="bg-gradient-to-r from-[#fcf8e8] via-[#e5c158] to-[#d4af37] bg-clip-text text-transparent italic font-light drop-shadow-[0_2px_20px_rgba(212,175,55,0.3)]">
-                  Khagesh
+                  {HERO_DATA.name}
                 </span>
               </motion.h1>
 
-              <motion.p
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
                 className="text-lg sm:text-xl font-serif text-[#eed98d]/90 tracking-wide font-light max-w-xl mx-auto lg:mx-0"
               >
-                High-Dimensional AI Architect & Creative Systems Engineer
-              </motion.p>
+                <TypewriterText text={HERO_DATA.role} speed={30} cursorClassName="text-[#e5c158]" />
+              </motion.div>
             </div>
 
             {/* Curated Statement */}
@@ -120,7 +119,7 @@ export const HeroSectionV5: React.FC = () => {
               transition={{ delay: 0.4 }}
               className="text-base sm:text-lg text-slate-300 font-light font-sans max-w-2xl mx-auto lg:mx-0 leading-relaxed"
             >
-              Synthesizing autonomous neural cognition, large-scale distributed consensus, and immersive spatial computing into software architectures of singular elegance.
+              {HERO_DATA.summary}
             </motion.p>
 
             {/* Luxury Action Tier */}
@@ -131,53 +130,53 @@ export const HeroSectionV5: React.FC = () => {
               className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 pointer-events-auto"
             >
               <a
-                href="#projects-v5"
+                href="#contact-v5"
                 className="px-8 py-3.5 rounded-full font-serif text-xs font-bold tracking-[0.18em] text-[#07020d] bg-gradient-to-r from-[#d4af37] via-[#e5c158] to-[#eed98d] hover:brightness-110 transition-all duration-300 shadow-[0_0_30px_rgba(212,175,55,0.35)] flex items-center space-x-2 uppercase"
               >
-                <Compass className="w-4 h-4" />
-                <span>Explore Works</span>
+                <Sparkles className="w-4 h-4" />
+                <span>{HERO_DATA.ctaPrimary}</span>
               </a>
 
               <a
-                href="#contact-v5"
-                className="px-8 py-3.5 rounded-full font-serif text-xs font-medium tracking-[0.18em] text-[#eed98d] bg-black/40 hover:bg-black/60 border border-[#d4af37]/40 backdrop-blur-md transition-all duration-300 shadow-lg flex items-center space-x-2 uppercase"
+                href="#projects-v5"
+                className="px-8 py-3.5 rounded-full font-serif text-xs font-bold tracking-[0.18em] text-white hover:text-[#eed98d] bg-black/70 hover:bg-black/90 border border-[#d4af37]/60 backdrop-blur-md transition-all duration-300 shadow-[0_0_15px_rgba(212,175,55,0.2)] flex items-center space-x-2 uppercase"
               >
-                <Mail className="w-4 h-4 text-[#e5c158]" />
-                <span>Initiate Consultation</span>
+                <ArrowDown className="w-4 h-4 text-[#e5c158]" />
+                <span>{HERO_DATA.ctaSecondary}</span>
               </a>
             </motion.div>
 
-            {/* Social & Pedigree Indicators */}
+            {/* Social & Pedigree Indicators - GitHub, LinkedIn, Email */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="pt-4 flex items-center justify-center lg:justify-start space-x-6 text-[#d4af37]/80 pointer-events-auto"
+              className="pt-4 flex items-center justify-center lg:justify-start space-x-5 text-[#d4af37]/80 pointer-events-auto"
             >
               <a
-                href="https://github.com"
+                href={HERO_DATA.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-[#eed98d] transition-colors p-2 rounded-full hover:bg-black/40 border border-transparent hover:border-[#d4af37]/30"
+                className="hover:text-[#eed98d] transition-colors p-2.5 rounded-full bg-black/40 hover:bg-black/80 border border-[#d4af37]/30 hover:border-[#eed98d]/60 shadow-sm"
                 aria-label="GitHub Profile"
               >
                 <Github className="w-4 h-4" />
               </a>
               <a
-                href="https://linkedin.com"
+                href={HERO_DATA.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-[#eed98d] transition-colors p-2 rounded-full hover:bg-black/40 border border-transparent hover:border-[#d4af37]/30"
+                className="hover:text-[#eed98d] transition-colors p-2.5 rounded-full bg-black/40 hover:bg-black/80 border border-[#d4af37]/30 hover:border-[#eed98d]/60 shadow-sm"
                 aria-label="LinkedIn Profile"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
-                href="#about-v5"
-                className="hover:text-[#eed98d] transition-colors p-2 rounded-full hover:bg-black/40 border border-transparent hover:border-[#d4af37]/30"
-                aria-label="Pedigree Overview"
+                href={`mailto:${HERO_DATA.email}`}
+                className="hover:text-[#eed98d] transition-colors p-2.5 rounded-full bg-black/40 hover:bg-black/80 border border-[#d4af37]/30 hover:border-[#eed98d]/60 shadow-sm"
+                aria-label="Email Transmission"
               >
-                <FileText className="w-4 h-4" />
+                <Mail className="w-4 h-4" />
               </a>
             </motion.div>
 

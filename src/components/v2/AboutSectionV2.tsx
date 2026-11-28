@@ -1,30 +1,28 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Crown, Feather, Landmark } from 'lucide-react';
-import { ABOUT_DATA } from '../../data/portfolioData';
+import { ABOUT_DATA, HERO_DATA } from '../../data/portfolioData';
 
 export const AboutSectionV2: React.FC = () => {
   const statIcons = [Crown, Landmark, Feather, Sparkles];
 
   return (
-    <section id="about-v2" className="relative py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="about-v2" className="relative w-full min-h-screen snap-start flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-auto">
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-10 w-96 h-96 bg-[#38165e]/20 rounded-full blur-[150px] pointer-events-none" />
 
       {/* Editorial Header */}
       <div className="text-center max-w-3xl mx-auto mb-20">
         <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#150826] border border-[#d4af37]/30 text-xs font-serif text-[#eed98d] tracking-widest uppercase mb-4">
-          <span>CHAPTER I</span>
-          <span>//</span>
-          <span>PROLOGUE</span>
+          <span>PROLOGUE // ENGINEERING PHILOSOPHY</span>
         </div>
         <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
           <span className="bg-gradient-to-r from-[#fcf8e8] via-[#e5c158] to-[#d4af37] bg-clip-text text-transparent">
-            Artistry & Architecture
+            {ABOUT_DATA.heading}
           </span>
         </h2>
         <p className="mt-4 text-base sm:text-lg text-slate-300 font-light font-sans max-w-xl mx-auto leading-relaxed">
-          Bridging classical discipline with futuristic computational systems.
+          {ABOUT_DATA.subtitle}
         </p>
       </div>
 
@@ -48,16 +46,16 @@ export const AboutSectionV2: React.FC = () => {
                   PERSONAL TESTAMENT
                 </span>
                 <span className="text-[11px] font-mono text-slate-400">
-                  SAN FRANCISCO, CA
+                  {HERO_DATA.location}
                 </span>
               </div>
 
               {/* Bio Paragraph 1 with drop cap */}
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-light mb-6 font-sans">
                 <span className="float-left text-5xl font-serif text-[#e5c158] leading-none pr-3 pt-1 font-bold">
-                  L
+                  I
                 </span>
-                orem ipsum dolor sit amet, consectetur adipiscing elit. Cras sed felis ut arcu bibendum elementum. Ut fermentum sapien nec mauris dapibus, non sodales urna sagittis. Vivamus ac dolor ut justo cursus varius vitae non sapien. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
+                {ABOUT_DATA.bioParagraph1.slice(1)}
               </p>
 
               {/* Bio Paragraph 2 */}
@@ -81,53 +79,35 @@ export const AboutSectionV2: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Right Column: Royal Quick Stats & Philosophical Quote */}
+        {/* Right Column: Royal Quick Stats stacked vertically */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ type: 'spring', stiffness: 90, damping: 20, delay: 0.15 }}
-          className="lg:col-span-5 flex flex-col justify-between gap-6"
+          className="lg:col-span-5 flex flex-col justify-between gap-4 h-full"
         >
-          {/* 4 Stat Cards in 2x2 grid */}
-          <div className="grid grid-cols-2 gap-4">
-            {ABOUT_DATA.quickFacts.map((fact, index) => {
-              const IconComp = statIcons[index % statIcons.length];
-              return (
-                <div
-                  key={index}
-                  className="rounded-2xl bg-[#0e051a]/75 backdrop-blur-2xl border border-[#d4af37]/25 p-5 flex flex-col justify-between hover:border-[#eed98d]/50 transition-all duration-300"
-                >
-                  <div className="w-8 h-8 rounded-full border border-[#d4af37]/40 flex items-center justify-center text-[#e5c158] mb-3">
-                    <IconComp className="w-4 h-4" />
+          {ABOUT_DATA.quickFacts.map((fact, index) => {
+            const IconComp = statIcons[index % statIcons.length];
+            return (
+              <div
+                key={index}
+                className="flex-1 rounded-2xl bg-[#0e051a]/75 backdrop-blur-2xl border border-[#d4af37]/25 p-6 sm:p-7 flex items-center justify-between gap-4 hover:border-[#eed98d]/50 transition-all duration-300"
+              >
+                <div>
+                  <div className="text-[11px] font-mono uppercase tracking-widest text-[#d4af37] mb-1.5 whitespace-nowrap">
+                    {fact.label}
                   </div>
-                  <div>
-                    <div className="font-serif text-2xl sm:text-3xl font-normal text-[#fcf8e8] tracking-tight">
-                      {fact.value}
-                    </div>
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-[#d4af37]/80 mt-1">
-                      {fact.label}
-                    </div>
+                  <div className="font-serif text-lg sm:text-xl font-normal text-[#fcf8e8] tracking-tight">
+                    {fact.value}
                   </div>
                 </div>
-              );
-            })}
-          </div>
-
-          {/* Luxury Quote Card */}
-          <div className="rounded-3xl bg-[#150826]/70 backdrop-blur-2xl border border-[#d4af37]/30 p-7 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#d4af37]/10 rounded-full blur-2xl pointer-events-none" />
-            <span className="font-serif text-xs uppercase tracking-widest text-[#d4af37] block mb-3">
-              CREATIVE MANIFESTO
-            </span>
-            <p className="font-serif text-sm sm:text-base text-slate-200 italic leading-relaxed">
-              &quot;Excellence in computing is an act of proportion, discipline, and quiet mastery. We build systems that endure.&quot;
-            </p>
-            <div className="mt-5 pt-3 border-t border-[#d4af37]/15 flex items-center justify-between text-xs font-serif text-[#eed98d]">
-              <span>Khagesh</span>
-              <span className="text-[10px] font-mono text-[#d4af37]/70">MMXXVI</span>
-            </div>
-          </div>
+                <div className="w-11 h-11 rounded-full border border-[#d4af37]/40 flex items-center justify-center text-[#e5c158] shrink-0">
+                  <IconComp className="w-5 h-5" />
+                </div>
+              </div>
+            );
+          })}
         </motion.div>
 
       </div>

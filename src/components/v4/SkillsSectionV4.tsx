@@ -1,234 +1,115 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Compass, Sparkles, Cpu, Layers } from 'lucide-react';
+import { Sparkles, Brain, Palette, Cloud } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../../data/portfolioData';
 
 export const SkillsSectionV4: React.FC = () => {
-  const [languages, frontend, ai, backend] = SKILL_CATEGORIES;
+  const [neural, spatial, backend] = SKILL_CATEGORIES;
+
+  const disciplines = [
+    {
+      data: neural,
+      tag: 'DEEP LEARNING // PYTORCH',
+      icon: Brain,
+      highlight: 'SigLIP + Causal BERT & U-Net',
+      footerBadge: 'PyTorch Native'
+    },
+    {
+      data: spatial,
+      tag: 'SPATIAL & REAL-TIME 3D',
+      icon: Palette,
+      highlight: 'WebGL & Three.js Ecosystem',
+      footerBadge: 'Cinematic 60 FPS'
+    },
+    {
+      data: backend,
+      tag: 'DISTRIBUTED & CLOUD INFRA',
+      icon: Cloud,
+      highlight: 'FastAPI, Docker & FRR (OSPF)',
+      footerBadge: 'Async Microservices'
+    }
+  ];
 
   return (
-    <section
-      id="skills-v4"
-      className="relative w-full min-h-full snap-start flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none"
-    >
+    <section id="skills-v4" className="relative w-full min-h-screen snap-start flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-auto">
       {/* Background ambient light */}
-      <div className="absolute top-1/3 right-10 w-96 h-96 bg-teal-500/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/3 right-10 w-96 h-96 bg-teal-500/15 rounded-full blur-[160px] pointer-events-none" />
 
-      <div className="w-full">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 pointer-events-none">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#042626] border border-white/30 text-xs font-serif text-white tracking-widest uppercase mb-3 pointer-events-auto">
-            <span>CHAPTER II</span>
-            <span>//</span>
-            <span>TECHNICAL DISCIPLINE</span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
-            <span className="bg-gradient-to-r from-white via-slate-100 to-teal-200 bg-clip-text text-transparent">
-              Curated Capabilities
-            </span>
-          </h2>
-          <p className="mt-3 text-base sm:text-lg text-teal-50 font-light font-sans max-w-xl mx-auto leading-relaxed">
-            The instruments and engineering paradigms utilized to construct enduring neural and distributed systems.
-          </p>
+      {/* Section Header */}
+      <div className="text-center max-w-3xl mx-auto mb-20 pointer-events-none">
+        <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#042626] border border-white/30 text-xs font-serif text-white tracking-widest uppercase mb-4 pointer-events-auto">
+          <span>TECHNICAL DISCIPLINES</span>
         </div>
+        <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
+          <span className="bg-gradient-to-r from-white via-slate-100 to-teal-200 bg-clip-text text-transparent">
+            Technical Disciplines
+          </span>
+        </h2>
+        <p className="mt-4 text-base sm:text-lg text-teal-50 font-light font-sans max-w-xl mx-auto leading-relaxed">
+          The engineering disciplines utilized to construct enduring, intelligent digital systems.
+        </p>
+      </div>
 
-        {/* Asymmetric Gallery Grid cloned from V2 */}
-        <div className="grid grid-cols-12 gap-5 pointer-events-none">
-          
-          {/* Card 1: Languages & Core (Wide Prominent) */}
+      {/* 3-Column Glassmorphic Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pointer-events-none">
+        {disciplines.map(({ data, tag, icon: IconComp, highlight, footerBadge }, index) => (
           <motion.div
+            key={data.id}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
-            transition={{ type: 'spring', stiffness: 90, damping: 20 }}
-            className="col-span-12 lg:col-span-7 pointer-events-none"
+            transition={{ type: 'spring', stiffness: 90, damping: 20, delay: index * 0.1 }}
+            className="flex flex-col pointer-events-auto"
           >
-            <div className="rounded-3xl bg-[#021b1b]/85 backdrop-blur-3xl border border-white/25 p-7 sm:p-8 h-full flex flex-col justify-between hover:border-white/50 hover:shadow-[0_0_30px_rgba(45,212,191,0.25)] transition-all duration-300 pointer-events-auto">
+            <div className="rounded-3xl bg-[#021b1b]/85 backdrop-blur-3xl border border-white/20 p-8 h-full flex flex-col justify-between hover:border-white/50 hover:shadow-[0_0_25px_rgba(45,212,191,0.2)] transition-all duration-300 shadow-2xl">
               <div>
-                <div className="flex items-center justify-between pb-3 mb-5 border-b border-white/15">
-                  <div>
-                    <h3 className="font-serif text-2xl text-white font-normal">
-                      {languages.title}
-                    </h3>
-                    <span className="text-[10px] font-mono tracking-widest text-teal-300 uppercase mt-0.5 block">
-                      FOUNDATIONAL VOCABULARY
-                    </span>
-                  </div>
-                  <div className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white">
-                    <Compass className="w-4 h-4" />
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/15">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 rounded-2xl bg-[#042626] border border-white/30 flex items-center justify-center text-white">
+                      <IconComp className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-xl text-white font-normal">
+                        {data.title}
+                      </h3>
+                      <span className="text-[10px] font-mono tracking-widest text-teal-300 uppercase mt-0.5 block">
+                        {tag}
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                <p className="text-teal-100/90 text-sm font-light leading-relaxed mb-6 font-sans">
-                  {languages.description}
+                <p className="text-teal-50 text-sm font-light leading-relaxed mb-8 font-sans">
+                  {data.description}
                 </p>
 
-                {/* Porcelain bordered skill chips */}
-                <div className="flex flex-wrap gap-2">
-                  {languages.skills.map((skill, idx) => (
+                {/* Porcelain & teal bordered skill chips with metric levels */}
+                <div className="flex flex-wrap gap-2.5">
+                  {data.skills.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-xl bg-[#042626]/90 border border-white/20 hover:border-white/60 text-white text-xs font-serif tracking-wider transition-all duration-200"
+                      className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-xl bg-[#042626]/90 border border-white/20 hover:border-white/50 text-white text-xs font-serif tracking-wider transition-all duration-200"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-teal-300" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-teal-300 shrink-0" />
                       <span>{skill.name}</span>
+                      <span className="text-[10px] font-mono text-teal-200 bg-teal-900/60 px-1.5 py-0.5 rounded border border-teal-400/30">
+                        {skill.level}%
+                      </span>
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-serif text-teal-200">
-                <span>Type safety, concurrency & memory efficiency</span>
-                <span>7+ Years Polyglot</span>
+              <div className="mt-8 pt-5 border-t border-white/15 flex items-center justify-between text-xs font-serif text-teal-200">
+                <span className="flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-teal-300" />
+                  {highlight}
+                </span>
+                <span>{footerBadge}</span>
               </div>
             </div>
           </motion.div>
-
-          {/* Card 2: Frontend & Spatial Creative */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ type: 'spring', stiffness: 90, damping: 20, delay: 0.1 }}
-            className="col-span-12 lg:col-span-5 pointer-events-none"
-          >
-            <div className="rounded-3xl bg-[#021b1b]/85 backdrop-blur-3xl border border-white/25 p-7 sm:p-8 h-full flex flex-col justify-between hover:border-white/50 hover:shadow-[0_0_30px_rgba(45,212,191,0.25)] transition-all duration-300 pointer-events-auto">
-              <div>
-                <div className="flex items-center justify-between pb-3 mb-5 border-b border-white/15">
-                  <div>
-                    <h3 className="font-serif text-2xl text-white font-normal">
-                      {frontend.title}
-                    </h3>
-                    <span className="text-[10px] font-mono tracking-widest text-teal-300 uppercase mt-0.5 block">
-                      SPATIAL & INTERFACE
-                    </span>
-                  </div>
-                  <div className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                </div>
-
-                <p className="text-teal-100/90 text-sm font-light leading-relaxed mb-6 font-sans">
-                  {frontend.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {frontend.skills.map((skill, idx) => (
-                    <span
-                      key={idx}
-                      className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-xl bg-[#042626]/90 border border-white/20 hover:border-white/60 text-white text-xs font-serif tracking-wider transition-all duration-200"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-teal-300" />
-                      <span>{skill.name}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-serif text-teal-200">
-                <span>WebGL, Shaders & 60FPS Fluidity</span>
-                <span>Spatial Pioneer</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Card 3: AI / Machine Learning & Neural Systems */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ type: 'spring', stiffness: 90, damping: 20, delay: 0.15 }}
-            className="col-span-12 lg:col-span-5 pointer-events-none"
-          >
-            <div className="rounded-3xl bg-[#021b1b]/85 backdrop-blur-3xl border border-white/25 p-7 sm:p-8 h-full flex flex-col justify-between hover:border-white/50 hover:shadow-[0_0_30px_rgba(45,212,191,0.25)] transition-all duration-300 pointer-events-auto">
-              <div>
-                <div className="flex items-center justify-between pb-3 mb-5 border-b border-white/15">
-                  <div>
-                    <h3 className="font-serif text-2xl text-white font-normal">
-                      {ai.title}
-                    </h3>
-                    <span className="text-[10px] font-mono tracking-widest text-teal-300 uppercase mt-0.5 block">
-                      NEURAL COMPUTE
-                    </span>
-                  </div>
-                  <div className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white">
-                    <Cpu className="w-4 h-4" />
-                  </div>
-                </div>
-
-                <p className="text-teal-100/90 text-sm font-light leading-relaxed mb-6 font-sans">
-                  {ai.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {ai.skills.map((skill, idx) => (
-                    <span
-                      key={idx}
-                      className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-xl bg-[#042626]/90 border border-white/20 hover:border-white/60 text-white text-xs font-serif tracking-wider transition-all duration-200"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-teal-300" />
-                      <span>{skill.name}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-serif text-teal-200">
-                <span>Transformers, LangGraph & RAG Runtimes</span>
-                <span>Production SOTA</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Card 4: Backend, Cloud & Distributed Systems (Wide Prominent) */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ type: 'spring', stiffness: 90, damping: 20, delay: 0.2 }}
-            className="col-span-12 lg:col-span-7 pointer-events-none"
-          >
-            <div className="rounded-3xl bg-[#021b1b]/85 backdrop-blur-3xl border border-white/25 p-7 sm:p-8 h-full flex flex-col justify-between hover:border-white/50 hover:shadow-[0_0_30px_rgba(45,212,191,0.25)] transition-all duration-300 pointer-events-auto">
-              <div>
-                <div className="flex items-center justify-between pb-3 mb-5 border-b border-white/15">
-                  <div>
-                    <h3 className="font-serif text-2xl text-white font-normal">
-                      {backend.title}
-                    </h3>
-                    <span className="text-[10px] font-mono tracking-widest text-teal-300 uppercase mt-0.5 block">
-                      INFRASTRUCTURE & ORCHESTRATION
-                    </span>
-                  </div>
-                  <div className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white">
-                    <Layers className="w-4 h-4" />
-                  </div>
-                </div>
-
-                <p className="text-teal-100/90 text-sm font-light leading-relaxed mb-6 font-sans">
-                  {backend.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {backend.skills.map((skill, idx) => (
-                    <span
-                      key={idx}
-                      className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-xl bg-[#042626]/90 border border-white/20 hover:border-white/60 text-white text-xs font-serif tracking-wider transition-all duration-200"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-teal-300" />
-                      <span>{skill.name}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-serif text-teal-200">
-                <span>Distributed consensus, Redis, Kafka & K8s</span>
-                <span>99.999% Reliability</span>
-              </div>
-            </div>
-          </motion.div>
-
-        </div>
+        ))}
       </div>
     </section>
   );

@@ -5,15 +5,15 @@ import { PROJECTS_DATA } from '../../data/portfolioData';
 
 export const ProjectsSection: React.FC = () => {
   return (
-    <section id="projects" className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="projects" className="relative w-full min-h-screen snap-start flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-auto">
       {/* Radiant ambient glow */}
       <div className="absolute top-1/3 right-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-purple-600/10 rounded-full blur-[150px] pointer-events-none" />
 
       <SectionHeader
-        badge="PORTFOLIO & CASE STUDIES"
-        title="Featured Projects"
-        subtitle="A selection of enterprise applications, real-time AI platforms, and creative web tools I've engineered from concept to production."
+        badge="FLAGSHIP ARCHIVES"
+        title="Flagship Archives"
+        subtitle="Four flagship systems spanning applied intelligence, multimodal neural architectures, enterprise routing backbones, and autonomous security."
       />
 
       {/* Grid of exactly 4 large project cards with realistic laptop/browser mockups */}

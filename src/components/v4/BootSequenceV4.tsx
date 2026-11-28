@@ -49,7 +49,7 @@ export const BootSequenceV4: React.FC<BootSequenceV4Props> = ({ onComplete }) =>
         filter: 'blur(12px)',
         transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] }
       }}
-      className="absolute inset-0 z-50 bg-[#011414] flex flex-col items-center justify-center p-6 select-none overflow-hidden"
+      className="fixed inset-0 z-[999] bg-[#011414] flex flex-col items-center justify-center p-6 select-none overflow-hidden"
     >
       {/* Deep Teal Atmospheric Core Glow */}
       <div className="absolute w-[650px] h-[650px] rounded-full bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.22)_0%,rgba(13,78,77,0.15)_45%,transparent_75%)] blur-3xl pointer-events-none" />
@@ -101,6 +101,14 @@ export const BootSequenceV4: React.FC<BootSequenceV4Props> = ({ onComplete }) =>
           ))}
 
           {/* Central Converged Stylized Geometric 'K' (Sharp 90° and 45° Tensor Graph) */}
+          {/* Central Nexus Synaptic Pulse Ring */}
+          <motion.circle
+            cx="88" cy="120" r="14"
+            stroke="#2dd4bf" strokeWidth="1" strokeOpacity="0.7"
+            animate={{ r: [10, 18, 10], opacity: [0.8, 0.2, 0.8] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          />
+
           {/* Vertical Stem of 'K' */}
           <motion.line
             x1="88"

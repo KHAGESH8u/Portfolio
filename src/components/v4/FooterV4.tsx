@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Shield } from 'lucide-react';
+import { HERO_DATA } from '../../data/portfolioData';
 
 export const FooterV4: React.FC = () => {
   const scrollToTop = () => {
@@ -12,44 +13,47 @@ export const FooterV4: React.FC = () => {
         {/* Brand */}
         <div className="flex items-center space-x-3">
           <div className="w-8 h-8 rounded-xl bg-teal-950/80 border border-teal-400/50 flex items-center justify-center text-teal-200 font-mono text-xs font-black shadow-[0_0_15px_rgba(45,212,191,0.3)]">
-            KG
+            K
           </div>
           <div>
             <div className="font-mono text-sm font-bold text-white tracking-widest">
-              KHAGESH
+              {HERO_DATA.name}
             </div>
             <div className="text-[10px] font-mono text-teal-300">
-              DEEP TEAL & PORCELAIN EDITION
+              TERMINAL // TRANSMISSION
             </div>
           </div>
         </div>
 
-        {/* Social Links */}
-        <div className="flex items-center space-x-3">
+        {/* Transmission & Social Links */}
+        <div className="flex flex-wrap items-center gap-3">
           <a
-            href="https://github.com"
+            href="mailto:khagesh@khagesh.dev?subject=Transmission%20Initiative"
+            className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#042626] border border-white/40 text-teal-200 hover:border-white text-xs font-serif tracking-widest uppercase transition-colors"
+          >
+            <Shield className="w-3.5 h-3.5 text-teal-300" />
+            <span>[ SECURE EMAIL ]</span>
+          </a>
+
+          <a
+            href="https://github.com/KHAGESH8u"
             target="_blank"
             rel="noreferrer"
-            className="p-3 rounded-full bg-[#021b1b]/60 hover:bg-[#021b1b]/90 border border-teal-500/30 backdrop-blur-md text-teal-100 hover:text-white hover:border-white/50 hover:shadow-[0_0_15px_rgba(45,212,191,0.3)] transition-all pointer-events-auto"
+            className="inline-flex items-center space-x-1.5 p-2 px-3 rounded-full bg-[#021b1b]/60 hover:bg-[#021b1b]/90 border border-teal-500/30 backdrop-blur-md text-teal-100 hover:text-white text-xs font-mono transition-colors"
             aria-label="GitHub Profile"
           >
             <Github className="w-4 h-4" />
+            <span>@KHAGESH8u</span>
           </a>
+
           <a
-            href="https://linkedin.com"
+            href={HERO_DATA.linkedinUrl}
             target="_blank"
             rel="noreferrer"
             className="p-3 rounded-full bg-[#021b1b]/60 hover:bg-[#021b1b]/90 border border-teal-500/30 backdrop-blur-md text-teal-100 hover:text-white hover:border-white/50 hover:shadow-[0_0_15px_rgba(45,212,191,0.3)] transition-all pointer-events-auto"
             aria-label="LinkedIn Profile"
           >
             <Linkedin className="w-4 h-4" />
-          </a>
-          <a
-            href="mailto:contact@khagesh.dev"
-            className="p-3 rounded-full bg-[#021b1b]/60 hover:bg-[#021b1b]/90 border border-teal-500/30 backdrop-blur-md text-teal-100 hover:text-white hover:border-white/50 hover:shadow-[0_0_15px_rgba(45,212,191,0.3)] transition-all pointer-events-auto"
-            aria-label="Email Khagesh"
-          >
-            <Mail className="w-4 h-4" />
           </a>
         </div>
 
@@ -65,11 +69,12 @@ export const FooterV4: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto mt-10 pt-6 border-t border-teal-500/15 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-teal-300/60 gap-2">
-        <div>
-          DESIGNED FOR ULTRA-HIGH CONCURRENCY ARCHITECTURE.
+        <div className="flex items-center space-x-2">
+          <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
+          <span>SYSTEM DESIGNED AND ENGINEERED BY KHAGESH. ALL SYSTEMS NOMINAL.</span>
         </div>
         <div>
-          SAN FRANCISCO, CALIFORNIA // COPYRIGHT 2026 KHAGESH
+          SAN FRANCISCO // GLOBAL REMOTE // 2026
         </div>
       </div>
     </footer>
