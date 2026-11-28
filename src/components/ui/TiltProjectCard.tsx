@@ -44,16 +44,16 @@ export const TiltProjectCard: React.FC<TiltProjectCardProps> = ({ project, index
   // Simulated browser URL based on project
   const getBrowserUrl = () => {
     switch (project.id) {
-      case 'mystica-ai':
-        return 'mystica.ai/applied-intelligence';
-      case 'moscnet-v4':
-        return 'neural.research/moscnet-v4/siglip-bert';
-      case 'predictive-copilot':
-        return 'netlab.internal/copilot/frr-ospf-backbone';
-      case 'autonomous-sec-ops':
-        return 'sec-ops.ai/rl-simulation/ppo-telemetry';
+      case 'mystica':
+        return 'mystica.ai/palmistry-tarot';
+      case 'tracezero':
+        return 'tracezero.dev/sanitization-engine';
+      case 'safeflow':
+        return 'safeflow.sec/hybrid-ai-waf';
+      case 'feargo':
+        return 'feargo.app/student-platform';
       default:
-        return 'khagesh.dev/project/architecture';
+        return 'github.com/KHAGESH8u';
     }
   };
 

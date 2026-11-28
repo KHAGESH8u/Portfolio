@@ -1,34 +1,23 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, Brain, Palette, Cloud } from 'lucide-react';
+import { Sparkles, Brain, Database, Cloud, Cpu } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../../data/portfolioData';
 
 export const SkillsSectionV5: React.FC = () => {
-  const [neural, spatial, backend] = SKILL_CATEGORIES;
+  const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+    Database,
+    Brain,
+    Cloud,
+    Cpu
+  };
 
-  const disciplines = [
-    {
-      data: neural,
-      tag: 'DEEP LEARNING // PYTORCH',
-      icon: Brain,
-      highlight: 'SigLIP + Causal BERT & U-Net',
-      footerBadge: 'PyTorch Native'
-    },
-    {
-      data: spatial,
-      tag: 'SPATIAL COMPUTING & 3D',
-      icon: Palette,
-      highlight: 'WebGL & Three.js Ecosystem',
-      footerBadge: 'Haute Interaction'
-    },
-    {
-      data: backend,
-      tag: 'INFRASTRUCTURE & ROUTING',
-      icon: Cloud,
-      highlight: 'FastAPI, Docker & FRR (OSPF)',
-      footerBadge: 'High Concurrency'
-    }
-  ];
+  const disciplines = SKILL_CATEGORIES.map((data) => ({
+    data,
+    tag: data.tag || data.title,
+    icon: iconMap[data.iconName] || Brain,
+    highlight: data.highlight || data.title,
+    footerBadge: data.footerBadge || 'Production Ready'
+  }));
 
   return (
     <section id="skills-v5" className="relative w-full min-h-screen snap-start flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-auto">
@@ -50,8 +39,8 @@ export const SkillsSectionV5: React.FC = () => {
         </p>
       </div>
 
-      {/* 3-Column Glassmorphic Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pointer-events-none">
+      {/* 2x2 Glassmorphic Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 pointer-events-none">
         {disciplines.map(({ data, tag, icon: IconComp, highlight, footerBadge }, index) => (
           <motion.div
             key={data.id}

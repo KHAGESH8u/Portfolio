@@ -13,7 +13,7 @@ export const ProjectsSection: React.FC = () => {
       <SectionHeader
         badge="FLAGSHIP ARCHIVES"
         title="Flagship Archives"
-        subtitle="Four flagship systems spanning applied intelligence, multimodal neural architectures, enterprise routing backbones, and autonomous security."
+        subtitle="Four flagship projects spanning AI-driven full-stack platforms, desktop metadata sanitization, hybrid AI WAF microservices, and mobile applications."
       />
 
       {/* Grid of exactly 4 large project cards with realistic laptop/browser mockups */}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { ArrowDown, Sparkles, Github, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
 import { HERO_DATA } from '../../data/portfolioData';
 import { TypewriterText } from '../ui/TypewriterText';
 
@@ -145,6 +145,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 >
                   <Mail className="w-4 h-4" />
                 </a>
+                <a
+                  href={`tel:${HERO_DATA.phone.replace(/\s+/g, '')}`}
+                  className="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 transition-all duration-200 pointer-events-auto shadow-sm"
+                  aria-label="Phone Call"
+                >
+                  <Phone className="w-4 h-4" />
+                </a>
               </div>
             </motion.div>
           </div>
@@ -180,10 +187,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-slate-950/90 backdrop-blur-md border border-white/10 flex items-center justify-between pointer-events-none">
                     <div>
                       <div className="text-xs font-bold text-white font-mono">
-                        {HERO_DATA.name}
+                        {HERO_DATA.fullName}
                       </div>
                       <div className="text-[10px] text-cyan-400 font-mono tracking-wider mt-0.5">
-                        AI SYSTEMS ARCHITECT
+                        AI & DATA SCIENCE
                       </div>
                     </div>
                     <div className="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-400/30 text-[10px] font-mono text-cyan-300 font-semibold uppercase">

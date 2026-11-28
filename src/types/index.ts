@@ -17,6 +17,9 @@ export interface SkillCategory {
   id: string;
   title: string;
   description: string;
+  tag?: string;
+  highlight?: string;
+  footerBadge?: string;
   skills: {
     name: string;
     level: number;

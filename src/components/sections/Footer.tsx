@@ -17,10 +17,10 @@ export const Footer: React.FC = () => {
           </div>
           <div>
             <div className="font-mono text-sm font-bold text-white tracking-wider">
-              {HERO_DATA.name}
+              {HERO_DATA.fullName}
             </div>
             <div className="text-xs font-mono text-cyan-400">
-              TERMINAL // TRANSMISSION
+              {HERO_DATA.location}
             </div>
           </div>
         </div>
@@ -28,11 +28,11 @@ export const Footer: React.FC = () => {
         {/* Transmission & Social Links */}
         <div className="flex flex-wrap items-center gap-3">
           <a
-            href="mailto:khagesh@khagesh.dev?subject=Transmission%20Initiative"
+            href={`mailto:${HERO_DATA.email}?subject=Transmission%20Initiative`}
             className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20 text-xs font-mono font-medium transition-colors"
           >
             <Shield className="w-3.5 h-3.5 text-cyan-400" />
-            <span>[ SECURE EMAIL ]</span>
+            <span>SECURE EMAIL</span>
           </a>
 
           <a
@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
           <span>SYSTEM DESIGNED AND ENGINEERED BY KHAGESH. ALL SYSTEMS NOMINAL.</span>
         </div>
         <div>
-          SAN FRANCISCO // GLOBAL REMOTE // 2026
+          {HERO_DATA.location} // {HERO_DATA.phone}
         </div>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, CheckCircle, ArrowRight, Clock, MessageSquare, Github, Shield } from 'lucide-react';
+import { Mail, CheckCircle, ArrowRight, MessageSquare, Github, Linkedin, Phone, MapPin, Shield } from 'lucide-react';
+import { HERO_DATA } from '../../data/portfolioData';
 
 export const ContactSectionV3: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -59,11 +60,15 @@ export const ContactSectionV3: React.FC = () => {
               <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-r from-purple-500 via-fuchsia-400 to-purple-600 opacity-10 group-hover:opacity-30 blur-sm pointer-events-none transition-opacity duration-500" />
               
               <div className="relative">
-                <h3 className="font-serif text-2xl font-normal text-white mb-8 pb-4 border-b border-purple-500/20">
-                  Transmission Uplink
+                <h3 className="font-serif text-2xl font-normal text-white mb-2">
+                  {HERO_DATA.fullName}
                 </h3>
+                <p className="text-xs font-mono text-purple-300 mb-6 pb-4 border-b border-purple-500/20 flex items-center space-x-1.5">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" />
+                  <span>{HERO_DATA.location}</span>
+                </p>
 
-                <div className="space-y-6">
+                <div className="space-y-5">
                   <div className="flex items-start space-x-4">
                     <div className="w-10 h-10 rounded-2xl bg-purple-950/70 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
                       <Mail className="w-5 h-5" />
@@ -73,10 +78,27 @@ export const ContactSectionV3: React.FC = () => {
                         DIRECT EMAIL
                       </div>
                       <a
-                        href="mailto:khagesh@khagesh.dev"
+                        href={`mailto:${HERO_DATA.email}`}
                         className="text-sm font-serif text-slate-100 hover:text-purple-300 transition-colors mt-0.5 block"
                       >
-                        khagesh@khagesh.dev
+                        {HERO_DATA.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start space-x-4">
+                    <div className="w-10 h-10 rounded-2xl bg-purple-950/70 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
+                      <Phone className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono text-purple-400 uppercase tracking-widest">
+                        PHONE
+                      </div>
+                      <a
+                        href={`tel:${HERO_DATA.phone.replace(/\s+/g, '')}`}
+                        className="text-sm font-serif text-slate-200 hover:text-purple-300 transition-colors mt-0.5 block"
+                      >
+                        {HERO_DATA.phone}
                       </a>
                     </div>
                   </div>
@@ -87,10 +109,10 @@ export const ContactSectionV3: React.FC = () => {
                     </div>
                     <div>
                       <div className="text-[10px] font-mono text-purple-400 uppercase tracking-widest">
-                        GITHUB REPOSITORY
+                        GITHUB
                       </div>
                       <a
-                        href="https://github.com/KHAGESH8u"
+                        href={HERO_DATA.githubUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="text-sm font-serif text-slate-200 hover:text-purple-300 transition-colors mt-0.5 block"
@@ -102,15 +124,20 @@ export const ContactSectionV3: React.FC = () => {
 
                   <div className="flex items-start space-x-4">
                     <div className="w-10 h-10 rounded-2xl bg-purple-950/70 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
-                      <Clock className="w-5 h-5" />
+                      <Linkedin className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="text-[10px] font-mono text-purple-400 uppercase tracking-widest">
-                        RESPONSE WINDOW
+                        LINKEDIN
                       </div>
-                      <div className="text-sm font-serif text-slate-200 mt-0.5">
-                        Within 24 business hours
-                      </div>
+                      <a
+                        href={HERO_DATA.linkedinUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-sm font-serif text-slate-200 hover:text-purple-300 transition-colors mt-0.5 block"
+                      >
+                        in/khagesh-gajarushi
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -118,11 +145,11 @@ export const ContactSectionV3: React.FC = () => {
                 {/* Quick action button for secure email */}
                 <div className="mt-8 pt-6 border-t border-purple-500/20">
                   <a
-                    href="mailto:khagesh@khagesh.dev?subject=Transmission%20Initiative"
+                    href={`mailto:${HERO_DATA.email}?subject=Transmission%20Initiative`}
                     className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full bg-purple-950/60 border border-purple-500/40 hover:bg-purple-900/60 text-purple-200 font-serif text-xs tracking-widest uppercase transition-all duration-300 shadow-[0_0_20px_rgba(168,85,247,0.2)]"
                   >
                     <Shield className="w-4 h-4 text-purple-400" />
-                    <span>[ SECURE EMAIL ]</span>
+                    <span>SECURE EMAIL</span>
                   </a>
                 </div>
               </div>

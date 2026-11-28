@@ -20,7 +20,7 @@ export const ProjectsSectionV2: React.FC = () => {
           </span>
         </h2>
         <p className="mt-4 text-base sm:text-lg text-slate-300 font-light font-sans max-w-xl mx-auto leading-relaxed">
-          Four flagship systems spanning applied intelligence, multimodal neural architectures, enterprise routing backbones, and autonomous security.
+          Four flagship projects spanning AI-driven full-stack platforms, desktop metadata sanitization, hybrid AI WAF microservices, and mobile applications.
         </p>
       </div>
 

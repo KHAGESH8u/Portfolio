@@ -47,7 +47,7 @@ export const AboutSectionV4: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/15">
                   <span className="font-serif text-xs uppercase tracking-[0.2em] text-white">
-                    PERSONAL TESTAMENT
+                    {ABOUT_DATA.fullName}
                   </span>
                   <span className="text-[11px] font-mono text-teal-300">
                     {HERO_DATA.location}
@@ -57,7 +57,7 @@ export const AboutSectionV4: React.FC = () => {
                 {/* Bio Paragraph 1 with drop cap */}
                 <p className="text-teal-50 text-base sm:text-lg leading-relaxed font-light mb-6 font-sans">
                   <span className="float-left text-5xl font-serif text-white leading-none pr-3 pt-1 font-bold">
-                    I
+                    {ABOUT_DATA.bioParagraph1.charAt(0)}
                   </span>
                   {ABOUT_DATA.bioParagraph1.slice(1)}
                 </p>

@@ -4,6 +4,7 @@ export interface AboutData {
   title: string;
   subtitle: string;
   heading: string;
+  fullName: string;
   bioParagraph1: string;
   bioParagraph2: string;
   quickFacts: {
@@ -14,143 +15,176 @@ export interface AboutData {
 }
 
 export const HERO_DATA = {
-  statusBadge: "ALL SYSTEMS NOMINAL // AUTONOMOUS RUNTIME ACTIVE",
-  location: "GLOBAL REMOTE // RESEARCH ARCHITECTURE",
-  greeting: "AUTONOMOUS AGENT // DIRECTORY 0xK",
+  statusBadge: "ALL SYSTEMS NOMINAL",
+  location: "Kalyan, Maharashtra, India",
+  greeting: "AI & DATA SCIENCE UNDERGRADUATE",
   name: "KHAGESH",
-  role: "AI & AUTONOMOUS SYSTEMS ARCHITECT // CREATIVE TECHNOLOGIST",
-  tagline: "Bridging applied intelligence with scalable distributed systems. Designing high-throughput machine learning infrastructure, multimodal neural architectures, and intelligent spatial software.",
-  summary: "Bridging applied intelligence with scalable distributed systems. Designing high-throughput machine learning infrastructure, multimodal neural architectures, and intelligent spatial software.",
+  fullName: "Khagesh Milind Gajarushi",
+  role: "Artificial Intelligence & Data Science Undergraduate",
+  tagline: "Building AI-driven web and mobile applications, scalable microservices, and custom machine learning pipelines.",
+  summary: "Building AI-driven web and mobile applications, scalable microservices, and custom machine learning pipelines.",
   avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
   ctaPrimary: "INITIATE TRANSMISSION",
   ctaSecondary: "VIEW ARCHIVE",
   githubUrl: "https://github.com/KHAGESH8u",
-  linkedinUrl: "https://linkedin.com",
-  email: "khagesh@khagesh.dev"
+  linkedinUrl: "https://linkedin.com/in/khagesh-gajarushi",
+  email: "khageshgajarushi@gmail.com",
+  phone: "+91 9004625725"
 };
 
 export const ABOUT_DATA: AboutData = {
   title: "PROLOGUE // ENGINEERING PHILOSOPHY",
-  subtitle: "AI & AUTONOMOUS SYSTEMS ARCHITECT",
-  heading: "Artistry & Architecture",
-  bioParagraph1: "I am an AI engineering student specializing in the intersection of deep learning research and production-grade software architecture. I do not just train models; I build the autonomous systems, high-performance backends, and spatial web interfaces required to deploy them in the real world.",
-  bioParagraph2: "From fine-tuning multimodal architectures like SigLIP, to orchestrating containerized enterprise network simulations, my work is defined by precision, scalability, and quiet mastery.",
+  subtitle: "Artificial Intelligence & Data Science Undergraduate",
+  heading: "About Me",
+  fullName: "Khagesh Milind Gajarushi",
+  bioParagraph1: "Ambitious Artificial Intelligence and Data Science undergraduate with hands-on experience building AI-driven web and mobile applications using Python, FastAPI, React/Next.js, and Java.",
+  bioParagraph2: "Proven ability to lead development teams, design scalable microservices, and integrate custom machine learning pipelines into full-stack platforms.",
   quickFacts: [
-    { label: "FOCUS", value: "Multimodal AI & CV" },
-    { label: "DEPLOYMENTS", value: "Next.js & FastAPI" },
-    { label: "INFRASTRUCTURE", value: "Docker & FRR" }
+    { label: "CORE COMPETENCIES", value: "OOP, Data Structures, REST APIs, Microservices, Computer Vision" },
+    { label: "AREAS OF INTEREST", value: "Cyber Security, Cloud Computing, Open Source, Hackathons" },
+    { label: "SOFT SKILLS", value: "Leadership, Team Working, Problem Solving, Communication, Adaptability, Analytical Thinking" }
   ],
   focusAreas: [
-    "Multimodal AI (SigLIP + Causal BERT)",
-    "Computer Vision & U-Net Segmentation",
-    "Containerized Enterprise Routing (FRR / OSPF)",
-    "High-Performance WebGL & Spatial Interfaces"
+    "OOP",
+    "Data Structures",
+    "REST APIs",
+    "Microservices",
+    "Computer Vision",
+    "Cyber Security",
+    "Cloud Computing",
+    "Open Source",
+    "Hackathons"
   ]
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    id: "neural-ml-systems",
-    title: "NEURAL & ML SYSTEMS",
-    description: "Multimodal vision-language models, convolutional segmentation pipelines, transformer fine-tuning, and reinforcement learning policy optimization.",
+    id: "languages-databases",
+    title: "LANGUAGES & DATABASES",
+    description: "Core programming languages and relational/cloud persistence engines for high-reliability software systems.",
+    tag: "FOUNDATION // DATA",
+    highlight: "Python, Java & SQL Systems",
+    footerBadge: "Core Stack",
+    iconName: "Database",
+    skills: [
+      { name: "Python", level: 95 },
+      { name: "Java", level: 90 },
+      { name: "SQL", level: 90 },
+      { name: "MySQL", level: 88 },
+      { name: "SQLite", level: 90 },
+      { name: "Supabase", level: 88 }
+    ]
+  },
+  {
+    id: "frameworks-ml",
+    title: "FRAMEWORKS & MACHINE LEARNING",
+    description: "Full-stack web and mobile application frameworks paired with deep learning and predictive modeling libraries.",
+    tag: "FULL-STACK // ML",
+    highlight: "FastAPI, Next.js & TensorFlow",
+    footerBadge: "AI Applications",
     iconName: "Brain",
     skills: [
-      { name: "PyTorch", level: 98 },
-      { name: "TensorFlow/Keras", level: 90 },
-      { name: "Hugging Face", level: 96 },
-      { name: "U-Net CV", level: 94 },
-      { name: "SigLIP + Causal BERT", level: 97 },
-      { name: "Reinforcement Learning / PPO", level: 92 }
+      { name: "React", level: 94 },
+      { name: "Next.js", level: 92 },
+      { name: "Node.js", level: 88 },
+      { name: "FastAPI", level: 94 },
+      { name: "Flask", level: 88 },
+      { name: "TensorFlow", level: 90 },
+      { name: "Keras", level: 90 },
+      { name: "Scikit-learn", level: 91 },
+      { name: "React Native", level: 87 }
     ]
   },
   {
-    id: "spatial-frontend",
-    title: "SPATIAL & FRONTEND",
-    description: "GPU-accelerated 3D WebGL scenes, reactive spatial computing, interactive GLSL shaders, and ultra-high-fidelity typography hierarchies.",
-    iconName: "Palette",
-    skills: [
-      { name: "React", level: 98 },
-      { name: "Next.js", level: 96 },
-      { name: "TypeScript", level: 97 },
-      { name: "Tailwind CSS", level: 98 },
-      { name: "Framer Motion", level: 95 },
-      { name: "@react-three/fiber", level: 94 }
-    ]
-  },
-  {
-    id: "backend-distributed-infra",
-    title: "BACKEND & DISTRIBUTED INFRASTRUCTURE",
-    description: "High-concurrency asynchronous microservices, type-safe persistence layers, container orchestration, and virtual network topology simulation.",
+    id: "devops-tools",
+    title: "DEVOPS & TOOLS",
+    description: "Version control, containerization, continuous integration pipelines, and Unix-based development environments.",
+    tag: "WORKFLOW // INFRA",
+    highlight: "Docker, Jenkins & Linux",
+    footerBadge: "CI/CD Ready",
     iconName: "Cloud",
     skills: [
-      { name: "FastAPI", level: 97 },
-      { name: "Prisma ORM", level: 94 },
-      { name: "PostgreSQL", level: 93 },
-      { name: "Docker", level: 95 },
-      { name: "Containerlab", level: 96 },
-      { name: "Free Range Routing (FRR)", level: 94 },
-      { name: "Ansible", level: 90 }
+      { name: "Git", level: 94 },
+      { name: "Docker", level: 90 },
+      { name: "Jenkins", level: 84 },
+      { name: "Linux (WSL)", level: 91 }
+    ]
+  },
+  {
+    id: "core-engineering",
+    title: "CORE ENGINEERING",
+    description: "Fundamental software architecture patterns, algorithmic problem solving, and applied computer vision workflows.",
+    tag: "ARCHITECTURE // CS",
+    highlight: "Microservices & Computer Vision",
+    footerBadge: "Systems Design",
+    iconName: "Cpu",
+    skills: [
+      { name: "OOP", level: 94 },
+      { name: "Data Structures", level: 92 },
+      { name: "REST APIs", level: 95 },
+      { name: "Microservices", level: 90 },
+      { name: "Computer Vision", level: 91 }
     ]
   }
 ];
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
-    id: "mystica-ai",
-    title: "MYSTICA // APPLIED INTELLIGENCE",
-    subtitle: "AI-Based Palmistry & Tarot Intelligence Platform",
-    description: "An AI-based Palmistry and Tarot Intelligence platform. Engineered a FastAPI backend integrating a custom U-Net computer vision mini-service, connected to a highly interactive Next.js frontend via Prisma ORM.",
+    id: "mystica",
+    title: "MYSTICA // PALMISTRY & TAROT AI",
+    subtitle: "2026 | Full-Stack",
+    description: "Engineered a full-stack platform providing automated palm and tarot readings from user-uploaded images. Trained a custom U-Net computer vision model to extract specific palm features. Integrated the AI pipeline with a FastAPI backend and Next.js frontend.",
     image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-    tags: ["FastAPI", "U-Net", "Next.js", "PostgreSQL"],
+    tags: ["Python", "FastAPI", "Next.js", "Keras"],
     metrics: [
-      { label: "Vision Core", value: "Custom U-Net" },
-      { label: "Architecture", value: "FastAPI Microservice" },
-      { label: "Interface", value: "Next.js + Prisma" }
+      { label: "Year", value: "2026" },
+      { label: "Category", value: "Full-Stack" },
+      { label: "Vision Model", value: "Custom U-Net" }
     ],
     githubUrl: "https://github.com/KHAGESH8u",
     liveUrl: "https://github.com/KHAGESH8u"
   },
   {
-    id: "moscnet-v4",
-    title: "MoScNet v4 // MULTIMODAL NEURAL ARCHITECTURE",
-    subtitle: "SigLIP + Causal BERT Vision-Language Processing",
-    description: "Developed and evaluated a complex multimodal AI architecture pairing SigLIP with a Causal BERT Decoder. Fine-tuned utilizing PyTorch, Hugging Face Transformers, and Seq2SeqTrainer for advanced vision-language processing.",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-    tags: ["PyTorch", "SigLIP", "Causal BERT"],
+    id: "tracezero",
+    title: "TRACEZERO // SANITIZATION ENGINE",
+    subtitle: "2026 | Desktop App",
+    description: "Developed an application to identify and remove hidden metadata from files. Implemented GUI and CLI interfaces. Automated report generation, file scanning, and folder-monitoring workflows.",
+    image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1200&q=80",
+    tags: ["Java", "JavaFX"],
     metrics: [
-      { label: "Vision Encoder", value: "SigLIP ViT" },
-      { label: "Language Decoder", value: "Causal BERT" },
-      { label: "Training Stack", value: "Seq2SeqTrainer" }
+      { label: "Year", value: "2026" },
+      { label: "Category", value: "Desktop App" },
+      { label: "Interfaces", value: "GUI & CLI" }
     ],
     githubUrl: "https://github.com/KHAGESH8u",
     liveUrl: "https://github.com/KHAGESH8u"
   },
   {
-    id: "predictive-copilot",
-    title: "PREDICTIVE-COPILOT // ENTERPRISE BACKBONE",
-    subtitle: "Containerized Routing Protocols & Network Validation",
-    description: "Phase 1 enterprise network simulation deploying containerized routing protocols. Orchestrated FRR routers (Zebra/OSPF) via Containerlab and Docker, featuring automated ping validation and infrastructure anomaly detection.",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
-    tags: ["Containerlab", "Docker", "FRR", "Python"],
-    metrics: [
-      { label: "Network Simulation", value: "Containerlab" },
-      { label: "Routing Engine", value: "FRR (Zebra/OSPF)" },
-      { label: "Validation", value: "Automated Ping & Anomaly" }
-    ],
-    githubUrl: "https://github.com/KHAGESH8u",
-    liveUrl: "https://github.com/KHAGESH8u"
-  },
-  {
-    id: "autonomous-sec-ops",
-    title: "AUTONOMOUS SEC-OPS // RL SIMULATION",
-    subtitle: "AI-Driven Web Traffic Defense & Anomaly Repulsion",
-    description: "An AI-driven web traffic security simulation system. Fused Isolation Forest anomaly detection with Proximal Policy Optimization (PPO) Reinforcement Learning to autonomously repulse adversarial traffic.",
+    id: "safeflow",
+    title: "SAFEFLOW // HYBRID AI WAF",
+    subtitle: "2025 | Microservices",
+    description: "Built an AI-powered web application firewall for anomaly detection and network traffic analysis. Designed a modular microservice architecture and a real-time monitoring dashboard.",
     image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
-    tags: ["Reinforcement Learning", "PPO", "Scikit-Learn"],
+    tags: ["Python", "Node.js", "React", "SQLite"],
     metrics: [
-      { label: "Anomaly Detection", value: "Isolation Forest" },
-      { label: "Defense Agent", value: "PPO Policy" },
-      { label: "Execution", value: "Autonomous Repulsion" }
+      { label: "Year", value: "2025" },
+      { label: "Category", value: "Microservices" },
+      { label: "Focus", value: "Anomaly Detection" }
+    ],
+    githubUrl: "https://github.com/KHAGESH8u",
+    liveUrl: "https://github.com/KHAGESH8u"
+  },
+  {
+    id: "feargo",
+    title: "FEARGO // STUDENT PLATFORM",
+    subtitle: "2025 | Mobile App",
+    description: "Developed a six-screen mobile application for anonymous student-teacher communication. Implemented authentication, role-based access control, polling, and reporting.",
+    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+    tags: ["React Native", "Expo", "Supabase"],
+    metrics: [
+      { label: "Year", value: "2025" },
+      { label: "Category", value: "Mobile App" },
+      { label: "Scope", value: "6-Screen RBAC" }
     ],
     githubUrl: "https://github.com/KHAGESH8u",
     liveUrl: "https://github.com/KHAGESH8u"
@@ -159,79 +193,81 @@ export const PROJECTS_DATA: ProjectItem[] = [
 
 export const TIMELINE_DATA: TimelineItem[] = [
   {
-    id: "exp-internship-2026",
-    period: "OCT 2026",
-    role: "Engineering Intern // AI Intelligence Platform",
-    organization: "AI Intelligence Platform Labs",
-    location: "Global Remote",
-    description: "Led the development of an AI-based intelligence platform, delivering custom U-Net computer vision pipelines, FastAPI microservices, and reactive full-stack interfaces.",
+    id: "exp-infosys-springboard",
+    period: "JUL - OCT 2026",
+    role: "Internship Team Leader",
+    organization: "Infosys Springboard",
+    location: "Remote",
+    description: "Collaborated with a nine-member team to develop an AI-powered recommendation platform. Handled cross-functional feature development, testing workflows, debugging, and technical documentation.",
     type: "experience",
     highlights: [
-      "Engineered end-to-end computer vision inference pipelines connected via Prisma ORM.",
-      "Architected high-throughput FastAPI services with PostgreSQL backends.",
-      "Shipped production-grade reactive interfaces with Next.js."
+      "Led a nine-member team building an AI-powered recommendation platform.",
+      "Managed cross-functional feature development, testing workflows, debugging, and documentation.",
+      "Selected to present the final project in an internal presentation to company officials."
     ]
   },
   {
-    id: "exp-multimodal-research",
-    period: "2025 - 2026",
-    role: "Multimodal AI & Autonomous Systems Researcher",
-    organization: "Autonomous Systems & Neural Computing Lab",
-    location: "Academic Research",
-    description: "Engineered multimodal vision-language architectures combining SigLIP visual embeddings with Causal BERT decoders, and simulated multi-node enterprise network backbones with Containerlab.",
-    type: "experience",
-    highlights: [
-      "Fine-tuned vision-language models with PyTorch, Hugging Face, and Seq2SeqTrainer.",
-      "Orchestrated containerized FRR Zebra/OSPF routers with automated verification.",
-      "Developed autonomous security systems fusing Isolation Forests with PPO RL."
-    ]
-  },
-  {
-    id: "edu-ai-engineering",
-    period: "2024 - 2028 (IN PROGRESS)",
-    role: "Undergraduate AI & Systems Engineering Student",
-    organization: "School of Computing & Artificial Intelligence",
-    location: "Campus & Research Labs",
-    description: "Specializing in the intersection of deep learning research, distributed systems architecture, and spatial computing.",
+    id: "edu-be-aids",
+    period: "2023 - 2027",
+    role: "B.E. in AI & Data Science",
+    organization: "Datta Meghe College of Engineering, Navi Mumbai",
+    location: "Navi Mumbai",
+    description: "Undergraduate engineering degree focused on artificial intelligence, data science, machine learning pipelines, and scalable software systems.",
     type: "education",
     highlights: [
-      "Deep focus on Transformer models, Computer Vision, and Reinforcement Learning.",
-      "Practical mastery of FastAPI, Next.js, Docker, Linux, and WebGL architectures."
+      "CGPA: 8.5",
+      "Core focus in AI, Data Science, Microservices, and Computer Vision."
+    ]
+  },
+  {
+    id: "edu-hsc",
+    period: "2021 - 2023",
+    role: "Higher Secondary Certificate (HSC)",
+    organization: "B. K. Birla College, Kalyan",
+    location: "Kalyan",
+    description: "Completed higher secondary education in Science stream.",
+    type: "education",
+    highlights: [
+      "Score: 67.0%"
+    ]
+  },
+  {
+    id: "edu-ssc",
+    period: "2021",
+    role: "Secondary School Certificate (SSC)",
+    organization: "C.R.M. Oak Highschool, Kalyan",
+    location: "Kalyan",
+    description: "Completed secondary school education with distinction.",
+    type: "education",
+    highlights: [
+      "Score: 91.6%"
     ]
   }
 ];
 
 export const ACHIEVEMENTS_DATA: AchievementItem[] = [
   {
-    id: "ach-1",
-    title: "AI Intelligence Platform Leadership",
-    organization: "Engineering Internship (Oct 2026)",
-    year: "2026",
-    description: "Spearheaded the engineering of an AI-based intelligence platform from deep learning inference to full-stack deployment.",
-    badge: "Engineering Lead"
+    id: "ach-hackathon",
+    title: "1st Place Winner — College Hackathon",
+    organization: "College Hackathon",
+    year: "Winner",
+    description: "Architected and developed an AI-based study planner application.",
+    badge: "1st Place"
   },
   {
-    id: "ach-2",
-    title: "Multimodal Vision-Language Innovation",
-    organization: "Deep Learning Research",
-    year: "2026",
-    description: "Successfully evaluated SigLIP vision encoding coupled with Causal BERT decoding for generative multimodal sequence prediction.",
-    badge: "Multimodal AI"
+    id: "ach-nptel",
+    title: "NPTEL Certifications",
+    organization: "NPTEL",
+    year: "Certified",
+    description: "NPTEL Data Structures and Algorithms, NPTEL Cloud Computing.",
+    badge: "Certifications"
   },
   {
-    id: "ach-3",
-    title: "Enterprise Network Backbone Simulation",
-    organization: "Predictive-Copilot Project",
-    year: "2025",
-    description: "Engineered multi-node routing topologies using Containerlab, FRR Zebra, and OSPF protocol verification.",
-    badge: "Network Architecture"
-  },
-  {
-    id: "ach-4",
-    title: "Autonomous Sec-Ops Simulation",
-    organization: "Cyber-Security Lab",
-    year: "2025",
-    description: "Integrated Isolation Forest anomaly detection with Proximal Policy Optimization (PPO) reinforcement learning.",
-    badge: "RL Security"
+    id: "ach-tensorflow",
+    title: "Google & Eduskills TensorFlow Internship",
+    organization: "Google & Eduskills",
+    year: "Training",
+    description: "Completed structured machine learning and deep learning training with TensorFlow.",
+    badge: "Training"
   }
 ];

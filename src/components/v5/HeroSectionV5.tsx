@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, Sparkles, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { HERO_DATA } from '../../data/portfolioData';
 import { TypewriterText } from '../ui/TypewriterText';
 
@@ -50,10 +50,10 @@ export const HeroSectionV5: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-xs font-serif font-bold text-[#eed98d] tracking-wider">
-                          {HERO_DATA.name}
+                          {HERO_DATA.fullName}
                         </div>
                         <div className="text-[10px] font-mono text-[#d4af37]/80 tracking-widest mt-0.5">
-                          AI SYSTEMS ARCHITECT
+                          AI & DATA SCIENCE
                         </div>
                       </div>
                       <div className="text-[10px] font-mono px-2.5 py-1 rounded-md border border-[#d4af37]/40 text-[#e5c158] bg-[#d4af37]/10 font-medium uppercase tracking-wider">
@@ -177,6 +177,13 @@ export const HeroSectionV5: React.FC = () => {
                 aria-label="Email Transmission"
               >
                 <Mail className="w-4 h-4" />
+              </a>
+              <a
+                href={`tel:${HERO_DATA.phone.replace(/\s+/g, '')}`}
+                className="hover:text-[#eed98d] transition-colors p-2.5 rounded-full bg-black/40 hover:bg-black/80 border border-[#d4af37]/30 hover:border-[#eed98d]/60 shadow-sm"
+                aria-label="Phone Call"
+              >
+                <Phone className="w-4 h-4" />
               </a>
             </motion.div>
 

@@ -110,7 +110,7 @@ export const NavbarV2: React.FC = () => {
                 </a>
               ))}
               <div className="pt-3 border-t border-white/10 flex justify-between items-center">
-                <span className="text-[10px] font-mono text-[#d4af37]/70">SAN FRANCISCO // GLOBAL</span>
+                <span className="text-[10px] font-mono text-[#d4af37]/70">Kalyan, Maharashtra, India</span>
                 <a
                   href="#contact-v2"
                   onClick={() => setMobileMenuOpen(false)}

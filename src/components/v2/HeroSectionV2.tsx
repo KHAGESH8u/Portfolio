@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles, Github, Linkedin, Mail, Compass } from 'lucide-react';
+import { ArrowDown, Sparkles, Github, Linkedin, Mail, Phone, Compass } from 'lucide-react';
 import { MonolithHeroCanvas } from './MonolithHeroCanvas';
 import { HERO_DATA } from '../../data/portfolioData';
 import { TypewriterText } from '../ui/TypewriterText';
@@ -52,10 +52,10 @@ export const HeroSectionV2: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-xs font-serif font-bold text-[#eed98d] tracking-wider">
-                          {HERO_DATA.name}
+                          {HERO_DATA.fullName}
                         </div>
                         <div className="text-[10px] font-mono text-[#d4af37]/80 tracking-widest mt-0.5">
-                          AI SYSTEMS ARCHITECT
+                          AI & DATA SCIENCE
                         </div>
                       </div>
                       <div className="text-[10px] font-mono px-2.5 py-1 rounded-md border border-[#d4af37]/40 text-[#e5c158] bg-[#d4af37]/10 font-medium uppercase tracking-wider">
@@ -89,7 +89,7 @@ export const HeroSectionV2: React.FC = () => {
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#e5c158] animate-ping" />
               <span className="font-serif text-xs tracking-widest text-[#eed98d] uppercase">
-                FOLIO MMXXVI // LUXURY SYSTEMS
+                {HERO_DATA.greeting}
               </span>
             </motion.div>
 
@@ -133,8 +133,6 @@ export const HeroSectionV2: React.FC = () => {
                 <Compass className="w-3.5 h-3.5 text-[#e5c158]" />
                 {HERO_DATA.location}
               </span>
-              <span>//</span>
-              <span>EST. 2026</span>
             </motion.div>
 
             {/* Action Buttons & Links */}
@@ -186,6 +184,13 @@ export const HeroSectionV2: React.FC = () => {
                   aria-label="Email Transmission"
                 >
                   <Mail className="w-4 h-4" />
+                </a>
+                <a
+                  href={`tel:${HERO_DATA.phone.replace(/\s+/g, '')}`}
+                  className="p-3 rounded-full bg-[#180a2b]/80 hover:bg-[#261042] border border-[#d4af37]/40 text-slate-200 hover:text-[#e5c158] transition-all duration-200 pointer-events-auto shadow-sm"
+                  aria-label="Phone Call"
+                >
+                  <Phone className="w-4 h-4" />
                 </a>
               </div>
             </motion.div>

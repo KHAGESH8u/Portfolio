@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, Sparkles, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { HERO_DATA } from '../../data/portfolioData';
 import { TypewriterText } from '../ui/TypewriterText';
 
@@ -51,10 +51,10 @@ export const HeroSectionV3: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-xs font-serif font-bold text-white tracking-wider">
-                          {HERO_DATA.name}
+                          {HERO_DATA.fullName}
                         </div>
                         <div className="text-[10px] font-mono text-purple-300 tracking-widest mt-0.5">
-                          AI SYSTEMS ARCHITECT
+                          AI & DATA SCIENCE
                         </div>
                       </div>
                       <div className="text-[10px] font-mono px-2.5 py-1 rounded-md border border-purple-500/40 text-purple-200 bg-purple-950/60 font-medium uppercase tracking-wider">
@@ -88,7 +88,7 @@ export const HeroSectionV3: React.FC = () => {
             >
               <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping" />
               <span className="font-serif text-xs tracking-widest text-purple-200 uppercase">
-                FOLIO MMXXVI // NEURAL INTELLIGENCE
+                {HERO_DATA.greeting}
               </span>
             </motion.div>
 
@@ -172,6 +172,13 @@ export const HeroSectionV3: React.FC = () => {
                   aria-label="Email Transmission"
                 >
                   <Mail className="w-4 h-4" />
+                </a>
+                <a
+                  href={`tel:${HERO_DATA.phone.replace(/\s+/g, '')}`}
+                  className="p-3.5 rounded-full bg-black/80 hover:bg-purple-950/60 border border-purple-500/40 text-gray-200 hover:text-white hover:border-purple-300 transition-all duration-200 pointer-events-auto shadow-[0_0_15px_rgba(168,85,247,0.15)]"
+                  aria-label="Phone Call"
+                >
+                  <Phone className="w-4 h-4" />
                 </a>
               </div>
             </motion.div>

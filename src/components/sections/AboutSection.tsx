@@ -38,9 +38,9 @@ export const AboutSection: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-white tracking-tight">
-                    {ABOUT_DATA.subtitle}
+                    {ABOUT_DATA.fullName}
                   </h3>
-                  <p className="text-xs font-mono text-cyan-400">PERSONAL NARRATIVE</p>
+                  <p className="text-xs font-mono text-cyan-400">{ABOUT_DATA.subtitle}</p>
                 </div>
               </div>
 

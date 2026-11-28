@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, CheckCircle, ArrowRight, Clock, MessageSquare, Github, Shield } from 'lucide-react';
+import { Mail, CheckCircle, ArrowRight, MessageSquare, Github, Linkedin, Phone, MapPin, Shield } from 'lucide-react';
+import { HERO_DATA } from '../../data/portfolioData';
 
 export const ContactSectionV2: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -53,11 +54,15 @@ export const ContactSectionV2: React.FC = () => {
           className="lg:col-span-5 space-y-6"
         >
           <div className="rounded-3xl bg-[#0e051a]/85 backdrop-blur-3xl border border-[#d4af37]/25 p-8 sm:p-10 shadow-2xl">
-            <h3 className="font-serif text-2xl font-normal text-white mb-8 pb-4 border-b border-[#d4af37]/15">
-              Transmission Uplink
+            <h3 className="font-serif text-2xl font-normal text-white mb-2">
+              {HERO_DATA.fullName}
             </h3>
+            <p className="text-xs font-mono text-[#e5c158] mb-6 pb-4 border-b border-[#d4af37]/15 flex items-center space-x-1.5">
+              <MapPin className="w-3.5 h-3.5 shrink-0" />
+              <span>{HERO_DATA.location}</span>
+            </p>
 
-            <div className="space-y-6">
+            <div className="space-y-5">
               <div className="flex items-start space-x-4">
                 <div className="w-10 h-10 rounded-2xl bg-[#150826] border border-[#d4af37]/30 flex items-center justify-center text-[#e5c158] shrink-0">
                   <Mail className="w-5 h-5" />
@@ -67,10 +72,27 @@ export const ContactSectionV2: React.FC = () => {
                     DIRECT EMAIL
                   </div>
                   <a
-                    href="mailto:khagesh@khagesh.dev"
+                    href={`mailto:${HERO_DATA.email}`}
                     className="text-sm font-serif text-slate-100 hover:text-[#e5c158] transition-colors mt-0.5 block"
                   >
-                    khagesh@khagesh.dev
+                    {HERO_DATA.email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="w-10 h-10 rounded-2xl bg-[#150826] border border-[#d4af37]/30 flex items-center justify-center text-[#e5c158] shrink-0">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-mono text-[#d4af37]/80 uppercase tracking-widest">
+                    PHONE
+                  </div>
+                  <a
+                    href={`tel:${HERO_DATA.phone.replace(/\s+/g, '')}`}
+                    className="text-sm font-serif text-slate-200 hover:text-[#e5c158] transition-colors mt-0.5 block"
+                  >
+                    {HERO_DATA.phone}
                   </a>
                 </div>
               </div>
@@ -81,10 +103,10 @@ export const ContactSectionV2: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-[10px] font-mono text-[#d4af37]/80 uppercase tracking-widest">
-                    GITHUB REPOSITORY
+                    GITHUB
                   </div>
                   <a
-                    href="https://github.com/KHAGESH8u"
+                    href={HERO_DATA.githubUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="text-sm font-serif text-slate-200 hover:text-[#e5c158] transition-colors mt-0.5 block"
@@ -96,15 +118,20 @@ export const ContactSectionV2: React.FC = () => {
 
               <div className="flex items-start space-x-4">
                 <div className="w-10 h-10 rounded-2xl bg-[#150826] border border-[#d4af37]/30 flex items-center justify-center text-[#e5c158] shrink-0">
-                  <Clock className="w-5 h-5" />
+                  <Linkedin className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="text-[10px] font-mono text-[#d4af37]/80 uppercase tracking-widest">
-                    RESPONSE WINDOW
+                    LINKEDIN
                   </div>
-                  <div className="text-sm font-serif text-slate-200 mt-0.5">
-                    Within 24 business hours
-                  </div>
+                  <a
+                    href={HERO_DATA.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sm font-serif text-slate-200 hover:text-[#e5c158] transition-colors mt-0.5 block"
+                  >
+                    in/khagesh-gajarushi
+                  </a>
                 </div>
               </div>
             </div>
@@ -112,11 +139,11 @@ export const ContactSectionV2: React.FC = () => {
             {/* Quick action button for secure email */}
             <div className="mt-8 pt-6 border-t border-[#d4af37]/15">
               <a
-                href="mailto:khagesh@khagesh.dev?subject=Transmission%20Initiative"
+                href={`mailto:${HERO_DATA.email}?subject=Transmission%20Initiative`}
                 className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full bg-[#150826] border border-[#d4af37]/40 hover:bg-[#261042] text-[#eed98d] font-serif text-xs tracking-widest uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.15)]"
               >
                 <Shield className="w-4 h-4 text-[#e5c158]" />
-                <span>[ SECURE EMAIL ]</span>
+                <span>SECURE EMAIL</span>
               </a>
             </div>
           </div>

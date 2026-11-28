@@ -1,42 +1,34 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Palette, Brain, Cloud, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Database, Brain, Cloud, Cpu, Sparkles, CheckCircle2 } from 'lucide-react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { GlassCard } from '../ui/GlassCard';
 import { SKILL_CATEGORIES } from '../../data/portfolioData';
 
 export const BentoMatrix: React.FC = () => {
-  const [neural, spatial, backend] = SKILL_CATEGORIES;
-
-  const disciplines = [
-    {
-      data: neural,
-      glowColor: 'cyan' as const,
-      icon: Brain,
-      tag: 'DEEP LEARNING // PYTORCH',
-      highlight: 'SigLIP + Causal BERT & U-Net',
-      footerBadge: 'PyTorch Native',
-      badgeColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30'
-    },
-    {
-      data: spatial,
-      glowColor: 'purple' as const,
-      icon: Palette,
-      tag: 'SPATIAL & REAL-TIME 3D',
-      highlight: 'WebGL & Three.js Ecosystem',
-      footerBadge: '60 FPS Shaders',
-      badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/30'
-    },
-    {
-      data: backend,
-      glowColor: 'emerald' as const,
-      icon: Cloud,
-      tag: 'DISTRIBUTED & CLOUD INFRA',
-      highlight: 'FastAPI, Docker & FRR (OSPF)',
-      footerBadge: 'Async Microservices',
-      badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30'
-    }
+  const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+    Database,
+    Brain,
+    Cloud,
+    Cpu
+  };
+  const glowPalette = ['cyan', 'purple', 'emerald', 'cyan'] as const;
+  const badgePalette = [
+    'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
+    'text-purple-400 bg-purple-500/10 border-purple-500/30',
+    'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+    'text-blue-400 bg-blue-500/10 border-blue-500/30'
   ];
+
+  const disciplines = SKILL_CATEGORIES.map((data, idx) => ({
+    data,
+    glowColor: glowPalette[idx % glowPalette.length],
+    icon: iconMap[data.iconName] || Brain,
+    tag: data.tag || data.title,
+    highlight: data.highlight || data.title,
+    footerBadge: data.footerBadge || 'Production Ready',
+    badgeColor: badgePalette[idx % badgePalette.length]
+  }));
 
   return (
     <section id="skills" className="relative w-full min-h-screen snap-start flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-auto">
@@ -50,8 +42,8 @@ export const BentoMatrix: React.FC = () => {
         subtitle="Bridging applied deep learning research with spatial web applications and resilient containerized infrastructure."
       />
 
-      {/* 3-Column Glassmorphic Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      {/* 2x2 Glassmorphic Grid for 4 Categories */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
         {disciplines.map(({ data, glowColor, icon: IconComp, tag, highlight, footerBadge, badgeColor }, index) => (
           <motion.div
             key={data.id}
