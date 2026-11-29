@@ -29,7 +29,7 @@ export const ProjectsSectionV3: React.FC = () => {
         </div>
 
         {/* Grid of exactly 4 large project cards cloned from V2 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 pointer-events-none">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch pointer-events-none">
           {PROJECTS_DATA.map((project, index) => (
             <TiltProjectCardV3
               key={project.id}

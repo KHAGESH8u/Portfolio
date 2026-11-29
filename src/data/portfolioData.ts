@@ -136,7 +136,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: "Mystica — Palmistry & Tarot AI",
     subtitle: "FULL-STACK",
     description: "Engineered a full-stack platform providing automated palm and tarot readings from user-uploaded images. Trained a custom U-Net computer vision model to extract specific palm features. Integrated the AI pipeline with a FastAPI backend and Next.js frontend.",
-    image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1565492206137-0797f1ca6dc6?auto=format&fit=crop&w=1200&q=80",
     tags: ["Python", "FastAPI", "Next.js", "Keras"],
     metrics: [
       { label: "Vision Model", value: "Custom U-Net" },
@@ -166,7 +166,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: "SafeFlow — Hybrid AI WAF",
     subtitle: "MICROSERVICES",
     description: "Built an AI-powered web application firewall for anomaly detection and network traffic analysis. Designed a modular microservice architecture and a real-time monitoring dashboard.",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
     tags: ["Python", "Node.js", "React", "SQLite"],
     metrics: [
       { label: "Detection", value: "Anomaly Engine" },

@@ -25,7 +25,7 @@ export const ProjectsSectionV5: React.FC = () => {
       </div>
 
       {/* 2x2 Gallery Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pointer-events-none">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch pointer-events-none">
         {PROJECTS_DATA.map((project, index) => (
           <TiltProjectCardV5 key={project.id} project={project} index={index} />
         ))}

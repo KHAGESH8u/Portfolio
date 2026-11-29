@@ -17,7 +17,7 @@ export const ProjectsSection: React.FC = () => {
       />
 
       {/* Grid of exactly 4 large project cards with realistic laptop/browser mockups */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
         {PROJECTS_DATA.map((project, index) => (
           <TiltProjectCard
             key={project.id}
