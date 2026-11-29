@@ -19,7 +19,6 @@ export const NavbarV3: React.FC = () => {
     { name: 'Projects', href: '#projects-v3' },
     { name: 'Capabilities', href: '#skills-v3' },
     { name: 'Trajectory', href: '#timeline-v3' },
-    { name: 'Contact', href: '#contact-v3' },
   ];
 
   return (

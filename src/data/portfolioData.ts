@@ -143,8 +143,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
       { label: "Backend API", value: "FastAPI" },
       { label: "Frontend", value: "Next.js" }
     ],
-    githubUrl: "https://github.com/KHAGESH8u",
-    liveUrl: "https://github.com/KHAGESH8u"
+    githubUrl: "https://github.com/KHAGESH8u/Mystica---An-AI-based-Palmistry-and-Tarot-Intelligence-Platform",
+    liveUrl: "https://palmistry-tarot-intelligence-platfo-seven.vercel.app"
   },
   {
     id: "tracezero",
@@ -158,8 +158,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
       { label: "Runtime", value: "Java / JavaFX" },
       { label: "Workflow", value: "Auto-Sanitize" }
     ],
-    githubUrl: "https://github.com/KHAGESH8u",
-    liveUrl: "https://github.com/KHAGESH8u"
+    githubUrl: "https://github.com/KHAGESH8u/TraceZero",
+    liveUrl: undefined
   },
   {
     id: "safeflow",
@@ -173,8 +173,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
       { label: "Architecture", value: "Microservices" },
       { label: "Monitoring", value: "Live Dashboard" }
     ],
-    githubUrl: "https://github.com/KHAGESH8u",
-    liveUrl: "https://github.com/KHAGESH8u"
+    githubUrl: "https://github.com/KHAGESH8u/SafeFlow",
+    liveUrl: undefined
   },
   {
     id: "feargo",
@@ -188,8 +188,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
       { label: "Scope", value: "6-Screen App" },
       { label: "Backend", value: "Supabase" }
     ],
-    githubUrl: "https://github.com/KHAGESH8u",
-    liveUrl: "https://github.com/KHAGESH8u"
+    githubUrl: "https://github.com/KHAGESH8u/FEARGO",
+    liveUrl: undefined
   }
 ];
 

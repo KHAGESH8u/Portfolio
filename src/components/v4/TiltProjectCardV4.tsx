@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { GitBranch, ArrowUpRight, Lock, ExternalLink } from 'lucide-react';
+import { GitBranch, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { ProjectItem } from '../../types';
 
 interface TiltProjectCardV4Props {
@@ -41,21 +41,6 @@ export const TiltProjectCardV4: React.FC<TiltProjectCardV4Props> = ({ project, i
     y.set(0);
   };
 
-  const getBrowserUrl = () => {
-    switch (project.id) {
-      case 'mystica':
-        return 'mystica.ai/palmistry-tarot';
-      case 'tracezero':
-        return 'tracezero.dev/sanitization-engine';
-      case 'safeflow':
-        return 'safeflow.sec/hybrid-ai-waf';
-      case 'feargo':
-        return 'feargo.app/student-platform';
-      default:
-        return 'github.com/KHAGESH8u';
-    }
-  };
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -93,21 +78,23 @@ export const TiltProjectCardV4: React.FC<TiltProjectCardV4Props> = ({ project, i
               <a
                 href={project.githubUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="p-2 rounded-full bg-[#042626] hover:bg-[#063838] text-teal-200 hover:text-white border border-white/20 transition-colors"
                 aria-label="Source Code"
               >
                 <GitBranch className="w-4 h-4" />
               </a>
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="p-2 rounded-full bg-[#042626] hover:bg-[#063838] text-teal-200 hover:text-white border border-white/20 transition-colors"
-                aria-label="Launch System"
-              >
-                <ExternalLink className="w-4 h-4" />
-              </a>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-full bg-[#042626] hover:bg-[#063838] text-teal-200 hover:text-white border border-white/20 transition-colors"
+                  aria-label="Launch System"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -117,32 +104,15 @@ export const TiltProjectCardV4: React.FC<TiltProjectCardV4Props> = ({ project, i
           </h3>
         </div>
 
-        {/* Realistic Browser Mockup Container (Fixed Aspect Video) */}
-        <div className="relative rounded-2xl overflow-hidden border border-teal-500/30 bg-[#011414] shadow-[0_15px_35px_rgba(0,0,0,0.7)] mb-5">
-          <div className="h-8 bg-[#021b1b]/90 border-b border-teal-500/20 px-3.5 flex items-center justify-between">
-            <div className="flex items-center space-x-1.5">
-              <span className="w-2 h-2 rounded-full bg-rose-500/80" />
-              <span className="w-2 h-2 rounded-full bg-amber-500/80" />
-              <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
-            </div>
-
-            <div className="flex items-center space-x-1.5 px-3 py-0.5 rounded-full bg-black/40 border border-teal-500/20 text-[10px] font-mono text-teal-200">
-              <Lock className="w-2.5 h-2.5 text-teal-300" />
-              <span>{getBrowserUrl()}</span>
-            </div>
-
-            <div className="w-8" />
-          </div>
-
-          <div className="relative aspect-video overflow-hidden bg-black/80">
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#021b1b]/80 via-transparent to-transparent pointer-events-none" />
-          </div>
+        {/* Project Cover Image (Fixed Aspect Video) */}
+        <div className="relative aspect-video rounded-2xl overflow-hidden border border-teal-500/30 bg-black/80 shadow-[0_15px_35px_rgba(0,0,0,0.7)] mb-5">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#021b1b]/80 via-transparent to-transparent pointer-events-none" />
         </div>
 
         {/* Description */}

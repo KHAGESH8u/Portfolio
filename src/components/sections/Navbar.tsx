@@ -20,7 +20,6 @@ export const Navbar: React.FC = () => {
     { name: 'Projects', href: '#projects' },
     { name: 'Timeline', href: '#timeline' },
     { name: 'Awards', href: '#achievements' },
-    { name: 'Contact', href: '#contact' },
   ];
 
   return (

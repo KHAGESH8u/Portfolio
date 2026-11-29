@@ -10,7 +10,7 @@ export interface ProjectItem {
     value: string;
   }[];
   githubUrl: string;
-  liveUrl: string;
+  liveUrl?: string;
 }
 
 export interface SkillCategory {
