@@ -7,7 +7,7 @@ export const ContactSectionV5: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    topic: 'executive',
+    topic: '',
     message: ''
   });
 
@@ -31,7 +31,7 @@ export const ContactSectionV5: React.FC = () => {
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-20 pointer-events-none">
         <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-black/40 border border-[#d4af37]/30 backdrop-blur-md text-xs font-serif text-[#eed98d] tracking-widest uppercase mb-4 pointer-events-auto">
-          <span>05 // CONTACT</span>
+          <span>CONTACT</span>
         </div>
         <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
           <span className="bg-gradient-to-r from-[#fcf8e8] via-[#e5c158] to-[#d4af37] bg-clip-text text-transparent">
@@ -216,16 +216,13 @@ export const ContactSectionV5: React.FC = () => {
                   <label className="block text-xs font-serif tracking-widest text-[#d4af37] uppercase">
                     Inquiry Nature
                   </label>
-                  <select
+                  <input
+                    type="text"
+                    placeholder="Role Opportunity, Project Collaboration, or General Inquiry"
                     value={formData.topic}
                     onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
-                    className="w-full px-4 py-3 rounded-2xl bg-black/50 border border-[#d4af37]/25 focus:border-[#eed98d] focus:outline-none focus:ring-1 focus:ring-[#eed98d] text-sm text-white transition-colors"
-                  >
-                    <option value="executive" className="bg-black text-white">Principal / Staff Engineering Appointment</option>
-                    <option value="advisory" className="bg-black text-white">AI Architecture & Strategy Advisory</option>
-                    <option value="creative" className="bg-black text-white">High-End WebGL / Spatial Commission</option>
-                    <option value="general" className="bg-black text-white">Confidential Technical Dialogue</option>
-                  </select>
+                    className="w-full px-4 py-3 rounded-2xl bg-black/50 border border-[#d4af37]/25 focus:border-[#eed98d] focus:outline-none focus:ring-1 focus:ring-[#eed98d] text-sm text-white placeholder-slate-500 transition-colors"
+                  />
                 </div>
 
                 <div className="space-y-2">

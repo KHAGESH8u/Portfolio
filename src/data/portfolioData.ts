@@ -19,7 +19,7 @@ export const HERO_DATA = {
   statusBadge: "ALL SYSTEMS NOMINAL",
   location: "Kalyan, Maharashtra, India",
   greeting: "AI & DATA SCIENCE UNDERGRADUATE",
-  name: "KHAGESH",
+  name: "Khagesh Gajarushi",
   fullName: "Khagesh Milind Gajarushi",
   role: "Artificial Intelligence & Data Science Undergraduate",
   tagline: "Building AI-driven web and mobile applications, scalable microservices, and custom machine learning pipelines.",
@@ -34,7 +34,7 @@ export const HERO_DATA = {
 };
 
 export const ABOUT_DATA: AboutData = {
-  title: "01 // PROFILE",
+  title: "PROFILE",
   subtitle: "Artificial Intelligence & Data Science Undergraduate",
   heading: "About Me",
   fullName: "Khagesh Milind Gajarushi",

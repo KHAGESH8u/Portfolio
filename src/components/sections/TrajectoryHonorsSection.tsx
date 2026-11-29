@@ -77,7 +77,7 @@ export const TrajectoryHonorsSection: React.FC<TrajectoryHonorsProps> = ({
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12">
         <div className={`inline-flex items-center space-x-2 px-3.5 py-1 rounded-full border text-xs tracking-widest uppercase mb-4 ${currentTheme.badge}`}>
-          <span>04 // TRAJECTORY</span>
+          <span>TRAJECTORY</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
           <span className={`bg-gradient-to-r ${currentTheme.headingGradient} bg-clip-text text-transparent`}>

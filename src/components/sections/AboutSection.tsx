@@ -14,7 +14,7 @@ export const AboutSection: React.FC = () => {
       <div className="absolute top-1/2 right-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       <SectionHeader
-        badge="01 // PROFILE"
+        badge="PROFILE"
         title="About Me"
         subtitle={ABOUT_DATA.subtitle}
       />

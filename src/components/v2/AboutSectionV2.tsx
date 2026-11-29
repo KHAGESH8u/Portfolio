@@ -14,7 +14,7 @@ export const AboutSectionV2: React.FC = () => {
       {/* Editorial Header */}
       <div className="text-center max-w-3xl mx-auto mb-20">
         <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#150826] border border-[#d4af37]/30 text-xs font-serif text-[#eed98d] tracking-widest uppercase mb-4">
-          <span>01 // PROFILE</span>
+          <span>PROFILE</span>
         </div>
         <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
           <span className="bg-gradient-to-r from-[#fcf8e8] via-[#e5c158] to-[#d4af37] bg-clip-text text-transparent">

@@ -36,13 +36,25 @@ export const NavbarV3: React.FC = () => {
           }`}
         >
           {/* Brand Identity */}
-          <a href="#hero-v3" className="flex items-center space-x-3 group">
+          <a
+            href="#hero-v3"
+            onClick={(e) => {
+              e.preventDefault();
+              const scrollContainer = e.currentTarget.closest('.overflow-y-auto');
+              if (scrollContainer) {
+                scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+            className="flex items-center space-x-3 group"
+          >
             <div className="w-8 h-8 rounded-xl bg-purple-950/60 border border-purple-500/40 flex items-center justify-center text-purple-300 font-mono text-xs font-black shadow-[0_0_15px_rgba(168,85,247,0.3)] group-hover:scale-105 transition-transform">
               K
             </div>
             <div className="flex flex-col">
               <span className="font-mono text-sm font-extrabold tracking-widest text-white group-hover:text-purple-300 transition-colors">
-                KHAGESH
+                Khagesh Gajarushi
               </span>
               <span className="text-[9px] font-mono tracking-widest text-purple-400">
                 AI SYSTEMS

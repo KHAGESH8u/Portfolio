@@ -37,13 +37,25 @@ export const NavbarV6: React.FC = () => {
           }`}
         >
           {/* Brand Insignia */}
-          <a href="#hero-v6" className="flex items-center space-x-3 group">
+          <a
+            href="#hero-v6"
+            onClick={(e) => {
+              e.preventDefault();
+              const scrollContainer = e.currentTarget.closest('.overflow-y-auto');
+              if (scrollContainer) {
+                scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+            className="flex items-center space-x-3 group"
+          >
             <div className="w-8 h-8 rounded-full border border-emerald-500/60 flex items-center justify-center text-emerald-400 font-serif text-xs tracking-widest group-hover:scale-105 group-hover:border-emerald-300 transition-all duration-300 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
               K
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-sm font-semibold tracking-wider text-slate-100 group-hover:text-emerald-300 transition-colors">
-                KHAGESH
+                Khagesh Gajarushi
               </span>
               <span className="text-[9px] font-mono tracking-widest text-emerald-400 uppercase">
                 AI SYSTEMS

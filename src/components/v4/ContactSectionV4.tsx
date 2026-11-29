@@ -7,7 +7,7 @@ export const ContactSectionV4: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    topic: 'executive',
+    topic: '',
     message: ''
   });
 
@@ -35,7 +35,7 @@ export const ContactSectionV4: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 pointer-events-none">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#042626] border border-white/30 text-xs font-serif text-white tracking-widest uppercase mb-3 pointer-events-auto">
-            <span>05 // CONTACT</span>
+            <span>CONTACT</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
             <span className="bg-gradient-to-r from-white via-slate-100 to-teal-200 bg-clip-text text-transparent">
@@ -219,16 +219,13 @@ export const ContactSectionV4: React.FC = () => {
                     <label className="block text-xs font-serif uppercase tracking-widest text-teal-200">
                       CONSULTATION OBJECTIVE
                     </label>
-                    <select
+                    <input
+                      type="text"
+                      placeholder="Role Opportunity, Project Collaboration, or General Inquiry"
                       value={formData.topic}
                       onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-[#011414]/80 border border-white/20 focus:border-white focus:outline-none focus:ring-1 focus:ring-white text-sm text-white font-serif transition-colors"
-                    >
-                      <option value="executive" className="bg-[#021b1b] text-white">AI Research & Engineering Opportunity</option>
-                      <option value="advisory" className="bg-[#021b1b] text-white">High-Dimensional AI Architecture & Strategy Advisory</option>
-                      <option value="creative" className="bg-[#021b1b] text-white">Spatial Computing & High-Performance WebGL Commission</option>
-                      <option value="general" className="bg-[#021b1b] text-white">General Inquiry or Colloquium Invitation</option>
-                    </select>
+                      className="w-full px-4 py-3 rounded-2xl bg-[#011414]/80 border border-white/20 focus:border-white focus:outline-none focus:ring-1 focus:ring-white text-sm text-white placeholder-teal-600 font-serif transition-colors"
+                    />
                   </div>
 
                   <div className="space-y-1.5">

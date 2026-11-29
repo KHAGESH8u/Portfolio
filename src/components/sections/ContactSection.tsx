@@ -8,7 +8,7 @@ export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    topic: 'full-time',
+    topic: '',
     message: ''
   });
 
@@ -30,7 +30,7 @@ export const ContactSection: React.FC = () => {
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[550px] h-[550px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none" />
 
       <SectionHeader
-        badge="05 // CONTACT"
+        badge="CONTACT"
         title="Terminal // Transmission"
         subtitle="Direct neural uplink for research collaborations, autonomous systems architecture, and technical advisory."
       />
@@ -211,16 +211,13 @@ export const ContactSection: React.FC = () => {
                   <label className="block text-xs font-mono text-slate-400 uppercase tracking-wider">
                     Inquiry Topic
                   </label>
-                  <select
+                  <input
+                    type="text"
+                    placeholder="Role Opportunity, Project Collaboration, or General Inquiry"
                     value={formData.topic}
                     onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 text-sm text-white transition-colors"
-                  >
-                    <option value="full-time">AI Engineering / Research Opportunity</option>
-                    <option value="advisory">Technical Advisory & AI Architecture</option>
-                    <option value="consulting">Creative WebGL / Frontend Consulting</option>
-                    <option value="general">General Inquiry or Coffee Chat</option>
-                  </select>
+                    className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 text-sm text-white placeholder-slate-600 transition-colors"
+                  />
                 </div>
 
                 {/* Message field */}
