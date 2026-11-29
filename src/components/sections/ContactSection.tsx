@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, CheckCircle, ArrowRight, MessageSquare, Github, Linkedin, Phone, MapPin, Shield } from 'lucide-react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { HERO_DATA } from '../../data/portfolioData';
+import { submitWeb3FormsInquiry } from '../../utils/web3forms';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -12,16 +13,30 @@ export const ContactSection: React.FC = () => {
     message: ''
   });
 
+  const [botcheck, setBotcheck] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      await submitWeb3FormsInquiry({
+        name: formData.name,
+        email: formData.email,
+        inquiryNature: formData.topic,
+        message: formData.message,
+        botcheck,
+      });
+      setFormData({ name: '', email: '', topic: '', message: '' });
       setSubmitted(true);
-    }, 1000);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Unable to send transmission.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -160,7 +175,7 @@ export const ContactSection: React.FC = () => {
                   <CheckCircle className="w-8 h-8" />
                 </div>
                 <h4 className="text-2xl font-bold text-white tracking-tight">
-                  Message Sent Successfully!
+                  TRANSMISSION RECEIVED // I will respond shortly.
                 </h4>
                 <p className="text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
                   Thank you for reaching out. I have received your message and will review it promptly.
@@ -174,6 +189,15 @@ export const ContactSection: React.FC = () => {
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  className="hidden"
+                  checked={botcheck}
+                  onChange={(e) => setBotcheck(e.target.checked)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Name field */}
                   <div className="space-y-2">
@@ -235,6 +259,18 @@ export const ContactSection: React.FC = () => {
                   />
                 </div>
 
+                {submitError && (
+                  <div className="p-4 rounded-xl bg-red-950/60 border border-red-500/40 text-sm text-red-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <span>{submitError}</span>
+                    <a
+                      href={`mailto:${HERO_DATA.email}`}
+                      className="font-mono text-xs uppercase text-cyan-300 underline hover:text-cyan-200 shrink-0"
+                    >
+                      Open in Email Client
+                    </a>
+                  </div>
+                )}
+
                 {/* Submit button */}
                 <button
                   type="submit"
@@ -244,7 +280,7 @@ export const ContactSection: React.FC = () => {
                   {isSubmitting ? (
                     <span className="flex items-center space-x-2">
                       <span className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
-                      <span>Sending Message...</span>
+                      <span>TRANSMITTING...</span>
                     </span>
                   ) : (
                     <>

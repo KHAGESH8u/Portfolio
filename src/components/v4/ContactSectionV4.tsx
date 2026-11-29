@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, CheckCircle, Send, Github, Linkedin, Phone, MapPin, Shield } from 'lucide-react';
 import { HERO_DATA } from '../../data/portfolioData';
+import { submitWeb3FormsInquiry } from '../../utils/web3forms';
 
 export const ContactSectionV4: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -11,16 +12,30 @@ export const ContactSectionV4: React.FC = () => {
     message: ''
   });
 
+  const [botcheck, setBotcheck] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      await submitWeb3FormsInquiry({
+        name: formData.name,
+        email: formData.email,
+        inquiryNature: formData.topic,
+        message: formData.message,
+        botcheck,
+      });
+      setFormData({ name: '', email: '', topic: '', message: '' });
       setSubmitted(true);
-    }, 1000);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Unable to send transmission.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -171,7 +186,7 @@ export const ContactSectionV4: React.FC = () => {
                     <CheckCircle className="w-8 h-8" />
                   </div>
                   <h4 className="font-serif text-3xl font-normal text-white">
-                    Transmission Acknowledged
+                    TRANSMISSION RECEIVED // I will respond shortly.
                   </h4>
                   <p className="text-sm text-teal-100 font-sans font-light max-w-md mx-auto leading-relaxed">
                     Thank you for your dispatch. Your consultation request has been delivered directly to Khagesh and will receive prompt attention.
@@ -185,6 +200,15 @@ export const ContactSectionV4: React.FC = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5 font-sans">
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    className="hidden"
+                    checked={botcheck}
+                    onChange={(e) => setBotcheck(e.target.checked)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="space-y-1.5">
                       <label className="block text-xs font-serif uppercase tracking-widest text-teal-200">
@@ -242,6 +266,18 @@ export const ContactSectionV4: React.FC = () => {
                     />
                   </div>
 
+                  {submitError && (
+                    <div className="p-4 rounded-2xl bg-red-950/60 border border-red-500/40 text-sm text-red-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                      <span>{submitError}</span>
+                      <a
+                        href={`mailto:${HERO_DATA.email}`}
+                        className="font-serif text-xs tracking-widest uppercase text-teal-200 underline hover:text-white shrink-0"
+                      >
+                        Open in Email Client
+                      </a>
+                    </div>
+                  )}
+
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-white/10">
                     <div className="flex items-center space-x-2 text-xs font-serif text-teal-200">
                       <span className="w-2 h-2 rounded-full bg-teal-300 animate-pulse" />
@@ -254,7 +290,10 @@ export const ContactSectionV4: React.FC = () => {
                       className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 px-8 py-3.5 rounded-full font-serif text-xs font-bold tracking-widest text-[#011414] bg-gradient-to-r from-teal-200 via-white to-teal-300 hover:brightness-110 shadow-[0_0_25px_rgba(45,212,191,0.4)] hover:shadow-[0_0_35px_rgba(45,212,191,0.6)] hover:scale-[1.02] transition-all duration-300 disabled:opacity-50"
                     >
                       {isSubmitting ? (
-                        <span>TRANSMITTING...</span>
+                        <span className="flex items-center space-x-2">
+                          <span className="w-4 h-4 border-2 border-[#011414] border-t-transparent rounded-full animate-spin" />
+                          <span>TRANSMITTING...</span>
+                        </span>
                       ) : (
                         <>
                           <span>DISPATCH TRANSMISSION</span>
