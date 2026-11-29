@@ -39,7 +39,7 @@ export const HeroSectionV5: React.FC = () => {
                   <img
                     src={HERO_DATA.avatarUrl}
                     alt={HERO_DATA.name}
-                    className="w-full h-full object-cover object-center filter sepia-[15%] contrast-[110%] hover:sepia-0 transition-all duration-700"
+                    className="w-full h-full object-cover object-top filter sepia-[15%] contrast-[110%] hover:sepia-0 transition-all duration-700"
                     loading="eager"
                   />
                   {/* Subtle warm vignette overlay */}
@@ -95,9 +95,9 @@ export const HeroSectionV5: React.FC = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ type: 'spring', stiffness: 80, damping: 20, delay: 0.2 }}
-                className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-white leading-[1.05]"
+                className="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-normal tracking-tight text-white leading-[1.12] pb-2"
               >
-                <span className="bg-gradient-to-r from-[#fcf8e8] via-[#e5c158] to-[#d4af37] bg-clip-text text-transparent italic font-light drop-shadow-[0_2px_20px_rgba(212,175,55,0.3)]">
+                <span className="inline-block pb-2 bg-gradient-to-r from-[#fcf8e8] via-[#e5c158] to-[#d4af37] bg-clip-text text-transparent italic font-light drop-shadow-[0_2px_20px_rgba(212,175,55,0.3)]">
                   {HERO_DATA.name}
                 </span>
               </motion.h1>

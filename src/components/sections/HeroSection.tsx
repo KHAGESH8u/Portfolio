@@ -60,8 +60,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <p className="text-sm font-mono text-cyan-400 uppercase tracking-widest mb-1">
                 {HERO_DATA.greeting}
               </p>
-              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-[1.04]">
-                <span className="bg-gradient-to-r from-white via-cyan-100 to-slate-300 bg-clip-text text-transparent">
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold tracking-tight text-white leading-[1.12] pb-2">
+                <span className="inline-block pb-2 bg-gradient-to-r from-white via-cyan-100 to-slate-300 bg-clip-text text-transparent">
                   {HERO_DATA.name}
                 </span>
               </h1>
@@ -177,7 +177,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <img
                     src={HERO_DATA.avatarUrl}
                     alt={HERO_DATA.name}
-                    className="w-full h-full object-cover object-center grayscale-[20%] contrast-[105%] hover:grayscale-0 transition-all duration-700"
+                    className="w-full h-full object-cover object-top grayscale-[20%] contrast-[105%] hover:grayscale-0 transition-all duration-700"
                     loading="eager"
                   />
                   {/* Subtle gradient vignette over photo */}

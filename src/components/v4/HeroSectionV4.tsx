@@ -39,8 +39,8 @@ export const HeroSectionV4: React.FC = () => {
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-teal-500/30">
                   <img
                     src={HERO_DATA.avatarUrl}
-                    alt="Khagesh"
-                    className="w-full h-full object-cover object-center filter contrast-[105%] hover:contrast-[115%] transition-all duration-700"
+                    alt={HERO_DATA.name}
+                    className="w-full h-full object-cover object-top filter contrast-[105%] hover:contrast-[115%] transition-all duration-700"
                     loading="eager"
                   />
                   {/* Subtle deep teal vignette overlay */}
@@ -99,8 +99,8 @@ export const HeroSectionV4: React.FC = () => {
               transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.1 }}
               className="pointer-events-none select-none"
             >
-              <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-white leading-[1.04]">
-                <span className="bg-gradient-to-r from-white via-slate-100 to-teal-200 bg-clip-text text-transparent drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)]">
+              <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-normal tracking-tight text-white leading-[1.12] pb-2">
+                <span className="inline-block pb-2 bg-gradient-to-r from-white via-slate-100 to-teal-200 bg-clip-text text-transparent drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)]">
                   {HERO_DATA.name}
                 </span>
               </h1>
