@@ -87,19 +87,19 @@ export const PortfolioV4_1: React.FC = () => {
           {/* 1. Hero with Headshot on LEFT & Personal Typography on RIGHT */}
           <HeroSectionV4 />
 
-          {/* 2. Chapter I: Prologue & Artistry */}
+          {/* 2. Profile & About */}
           <AboutSectionV4 />
 
-          {/* 3. Chapter II: Technical Discipline & Capabilities */}
+          {/* 3. Capabilities & Skills */}
           <SkillsSectionV4 />
 
-          {/* 4. Chapter III: Archive Exhibition (Projects) */}
+          {/* 4. Archive (Projects) */}
           <ProjectsSectionV4 />
 
-          {/* 5. Chapter IV: Trajectory & Pedigree (Timeline & Honors) */}
+          {/* 5. Trajectory (Experience, Education & Honors) */}
           <TrajectoryHonorsSection theme="teal" id="trajectory" />
 
-          {/* 6. Chapter V: Initiate Consultation (Contact) */}
+          {/* 6. Contact */}
           <ContactSectionV4 />
         </main>
 

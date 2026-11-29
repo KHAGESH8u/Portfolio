@@ -11,7 +11,7 @@ export const ProjectsSection: React.FC = () => {
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-purple-600/10 rounded-full blur-[150px] pointer-events-none" />
 
       <SectionHeader
-        badge="FLAGSHIP ARCHIVES"
+        badge="03 // ARCHIVE"
         title="Flagship Archives"
         subtitle="Four flagship projects spanning AI-driven full-stack platforms, desktop metadata sanitization, hybrid AI WAF microservices, and mobile applications."
       />

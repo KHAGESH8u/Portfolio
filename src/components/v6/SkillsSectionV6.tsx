@@ -27,7 +27,7 @@ export const SkillsSectionV6: React.FC = () => {
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-20 pointer-events-none">
         <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-black/40 border border-emerald-500/20 backdrop-blur-lg text-xs font-serif text-emerald-300 tracking-widest uppercase mb-4 pointer-events-auto">
-          <span>TECHNICAL DISCIPLINES</span>
+          <span>02 // CAPABILITIES</span>
         </div>
         <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
           <span className="bg-gradient-to-r from-emerald-200 via-emerald-400 to-teal-300 bg-clip-text text-transparent">

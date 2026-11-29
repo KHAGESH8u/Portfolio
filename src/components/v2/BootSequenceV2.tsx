@@ -175,7 +175,7 @@ export const BootSequenceV2: React.FC<BootSequenceV2Props> = ({ onComplete }) =>
           />
         </div>
 
-        {/* Chapter Designation */}
+        {/* Section Designation */}
         <div className="font-mono text-[9px] text-[#d4af37]/60 tracking-widest uppercase">
           EDITION 2.1 // AUBERGINE CLASSIC // {progress}%
         </div>

@@ -37,7 +37,7 @@ export const BentoMatrix: React.FC = () => {
       <div className="absolute bottom-10 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       <SectionHeader
-        badge="TECHNICAL DISCIPLINES"
+        badge="02 // CAPABILITIES"
         title="Technical Disciplines"
         subtitle="Bridging applied deep learning research with spatial web applications and resilient containerized infrastructure."
       />

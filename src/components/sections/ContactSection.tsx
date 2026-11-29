@@ -30,7 +30,7 @@ export const ContactSection: React.FC = () => {
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[550px] h-[550px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none" />
 
       <SectionHeader
-        badge="TERMINAL // TRANSMISSION"
+        badge="05 // CONTACT"
         title="Terminal // Transmission"
         subtitle="Direct neural uplink for research collaborations, autonomous systems architecture, and technical advisory."
       />

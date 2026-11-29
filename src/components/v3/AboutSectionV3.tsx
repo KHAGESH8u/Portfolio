@@ -18,7 +18,7 @@ export const AboutSectionV3: React.FC = () => {
         {/* Editorial Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 pointer-events-none">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-purple-950/60 border border-purple-500/30 text-xs font-serif text-purple-200 tracking-widest uppercase mb-4 pointer-events-auto">
-            <span>PROLOGUE // ENGINEERING PHILOSOPHY</span>
+            <span>01 // PROFILE</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
             <span className="bg-gradient-to-r from-white via-purple-100 to-fuchsia-300 bg-clip-text text-transparent">
@@ -45,40 +45,34 @@ export const AboutSectionV3: React.FC = () => {
               <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-purple-400 to-transparent pointer-events-none" />
 
               <div>
-                <div className="flex items-center justify-between mb-6 pb-4 border-b border-purple-500/15">
-                  <span className="font-serif text-xs uppercase tracking-[0.2em] text-purple-300">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-7 pb-4 border-b border-purple-500/20">
+                  <span className="font-serif text-sm md:text-base font-bold uppercase tracking-wider text-purple-200">
                     {ABOUT_DATA.fullName}
                   </span>
-                  <span className="text-[11px] font-mono text-purple-400">
+                  <span className="text-xs md:text-sm font-mono text-purple-300">
                     {HERO_DATA.location}
                   </span>
                 </div>
 
-                {/* Bio Paragraph 1 with drop cap */}
-                <p className="text-gray-100 text-base sm:text-lg leading-relaxed font-light mb-6 font-sans">
-                  <span className="float-left text-5xl font-serif text-purple-300 leading-none pr-3 pt-1 font-bold">
-                    {ABOUT_DATA.bioParagraph1.charAt(0)}
-                  </span>
-                  {ABOUT_DATA.bioParagraph1.slice(1)}
-                </p>
+                <div className="space-y-5">
+                  {/* Bio Paragraph 1 with drop cap */}
+                  <p className="text-gray-100 text-base md:text-lg leading-relaxed font-light font-sans">
+                    <span className="float-left text-5xl font-serif text-purple-300 leading-none pr-3 pt-1 font-bold">
+                      {ABOUT_DATA.bioParagraph1.charAt(0)}
+                    </span>
+                    {ABOUT_DATA.bioParagraph1.slice(1)}
+                  </p>
 
-                {/* Bio Paragraph 2 */}
-                <p className="text-gray-300 text-sm sm:text-base leading-relaxed font-light font-sans">
-                  {ABOUT_DATA.bioParagraph2}
-                </p>
-              </div>
+                  {/* Bio Paragraph 2 */}
+                  <p className="text-gray-200 text-base md:text-lg leading-relaxed font-light font-sans">
+                    {ABOUT_DATA.bioParagraph2}
+                  </p>
 
-              {/* Core pillars */}
-              <div className="mt-8 pt-6 border-t border-purple-500/15 flex flex-wrap gap-2.5">
-                {ABOUT_DATA.focusAreas.map((area, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/25 text-xs font-serif text-purple-200 shadow-[0_0_12px_rgba(168,85,247,0.15)]"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-                    <span>{area}</span>
-                  </span>
-                ))}
+                  {/* Bio Paragraph 3 */}
+                  <p className="text-gray-300 text-base md:text-lg leading-relaxed font-light font-sans">
+                    {ABOUT_DATA.bioParagraph3}
+                  </p>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -93,21 +87,29 @@ export const AboutSectionV3: React.FC = () => {
           >
             {ABOUT_DATA.quickFacts.map((fact, index) => {
               const IconComp = statIcons[index % statIcons.length];
+              const items = fact.value.split(',').map((item) => item.trim());
               return (
                 <div
                   key={index}
-                  className="flex-1 rounded-2xl bg-black/80 backdrop-blur-2xl border border-purple-500/25 p-6 sm:p-7 flex items-center justify-between gap-4 hover:border-purple-400/50 hover:shadow-[0_0_25px_rgba(168,85,247,0.25)] transition-all duration-300 pointer-events-auto"
+                  className="flex-1 rounded-2xl bg-black/80 backdrop-blur-2xl border border-purple-500/25 p-6 flex flex-col justify-center gap-3.5 hover:border-purple-400/50 hover:shadow-[0_0_25px_rgba(168,85,247,0.25)] transition-all duration-300 pointer-events-auto"
                 >
-                  <div>
-                    <div className="text-[11px] font-mono uppercase tracking-widest text-purple-300 mb-1.5 whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="text-xs md:text-sm font-mono font-semibold uppercase tracking-wider text-purple-300">
                       {fact.label}
                     </div>
-                    <div className="font-serif text-lg sm:text-xl font-normal text-white tracking-tight">
-                      {fact.value}
+                    <div className="w-9 h-9 rounded-full border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
+                      <IconComp className="w-4 h-4 text-purple-400" />
                     </div>
                   </div>
-                  <div className="w-11 h-11 rounded-full border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
-                    <IconComp className="w-5 h-5 text-purple-400" />
+                  <div className="flex flex-wrap gap-2">
+                    {items.map((item) => (
+                      <span
+                        key={item}
+                        className="text-xs md:text-sm px-3 py-1.5 rounded-full bg-purple-950/70 border border-purple-500/25 text-white font-sans"
+                      >
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </div>
               );

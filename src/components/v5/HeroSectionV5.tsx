@@ -196,9 +196,9 @@ export const HeroSectionV5: React.FC = () => {
         <a
           href="#about-v5"
           className="flex flex-col items-center space-y-2 text-[#d4af37]/70 hover:text-[#eed98d] transition-colors pointer-events-auto"
-          aria-label="Scroll to Prologue"
+          aria-label="Scroll to About section"
         >
-          <span className="text-[10px] font-serif tracking-[0.25em] uppercase">PROLOGUE</span>
+          <span className="text-[10px] font-serif tracking-[0.25em] uppercase">SCROLL TO EXPLORE</span>
           <ArrowDown className="w-3.5 h-3.5 animate-bounce text-[#e5c158]" />
         </a>
       </div>

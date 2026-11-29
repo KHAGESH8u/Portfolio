@@ -198,7 +198,7 @@ export const HeroSectionV4: React.FC = () => {
             aria-label="Scroll down"
           >
             <span className="text-[9px] font-serif tracking-[0.3em] uppercase mb-1">
-              EXPLORE PROLOGUE
+              SCROLL TO EXPLORE
             </span>
             <ArrowDown className="w-4 h-4 text-teal-300" />
           </a>

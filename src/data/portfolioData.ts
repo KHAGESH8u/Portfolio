@@ -7,6 +7,7 @@ export interface AboutData {
   fullName: string;
   bioParagraph1: string;
   bioParagraph2: string;
+  bioParagraph3: string;
   quickFacts: {
     label: string;
     value: string;
@@ -33,12 +34,13 @@ export const HERO_DATA = {
 };
 
 export const ABOUT_DATA: AboutData = {
-  title: "PROLOGUE // ENGINEERING PHILOSOPHY",
+  title: "01 // PROFILE",
   subtitle: "Artificial Intelligence & Data Science Undergraduate",
   heading: "About Me",
   fullName: "Khagesh Milind Gajarushi",
-  bioParagraph1: "Ambitious Artificial Intelligence and Data Science undergraduate with hands-on experience building AI-driven web and mobile applications using Python, FastAPI, React/Next.js, and Java.",
-  bioParagraph2: "Proven ability to lead development teams, design scalable microservices, and integrate custom machine learning pipelines into full-stack platforms.",
+  bioParagraph1: "Artificial Intelligence and Data Science undergraduate (B.E. at Datta Meghe College of Engineering) specializing in building AI-driven web, mobile, and desktop applications with Python, FastAPI, React/Next.js, and Java.",
+  bioParagraph2: "Proven leadership guiding a nine-member engineering team during the Infosys Springboard internship to deliver an AI-powered recommendation platform, handling full-stack integration, testing workflows, and technical documentation.",
+  bioParagraph3: "Focused on designing scalable microservices, custom U-Net computer vision pipelines, and AI-powered security systems that bridge machine learning research with production software.",
   quickFacts: [
     { label: "CORE COMPETENCIES", value: "OOP, Data Structures, REST APIs, Microservices, Computer Vision" },
     { label: "AREAS OF INTEREST", value: "Cyber Security, Cloud Computing, Open Source, Hackathons" },

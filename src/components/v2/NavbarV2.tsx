@@ -15,7 +15,7 @@ export const NavbarV2: React.FC = () => {
   }, []);
 
   const navLinks = [
-    { name: 'Prologue', href: '#about-v2' },
+    { name: 'About', href: '#about-v2' },
     { name: 'Discipline', href: '#skills-v2' },
     { name: 'Archive', href: '#projects-v2' },
     { name: 'Trajectory', href: '#timeline-v2' },

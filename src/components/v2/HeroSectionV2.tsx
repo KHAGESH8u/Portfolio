@@ -205,7 +205,7 @@ export const HeroSectionV2: React.FC = () => {
             animate={{ y: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
             className="flex flex-col items-center text-[#d4af37]/60 hover:text-[#e5c158] transition-colors pointer-events-auto"
-            aria-label="Scroll to Prologue"
+            aria-label="Scroll to About section"
           >
             <span className="text-[10px] font-serif tracking-[0.25em] uppercase mb-1">
               CONTINUE DOWN

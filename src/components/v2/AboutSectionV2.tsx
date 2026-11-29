@@ -14,7 +14,7 @@ export const AboutSectionV2: React.FC = () => {
       {/* Editorial Header */}
       <div className="text-center max-w-3xl mx-auto mb-20">
         <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#150826] border border-[#d4af37]/30 text-xs font-serif text-[#eed98d] tracking-widest uppercase mb-4">
-          <span>PROLOGUE // ENGINEERING PHILOSOPHY</span>
+          <span>01 // PROFILE</span>
         </div>
         <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
           <span className="bg-gradient-to-r from-[#fcf8e8] via-[#e5c158] to-[#d4af37] bg-clip-text text-transparent">
@@ -41,40 +41,34 @@ export const AboutSectionV2: React.FC = () => {
             <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#eed98d] to-transparent pointer-events-none" />
 
             <div>
-              <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#d4af37]/15">
-                <span className="font-serif text-xs uppercase tracking-[0.2em] text-[#d4af37]">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-7 pb-4 border-b border-[#d4af37]/20">
+                <span className="font-serif text-sm md:text-base font-bold uppercase tracking-wider text-[#eed98d]">
                   {ABOUT_DATA.fullName}
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">
+                <span className="text-xs md:text-sm font-mono text-slate-200">
                   {HERO_DATA.location}
                 </span>
               </div>
 
-              {/* Bio Paragraph 1 with drop cap */}
-              <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-light mb-6 font-sans">
-                <span className="float-left text-5xl font-serif text-[#e5c158] leading-none pr-3 pt-1 font-bold">
-                  {ABOUT_DATA.bioParagraph1.charAt(0)}
-                </span>
-                {ABOUT_DATA.bioParagraph1.slice(1)}
-              </p>
+              <div className="space-y-5">
+                {/* Bio Paragraph 1 with drop cap */}
+                <p className="text-slate-100 text-base md:text-lg leading-relaxed font-light font-sans">
+                  <span className="float-left text-5xl font-serif text-[#e5c158] leading-none pr-3 pt-1 font-bold">
+                    {ABOUT_DATA.bioParagraph1.charAt(0)}
+                  </span>
+                  {ABOUT_DATA.bioParagraph1.slice(1)}
+                </p>
 
-              {/* Bio Paragraph 2 */}
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-light font-sans">
-                {ABOUT_DATA.bioParagraph2}
-              </p>
-            </div>
+                {/* Bio Paragraph 2 */}
+                <p className="text-slate-200 text-base md:text-lg leading-relaxed font-light font-sans">
+                  {ABOUT_DATA.bioParagraph2}
+                </p>
 
-            {/* Core pillars */}
-            <div className="mt-10 pt-6 border-t border-[#d4af37]/15 flex flex-wrap gap-2.5">
-              {ABOUT_DATA.focusAreas.map((area, idx) => (
-                <span
-                  key={idx}
-                  className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#150826]/80 border border-[#d4af37]/20 text-xs font-serif text-[#eed98d]"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37]" />
-                  <span>{area}</span>
-                </span>
-              ))}
+                {/* Bio Paragraph 3 */}
+                <p className="text-slate-300 text-base md:text-lg leading-relaxed font-light font-sans">
+                  {ABOUT_DATA.bioParagraph3}
+                </p>
+              </div>
             </div>
           </div>
         </motion.div>
@@ -89,21 +83,29 @@ export const AboutSectionV2: React.FC = () => {
         >
           {ABOUT_DATA.quickFacts.map((fact, index) => {
             const IconComp = statIcons[index % statIcons.length];
+            const items = fact.value.split(',').map((item) => item.trim());
             return (
               <div
                 key={index}
-                className="flex-1 rounded-2xl bg-[#0e051a]/75 backdrop-blur-2xl border border-[#d4af37]/25 p-6 sm:p-7 flex items-center justify-between gap-4 hover:border-[#eed98d]/50 transition-all duration-300"
+                className="flex-1 rounded-2xl bg-[#0e051a]/75 backdrop-blur-2xl border border-[#d4af37]/25 p-6 flex flex-col justify-center gap-3.5 hover:border-[#eed98d]/50 transition-all duration-300"
               >
-                <div>
-                  <div className="text-[11px] font-mono uppercase tracking-widest text-[#d4af37] mb-1.5 whitespace-nowrap">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="text-xs md:text-sm font-mono font-semibold uppercase tracking-wider text-[#e5c158]">
                     {fact.label}
                   </div>
-                  <div className="font-serif text-lg sm:text-xl font-normal text-[#fcf8e8] tracking-tight">
-                    {fact.value}
+                  <div className="w-9 h-9 rounded-full border border-[#d4af37]/40 flex items-center justify-center text-[#e5c158] shrink-0">
+                    <IconComp className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="w-11 h-11 rounded-full border border-[#d4af37]/40 flex items-center justify-center text-[#e5c158] shrink-0">
-                  <IconComp className="w-5 h-5" />
+                <div className="flex flex-wrap gap-2">
+                  {items.map((item) => (
+                    <span
+                      key={item}
+                      className="text-xs md:text-sm px-3 py-1.5 rounded-full bg-[#150826]/90 border border-[#d4af37]/25 text-[#fcf8e8] font-sans"
+                    >
+                      {item}
+                    </span>
+                  ))}
                 </div>
               </div>
             );
