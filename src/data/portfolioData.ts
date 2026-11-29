@@ -24,7 +24,7 @@ export const HERO_DATA = {
   role: "Artificial Intelligence & Data Science Undergraduate",
   tagline: "Building AI-driven web and mobile applications, scalable microservices, and custom machine learning pipelines.",
   summary: "Building AI-driven web and mobile applications, scalable microservices, and custom machine learning pipelines.",
-  avatarUrl: "/khagesh-gajarushi.png",
+  avatarUrl: "/khagesh-gajarushi.webp",
   ctaPrimary: "INITIATE TRANSMISSION",
   ctaSecondary: "VIEW ARCHIVE",
   githubUrl: "https://github.com/KHAGESH8u",

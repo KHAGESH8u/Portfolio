@@ -10,7 +10,7 @@ const ECO_TERMINAL_LOGS = [
   'WEAVING SPRING MINT CYBER-VINES INTO MONOGRAM [K]...',
   'UNFOLDING DAYLIGHT BIOLUMINESCENT LEAF NODES...',
   'SYNTHESIZING VIBRANT CHLOROPHYLL TENSOR LATTICE...',
-  'SYSTEM V5.2 // FRESH ECO-SYSTEM SIGNATURE [K] ONLINE.'
+  'SYNCHRONIZING BIO-DIGITAL INTERFACE [K]'
 ];
 
 export const BootSequenceV6_2: React.FC<BootSequenceV6_2Props> = ({ onComplete }) => {
@@ -190,7 +190,7 @@ export const BootSequenceV6_2: React.FC<BootSequenceV6_2Props> = ({ onComplete }
         </div>
         <div className="text-sm font-mono font-bold tracking-[0.2em] text-emerald-100">
           <span className="drop-shadow-[0_0_12px_rgba(110,231,183,0.7)]">
-            {isFormed ? 'V5.2 // FRESH ECO-SYSTEM SIGNATURE [K] ONLINE' : 'WEAVING SPRING MINT CYBER-VINES...'}
+            {isFormed ? 'BIO-DIGITAL INTERFACE [K] ONLINE' : 'WEAVING SPRING MINT CYBER-VINES...'}
           </span>
         </div>
 
