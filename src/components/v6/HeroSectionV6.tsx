@@ -78,7 +78,7 @@ export const HeroSectionV6: React.FC = () => {
           </div>
 
           {/* Right Column (lg:col-span-7): Massive Typography & Architecture */}
-          <div className="relative lg:col-span-7 space-y-8 text-center lg:text-left pointer-events-none p-6 sm:p-8 -m-6 sm:-m-8 rounded-3xl bg-[radial-gradient(ellipse_at_center,rgba(3,10,7,0.78)_0%,rgba(3,10,7,0.45)_55%,transparent_80%)]">
+          <div className="lg:col-span-7 space-y-8 text-center lg:text-left pointer-events-none">
             
             {/* Archival Classification Badge */}
             <motion.div
@@ -97,9 +97,10 @@ export const HeroSectionV6: React.FC = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ type: 'spring', stiffness: 80, damping: 20, delay: 0.2 }}
+                style={{ filter: 'drop-shadow(0 2px 10px rgba(2, 8, 5, 0.95)) drop-shadow(0 6px 28px rgba(2, 8, 5, 0.85))' }}
                 className="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-normal tracking-tight text-white leading-[1.12] pb-2"
               >
-                <span className="inline-block pb-2 bg-gradient-to-b from-white via-emerald-50 to-emerald-200 bg-clip-text text-transparent italic font-light drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] drop-shadow-[0_0_35px_rgba(52,211,153,0.28)]">
+                <span className="inline-block pb-2 bg-gradient-to-b from-white via-emerald-50 to-emerald-200 bg-clip-text text-transparent italic font-light">
                   {HERO_DATA.name}
                 </span>
               </motion.h1>
@@ -108,6 +109,7 @@ export const HeroSectionV6: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
+                style={{ textShadow: '0 2px 12px rgba(2, 8, 5, 0.95)' }}
                 className="text-lg sm:text-xl font-serif text-emerald-100/90 tracking-wide font-light max-w-xl mx-auto lg:mx-0"
               >
                 <TypewriterText text={HERO_DATA.role} speed={30} cursorClassName="text-emerald-400" />
@@ -119,6 +121,7 @@ export const HeroSectionV6: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
+              style={{ textShadow: '0 2px 12px rgba(2, 8, 5, 0.95)' }}
               className="text-base sm:text-lg text-zinc-200 font-light font-sans max-w-2xl mx-auto lg:mx-0 leading-relaxed"
             >
               {HERO_DATA.summary}
