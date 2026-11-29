@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Shield } from 'lucide-react';
+import { HERO_DATA } from '../../data/portfolioData';
 
 export const FooterV6: React.FC = () => {
   const scrollToTop = () => {
@@ -11,45 +12,48 @@ export const FooterV6: React.FC = () => {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Brand identity */}
         <div className="flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-full border border-emerald-500/60 flex items-center justify-center text-emerald-400 font-serif text-sm shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-            KG
+          <div className="w-9 h-9 rounded-full border border-emerald-500/60 flex items-center justify-center text-emerald-400 font-serif text-sm font-bold shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+            K
           </div>
           <div>
             <div className="font-serif text-sm font-semibold text-white tracking-wider">
-              KHAGESH
+              {HERO_DATA.fullName}
             </div>
             <div className="text-[10px] font-mono text-emerald-400/80">
-              BIO-DIGITAL CYBER-ORGANIC ARCHITECTURE
+              {HERO_DATA.location}
             </div>
           </div>
         </div>
 
-        {/* Social links */}
-        <div className="flex items-center space-x-3">
+        {/* Transmission & Social links */}
+        <div className="flex flex-wrap items-center gap-3">
           <a
-            href="https://github.com"
+            href={`mailto:${HERO_DATA.email}?subject=Transmission%20Initiative`}
+            className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-black/40 border border-emerald-500/40 text-emerald-300 hover:bg-black/80 text-xs font-serif tracking-widest uppercase transition-colors"
+          >
+            <Shield className="w-3.5 h-3.5 text-emerald-400" />
+            <span>SECURE EMAIL</span>
+          </a>
+
+          <a
+            href="https://github.com/KHAGESH8u"
             target="_blank"
             rel="noreferrer"
-            className="p-2.5 rounded-full bg-black/40 hover:bg-black/70 border border-emerald-500/20 text-slate-300 hover:text-emerald-400 transition-colors"
+            className="inline-flex items-center space-x-1.5 p-2 px-3 rounded-full bg-black/40 hover:bg-black/70 border border-emerald-500/20 text-slate-300 hover:text-emerald-400 text-xs font-mono transition-colors"
             aria-label="GitHub"
           >
             <Github className="w-4 h-4" />
+            <span>@KHAGESH8u</span>
           </a>
+
           <a
-            href="https://linkedin.com"
+            href={HERO_DATA.linkedinUrl}
             target="_blank"
             rel="noreferrer"
             className="p-2.5 rounded-full bg-black/40 hover:bg-black/70 border border-emerald-500/20 text-slate-300 hover:text-emerald-400 transition-colors"
             aria-label="LinkedIn"
           >
             <Linkedin className="w-4 h-4" />
-          </a>
-          <a
-            href="mailto:contact@khagesh.dev"
-            className="p-2.5 rounded-full bg-black/40 hover:bg-black/70 border border-emerald-500/20 text-slate-300 hover:text-emerald-400 transition-colors"
-            aria-label="Email"
-          >
-            <Mail className="w-4 h-4" />
           </a>
         </div>
 
@@ -65,11 +69,12 @@ export const FooterV6: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto mt-10 pt-6 border-t border-emerald-500/10 flex flex-col sm:flex-row items-center justify-between text-xs font-serif text-slate-400 gap-2">
-        <div>
-          DEVELOPED FOR BIO-DIGITAL SYMBIOSIS & ULTRA-HIGH SCALE.
+        <div className="flex items-center space-x-2">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span>SYSTEM DESIGNED AND ENGINEERED BY KHAGESH. ALL SYSTEMS NOMINAL.</span>
         </div>
         <div className="font-mono text-[10px] text-emerald-500/70">
-          SAN FRANCISCO, CALIFORNIA // COPYRIGHT 2026 KHAGESH
+          {HERO_DATA.location} // {HERO_DATA.phone}
         </div>
       </div>
     </footer>

@@ -20,7 +20,6 @@ export const Navbar: React.FC = () => {
     { name: 'Projects', href: '#projects' },
     { name: 'Timeline', href: '#timeline' },
     { name: 'Awards', href: '#achievements' },
-    { name: 'Contact', href: '#contact' },
   ];
 
   return (
@@ -38,16 +37,28 @@ export const Navbar: React.FC = () => {
           }`}
         >
           {/* Brand Identity */}
-          <a href="#hero" className="flex items-center space-x-3 group">
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              const scrollContainer = e.currentTarget.closest('.overflow-y-auto');
+              if (scrollContainer) {
+                scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+            className="flex items-center space-x-3 group"
+          >
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-slate-950 font-black font-mono text-sm shadow-[0_0_15px_rgba(0,242,254,0.35)] group-hover:scale-105 transition-transform duration-300">
-              AV
+              K
             </div>
             <div className="flex flex-col">
-              <span className="font-sans text-sm font-bold tracking-tight text-white group-hover:text-cyan-300 transition-colors">
-                Khagesh
+              <span className="font-sans text-sm font-bold tracking-widest text-white group-hover:text-cyan-300 transition-colors">
+                Khagesh Gajarushi
               </span>
-              <span className="text-[10px] font-mono tracking-wider text-slate-400">
-                AI & Systems Engineer
+              <span className="text-[10px] font-mono tracking-widest text-cyan-400 uppercase">
+                AI SYSTEMS
               </span>
             </div>
           </a>

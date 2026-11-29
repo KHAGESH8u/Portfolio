@@ -19,7 +19,6 @@ export const NavbarV4: React.FC = () => {
     { name: 'Projects', href: '#projects-v4' },
     { name: 'Capabilities', href: '#skills-v4' },
     { name: 'Trajectory', href: '#timeline-v4' },
-    { name: 'Contact', href: '#contact-v4' },
   ];
 
   return (
@@ -37,16 +36,28 @@ export const NavbarV4: React.FC = () => {
           }`}
         >
           {/* Brand Identity */}
-          <a href="#hero-v4" className="flex items-center space-x-3 group">
+          <a
+            href="#hero-v4"
+            onClick={(e) => {
+              e.preventDefault();
+              const scrollContainer = e.currentTarget.closest('.overflow-y-auto');
+              if (scrollContainer) {
+                scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+            className="flex items-center space-x-3 group"
+          >
             <div className="w-8 h-8 rounded-xl bg-teal-950/80 border border-teal-400/50 flex items-center justify-center text-teal-200 font-mono text-xs font-black shadow-[0_0_15px_rgba(45,212,191,0.3)] group-hover:scale-105 transition-transform">
-              KG
+              K
             </div>
             <div className="flex flex-col">
               <span className="font-mono text-sm font-extrabold tracking-widest text-white group-hover:text-teal-200 transition-colors">
-                KHAGESH
+                Khagesh Gajarushi
               </span>
-              <span className="text-[9px] font-mono tracking-widest text-teal-300">
-                TEAL & PORCELAIN
+              <span className="text-[9px] font-mono tracking-widest text-teal-300 uppercase">
+                AI SYSTEMS
               </span>
             </div>
           </a>

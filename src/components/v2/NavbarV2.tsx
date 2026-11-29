@@ -15,12 +15,11 @@ export const NavbarV2: React.FC = () => {
   }, []);
 
   const navLinks = [
-    { name: 'Prologue', href: '#about-v2' },
+    { name: 'About', href: '#about-v2' },
     { name: 'Discipline', href: '#skills-v2' },
     { name: 'Archive', href: '#projects-v2' },
     { name: 'Trajectory', href: '#timeline-v2' },
     { name: 'Honors', href: '#accolades-v2' },
-    { name: 'Inquire', href: '#contact-v2' },
   ];
 
   return (
@@ -38,16 +37,28 @@ export const NavbarV2: React.FC = () => {
           }`}
         >
           {/* Brand Insignia */}
-          <a href="#hero-v2" className="flex items-center space-x-3 group">
+          <a
+            href="#hero-v2"
+            onClick={(e) => {
+              e.preventDefault();
+              const scrollContainer = e.currentTarget.closest('.overflow-y-auto');
+              if (scrollContainer) {
+                scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+            className="flex items-center space-x-3 group"
+          >
             <div className="w-8 h-8 rounded-full border border-[#d4af37]/60 flex items-center justify-center text-[#e5c158] font-serif text-xs tracking-widest group-hover:scale-105 group-hover:border-[#eed98d] transition-all duration-300 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-              AV
+              K
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-sm font-semibold tracking-wider text-slate-100 group-hover:text-[#e5c158] transition-colors">
-                KHAGESH
+                Khagesh Gajarushi
               </span>
-              <span className="text-[9px] font-mono tracking-widest text-[#d4af37]/70 uppercase">
-                STUDIO & ARCHITECTURE
+              <span className="text-[9px] font-mono tracking-widest text-[#eed98d] uppercase">
+                AI SYSTEMS
               </span>
             </div>
           </a>
@@ -110,7 +121,7 @@ export const NavbarV2: React.FC = () => {
                 </a>
               ))}
               <div className="pt-3 border-t border-white/10 flex justify-between items-center">
-                <span className="text-[10px] font-mono text-[#d4af37]/70">SAN FRANCISCO // GLOBAL</span>
+                <span className="text-[10px] font-mono text-[#d4af37]/70">Kalyan, Maharashtra, India</span>
                 <a
                   href="#contact-v2"
                   onClick={() => setMobileMenuOpen(false)}

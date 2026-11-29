@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Shield } from 'lucide-react';
+import { HERO_DATA } from '../../data/portfolioData';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -12,44 +13,47 @@ export const Footer: React.FC = () => {
         {/* Brand identity */}
         <div className="flex items-center space-x-3">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-slate-950 font-black font-mono text-sm">
-            AV
+            K
           </div>
           <div>
-            <div className="font-sans text-sm font-bold text-white">
-              Khagesh
+            <div className="font-mono text-sm font-bold text-white tracking-wider">
+              {HERO_DATA.fullName}
             </div>
-            <div className="text-xs text-slate-400">
-              AI & Full-Stack Systems Engineer
+            <div className="text-xs font-mono text-cyan-400">
+              {HERO_DATA.location}
             </div>
           </div>
         </div>
 
-        {/* Social Links */}
-        <div className="flex items-center space-x-4">
+        {/* Transmission & Social Links */}
+        <div className="flex flex-wrap items-center gap-3">
           <a
-            href="https://github.com"
+            href={`mailto:${HERO_DATA.email}?subject=Transmission%20Initiative`}
+            className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20 text-xs font-mono font-medium transition-colors"
+          >
+            <Shield className="w-3.5 h-3.5 text-cyan-400" />
+            <span>SECURE EMAIL</span>
+          </a>
+
+          <a
+            href="https://github.com/KHAGESH8u"
             target="_blank"
             rel="noreferrer"
-            className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+            className="inline-flex items-center space-x-1.5 p-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-mono transition-colors"
             aria-label="GitHub Profile"
           >
             <Github className="w-4 h-4" />
+            <span>@KHAGESH8u</span>
           </a>
+
           <a
-            href="https://linkedin.com"
+            href={HERO_DATA.linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-cyan-300 transition-colors"
+            className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-cyan-300 transition-colors"
             aria-label="LinkedIn Profile"
           >
             <Linkedin className="w-4 h-4" />
-          </a>
-          <a
-            href="mailto:contact@khagesh.dev"
-            className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-purple-300 transition-colors"
-            aria-label="Email Me"
-          >
-            <Mail className="w-4 h-4" />
           </a>
         </div>
 
@@ -66,10 +70,11 @@ export const Footer: React.FC = () => {
 
       <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-slate-400 gap-2">
         <div className="flex items-center space-x-1.5">
-          <span>Engineered with React, Three.js & Tailwind CSS.</span>
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span>SYSTEM DESIGNED AND ENGINEERED BY KHAGESH. ALL SYSTEMS NOMINAL.</span>
         </div>
         <div>
-          San Francisco, California // Copyright 2026 Khagesh
+          {HERO_DATA.location} // {HERO_DATA.phone}
         </div>
       </div>
     </footer>

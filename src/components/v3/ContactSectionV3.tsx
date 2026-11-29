@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MapPin, CheckCircle, ArrowRight, Clock, MessageSquare } from 'lucide-react';
+import { Mail, CheckCircle, ArrowRight, MessageSquare, Github, Linkedin, Phone, MapPin, Shield } from 'lucide-react';
+import { HERO_DATA } from '../../data/portfolioData';
 
 export const ContactSectionV3: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    topic: 'executive',
+    topic: '',
     message: ''
   });
 
@@ -25,7 +26,7 @@ export const ContactSectionV3: React.FC = () => {
   return (
     <section
       id="contact-v3"
-      className="relative w-full min-h-full snap-start flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-none"
+      className="relative w-full min-h-screen snap-start flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-auto"
     >
       {/* Background ambient lighting */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[180px] pointer-events-none" />
@@ -34,17 +35,15 @@ export const ContactSectionV3: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 pointer-events-none">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-purple-950/60 border border-purple-500/30 text-xs font-serif text-purple-200 tracking-widest uppercase mb-4 pointer-events-auto">
-            <span>CHAPTER VI</span>
-            <span>//</span>
-            <span>CONSULTATION</span>
+            <span>CONTACT</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white">
             <span className="bg-gradient-to-r from-white via-purple-100 to-fuchsia-300 bg-clip-text text-transparent">
-              Initiate Neural Dialogue
+              Initiate Transmission
             </span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-200 font-light font-sans max-w-xl mx-auto leading-relaxed">
-            Open to staff and principal engineering roles, high-dimensional AI advisory, and select creative technology commissions.
+            Direct neural uplink for research collaborations, autonomous systems architecture, and technical advisory.
           </p>
         </div>
 
@@ -61,59 +60,97 @@ export const ContactSectionV3: React.FC = () => {
               <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-r from-purple-500 via-fuchsia-400 to-purple-600 opacity-10 group-hover:opacity-30 blur-sm pointer-events-none transition-opacity duration-500" />
               
               <div className="relative">
-                <h3 className="font-serif text-2xl font-normal text-white mb-8 pb-4 border-b border-purple-500/20">
-                  Engineering Despatch
+                <h3 className="font-serif text-2xl font-normal text-white mb-2">
+                  {HERO_DATA.fullName}
                 </h3>
+                <p className="text-xs font-mono text-purple-300 mb-6 pb-4 border-b border-purple-500/20 flex items-center space-x-1.5">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" />
+                  <span>{HERO_DATA.location}</span>
+                </p>
 
-                <div className="space-y-6">
+                <div className="space-y-5">
                   <div className="flex items-start space-x-4">
                     <div className="w-10 h-10 rounded-2xl bg-purple-950/70 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
                       <Mail className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="text-[10px] font-mono text-purple-400 uppercase tracking-widest">
-                        PRIMARY DISPATCH
+                        DIRECT EMAIL
                       </div>
                       <a
-                        href="mailto:khagesh@example.com"
+                        href={`mailto:${HERO_DATA.email}`}
                         className="text-sm font-serif text-slate-100 hover:text-purple-300 transition-colors mt-0.5 block"
                       >
-                        khagesh@example.com
+                        {HERO_DATA.email}
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-start space-x-4">
                     <div className="w-10 h-10 rounded-2xl bg-purple-950/70 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
-                      <MapPin className="w-5 h-5" />
+                      <Phone className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="text-[10px] font-mono text-purple-400 uppercase tracking-widest">
-                        STATION BASE
+                        PHONE
                       </div>
-                      <div className="text-sm font-serif text-slate-200 mt-0.5">
-                        San Francisco, California // Worldwide Engagements
-                      </div>
+                      <a
+                        href={`tel:${HERO_DATA.phone.replace(/\s+/g, '')}`}
+                        className="text-sm font-serif text-slate-200 hover:text-purple-300 transition-colors mt-0.5 block"
+                      >
+                        {HERO_DATA.phone}
+                      </a>
                     </div>
                   </div>
 
                   <div className="flex items-start space-x-4">
                     <div className="w-10 h-10 rounded-2xl bg-purple-950/70 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
-                      <Clock className="w-5 h-5" />
+                      <Github className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="text-[10px] font-mono text-purple-400 uppercase tracking-widest">
-                        RESPONSE WINDOW
+                        GITHUB
                       </div>
-                      <div className="text-sm font-serif text-slate-200 mt-0.5">
-                        Within 24 business hours
+                      <a
+                        href={HERO_DATA.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-sm font-serif text-slate-200 hover:text-purple-300 transition-colors mt-0.5 block"
+                      >
+                        @KHAGESH8u
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start space-x-4">
+                    <div className="w-10 h-10 rounded-2xl bg-purple-950/70 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
+                      <Linkedin className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono text-purple-400 uppercase tracking-widest">
+                        LINKEDIN
                       </div>
+                      <a
+                        href={HERO_DATA.linkedinUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-sm font-serif text-slate-200 hover:text-purple-300 transition-colors mt-0.5 block"
+                      >
+                        in/khagesh-gajarushi
+                      </a>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-10 p-5 rounded-2xl bg-purple-950/40 border border-purple-500/20 font-serif text-xs text-purple-200/90 leading-relaxed italic">
-                  &quot;Every breakthrough begins with a conversation about scale, proportion, and computational integrity.&quot;
+                {/* Quick action button for secure email */}
+                <div className="mt-8 pt-6 border-t border-purple-500/20">
+                  <a
+                    href={`mailto:${HERO_DATA.email}?subject=Transmission%20Initiative`}
+                    className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full bg-purple-950/60 border border-purple-500/40 hover:bg-purple-900/60 text-purple-200 font-serif text-xs tracking-widest uppercase transition-all duration-300 shadow-[0_0_20px_rgba(168,85,247,0.2)]"
+                  >
+                    <Shield className="w-4 h-4 text-purple-400" />
+                    <span>SECURE EMAIL</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -189,16 +226,13 @@ export const ContactSectionV3: React.FC = () => {
                       <label className="block text-xs font-serif tracking-widest text-purple-400 uppercase">
                         Inquiry Nature
                       </label>
-                      <select
+                      <input
+                        type="text"
+                        placeholder="Role Opportunity, Project Collaboration, or General Inquiry"
                         value={formData.topic}
                         onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
-                        className="w-full px-4 py-3 rounded-2xl bg-black/60 border border-purple-500/25 focus:border-purple-400 focus:outline-none focus:ring-1 focus:ring-purple-400 text-sm text-white transition-colors"
-                      >
-                        <option value="executive" className="bg-neutral-900 text-white">Staff / Principal Engineering Appointment</option>
-                        <option value="advisory" className="bg-neutral-900 text-white">AI Architecture & Strategy Advisory</option>
-                        <option value="creative" className="bg-neutral-900 text-white">High-Performance Neural / Spatial Commission</option>
-                        <option value="general" className="bg-neutral-900 text-white">Confidential Technical Dialogue</option>
-                      </select>
+                        className="w-full px-4 py-3 rounded-2xl bg-black/60 border border-purple-500/25 focus:border-purple-400 focus:outline-none focus:ring-1 focus:ring-purple-400 text-sm text-white placeholder-slate-600 transition-colors"
+                      />
                     </div>
 
                     <div className="space-y-2">

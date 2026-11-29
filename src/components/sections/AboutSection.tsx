@@ -1,27 +1,27 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { User, Sparkles, Terminal, Code2, Award, Zap } from 'lucide-react';
+import { User, Terminal, Code2, Award, Zap } from 'lucide-react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { GlassCard } from '../ui/GlassCard';
-import { ABOUT_DATA } from '../../data/portfolioData';
+import { ABOUT_DATA, HERO_DATA } from '../../data/portfolioData';
 
 export const AboutSection: React.FC = () => {
   const statIcons = [Zap, Award, Code2, Terminal];
 
   return (
-    <section id="about" className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="about" className="relative w-full min-h-screen snap-start flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pointer-events-auto">
       {/* Background ambient subtle glow */}
       <div className="absolute top-1/2 right-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       <SectionHeader
-        badge="BACKGROUND & PHILOSOPHY"
+        badge="PROFILE"
         title="About Me"
-        subtitle="A closer look into my journey, core technical philosophy, and passion for building resilient digital products."
+        subtitle={ABOUT_DATA.subtitle}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         
-        {/* Left Column: 2-Paragraph Personal Narrative */}
+        {/* Left Column: 3-Paragraph Personal Narrative */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -31,93 +31,78 @@ export const AboutSection: React.FC = () => {
         >
           <GlassCard glowColor="cyan" className="p-8 sm:p-10 h-full flex flex-col justify-between">
             <div>
-              {/* Header inside card */}
-              <div className="flex items-center space-x-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                  <User className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white tracking-tight">
-                    {ABOUT_DATA.subtitle}
-                  </h3>
-                  <p className="text-xs font-mono text-cyan-400">PERSONAL NARRATIVE</p>
+              {/* Enlarged Header Bar inside card */}
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-7 pb-5 border-b border-white/15">
+                <div className="flex items-center space-x-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                    <User className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm md:text-base font-bold text-white tracking-wider uppercase">
+                      {ABOUT_DATA.fullName}
+                    </h3>
+                    <p className="text-xs md:text-sm font-mono text-cyan-400 mt-0.5">
+                      {HERO_DATA.location}
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              {/* Bio Paragraph 1 */}
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed font-normal mb-6">
-                {ABOUT_DATA.bioParagraph1}
-              </p>
-
-              {/* Bio Paragraph 2 */}
-              <p className="text-slate-400 text-sm sm:text-base leading-relaxed font-normal">
-                {ABOUT_DATA.bioParagraph2}
-              </p>
-            </div>
-
-            {/* Bottom highlights ribbon */}
-            <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-2">
-              {ABOUT_DATA.focusAreas.map((area, idx) => (
-                <span
-                  key={idx}
-                  className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-slate-300"
-                >
-                  <Sparkles className="w-3 h-3 text-cyan-400" />
-                  <span>{area}</span>
-                </span>
-              ))}
+              {/* Bio Paragraphs */}
+              <div className="space-y-5">
+                <p className="text-slate-100 text-base md:text-lg leading-relaxed font-normal">
+                  {ABOUT_DATA.bioParagraph1}
+                </p>
+                <p className="text-slate-200 text-base md:text-lg leading-relaxed font-normal">
+                  {ABOUT_DATA.bioParagraph2}
+                </p>
+                <p className="text-slate-300 text-base md:text-lg leading-relaxed font-normal">
+                  {ABOUT_DATA.bioParagraph3}
+                </p>
+              </div>
             </div>
           </GlassCard>
         </motion.div>
 
-        {/* Right Column: Key Metrics & Technical Focus */}
+        {/* Right Column: Competency, Interest & Soft Skill Pill Cards */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.15 }}
-          className="lg:col-span-5 flex flex-col justify-between gap-6"
+          className="lg:col-span-5 flex flex-col justify-between gap-4 h-full"
         >
-          {/* Quick Stats Grid */}
-          <div className="grid grid-cols-2 gap-4">
-            {ABOUT_DATA.quickFacts.map((fact, index) => {
-              const IconComp = statIcons[index % statIcons.length];
-              return (
-                <GlassCard
-                  key={index}
-                  glowColor="purple"
-                  interactive
-                  className="p-5 flex flex-col justify-between"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4">
+          {ABOUT_DATA.quickFacts.map((fact, index) => {
+            const IconComp = statIcons[index % statIcons.length];
+            const items = fact.value.split(',').map((item) => item.trim());
+            return (
+              <GlassCard
+                key={index}
+                glowColor="purple"
+                interactive
+                className="p-6 flex-1 flex flex-col justify-center gap-3.5"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="text-xs md:text-sm font-mono font-semibold text-cyan-400 uppercase tracking-wider">
+                    {fact.label}
+                  </div>
+                  <div className="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
                     <IconComp className="w-4 h-4" />
                   </div>
-                  <div>
-                    <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white tracking-tight">
-                      {fact.value}
-                    </div>
-                    <div className="text-xs font-mono text-slate-400 uppercase tracking-wider mt-1">
-                      {fact.label}
-                    </div>
-                  </div>
-                </GlassCard>
-              );
-            })}
-          </div>
-
-          {/* Philosophy Statement Card */}
-          <GlassCard glowColor="none" className="p-6">
-            <div className="text-xs font-mono text-cyan-400 uppercase tracking-wider mb-2">
-              ENGINEERING PHILOSOPHY
-            </div>
-            <p className="text-sm text-slate-300 italic leading-relaxed">
-              &quot;I believe exceptional digital products reside at the intersection of rigorous systems engineering, cinematic visual interaction, and deep empathy for the end user.&quot;
-            </p>
-            <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
-              <span>Khagesh</span>
-              <span className="text-cyan-400">San Francisco, CA</span>
-            </div>
-          </GlassCard>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {items.map((item) => (
+                    <span
+                      key={item}
+                      className="text-xs md:text-sm px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-slate-100 font-medium"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </GlassCard>
+            );
+          })}
         </motion.div>
 
       </div>

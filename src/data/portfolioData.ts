@@ -3,8 +3,11 @@ import { ProjectItem, SkillCategory, TimelineItem, AchievementItem } from '../ty
 export interface AboutData {
   title: string;
   subtitle: string;
+  heading: string;
+  fullName: string;
   bioParagraph1: string;
   bioParagraph2: string;
+  bioParagraph3: string;
   quickFacts: {
     label: string;
     value: string;
@@ -13,263 +16,260 @@ export interface AboutData {
 }
 
 export const HERO_DATA = {
-  statusBadge: "Available for Senior & Advisory Opportunities",
-  location: "San Francisco, CA & Global Remote",
-  greeting: "Hello, my name is",
-  name: "Khagesh",
-  role: "AI & Full-Stack Systems Engineer",
-  tagline: "Bridging complex artificial intelligence models with intuitive, high-performance web experiences.",
-  summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
+  statusBadge: "ALL SYSTEMS NOMINAL",
+  location: "Kalyan, Maharashtra, India",
+  greeting: "AI & DATA SCIENCE UNDERGRADUATE",
+  name: "Khagesh Gajarushi",
+  fullName: "Khagesh Milind Gajarushi",
+  role: "Artificial Intelligence & Data Science Undergraduate",
+  tagline: "Building AI-driven web and mobile applications, scalable microservices, and custom machine learning pipelines.",
+  summary: "Building AI-driven web and mobile applications, scalable microservices, and custom machine learning pipelines.",
   avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-  ctaPrimary: "View Projects",
-  ctaSecondary: "Get in Touch"
+  ctaPrimary: "INITIATE TRANSMISSION",
+  ctaSecondary: "VIEW ARCHIVE",
+  githubUrl: "https://github.com/KHAGESH8u",
+  linkedinUrl: "https://linkedin.com/in/khagesh-gajarushi",
+  email: "khageshgajarushi@gmail.com",
+  phone: "+91 9004625725"
 };
 
 export const ABOUT_DATA: AboutData = {
-  title: "About Me",
-  subtitle: "Engineer, Architect & Creative Developer",
-  bioParagraph1: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras sed felis ut arcu bibendum elementum. Ut fermentum sapien nec mauris dapibus, non sodales urna sagittis. Vivamus ac dolor ut justo cursus varius vitae non sapien. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Morbi sit amet est nec ipsum consequat auctor ac ac sapien.",
-  bioParagraph2: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent scelerisque velit ac tellus finibus, vel dictum mauris pulvinar. Nullam et ex sit amet eros eleifend vulputate. Integer id nulla vel est suscipit bibendum. Fusce fermentum leo nec lectus facilisis, at commodo eros pharetra. Proin facilisis felis non dolor gravida cursus.",
+  title: "PROFILE",
+  subtitle: "Artificial Intelligence & Data Science Undergraduate",
+  heading: "About Me",
+  fullName: "Khagesh Milind Gajarushi",
+  bioParagraph1: "Artificial Intelligence and Data Science undergraduate (B.E. at Datta Meghe College of Engineering) specializing in building AI-driven web, mobile, and desktop applications with Python, FastAPI, React/Next.js, and Java.",
+  bioParagraph2: "Proven leadership guiding a nine-member engineering team during the Infosys Springboard internship to deliver an AI-powered recommendation platform, handling full-stack integration, testing workflows, and technical documentation.",
+  bioParagraph3: "Focused on designing scalable microservices, custom U-Net computer vision pipelines, and AI-powered security systems that bridge machine learning research with production software.",
   quickFacts: [
-    { label: "Experience", value: "7+ Years" },
-    { label: "Shipped Projects", value: "24+ Products" },
-    { label: "Open Source", value: "12k+ Stars" },
-    { label: "Global Users", value: "500k+ Active" }
+    { label: "CORE COMPETENCIES", value: "OOP, Data Structures, REST APIs, Microservices, Computer Vision" },
+    { label: "AREAS OF INTEREST", value: "Cyber Security, Cloud Computing, Open Source, Hackathons" },
+    { label: "SOFT SKILLS", value: "Leadership, Team Working, Problem Solving, Communication, Adaptability, Analytical Thinking" }
   ],
   focusAreas: [
-    "Full-Stack Web Architectures",
-    "Real-time WebGL & Creative Coding",
-    "Applied Machine Learning & LLMs",
-    "Distributed Backend Infrastructure"
+    "OOP",
+    "Data Structures",
+    "REST APIs",
+    "Microservices",
+    "Computer Vision",
+    "Cyber Security",
+    "Cloud Computing",
+    "Open Source",
+    "Hackathons"
   ]
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    id: "languages-core",
-    title: "Languages & Core Runtimes",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fundamental programming languages and core runtime environments.",
-    iconName: "Code2",
+    id: "languages-databases",
+    title: "LANGUAGES & DATABASES",
+    description: "Core programming languages and relational/cloud persistence engines for high-reliability software systems.",
+    tag: "FOUNDATION // DATA",
+    highlight: "Python, Java & SQL Systems",
+    footerBadge: "Core Stack",
+    iconName: "Database",
     skills: [
-      { name: "TypeScript", level: 95 },
-      { name: "Python", level: 92 },
-      { name: "Rust", level: 85 },
-      { name: "Go", level: 88 },
-      { name: "JavaScript (ESNext)", level: 96 },
-      { name: "SQL & PostgreSQL", level: 90 },
-      { name: "C++", level: 82 }
+      { name: "Python", level: 95 },
+      { name: "Java", level: 90 },
+      { name: "SQL", level: 90 },
+      { name: "MySQL", level: 88 },
+      { name: "SQLite", level: 90 },
+      { name: "Supabase", level: 88 }
     ]
   },
   {
-    id: "frontend-creative",
-    title: "Frontend & Creative Tech",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Modern UI frameworks, 3D graphics engines, and motion libraries.",
-    iconName: "Palette",
-    skills: [
-      { name: "React 18 / Next.js", level: 96 },
-      { name: "Three.js / React Three Fiber", level: 92 },
-      { name: "Tailwind CSS", level: 95 },
-      { name: "Framer Motion", level: 94 },
-      { name: "GLSL & Shaders", level: 84 },
-      { name: "Web Audio API", level: 80 },
-      { name: "Vite & Build Tooling", level: 90 }
-    ]
-  },
-  {
-    id: "ai-systems",
-    title: "AI & Machine Learning",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deep learning frameworks, embeddings, and intelligent agent workflows.",
+    id: "frameworks-ml",
+    title: "FRAMEWORKS & MACHINE LEARNING",
+    description: "Full-stack web and mobile application frameworks paired with deep learning and predictive modeling libraries.",
+    tag: "FULL-STACK // ML",
+    highlight: "FastAPI, Next.js & TensorFlow",
+    footerBadge: "AI Applications",
     iconName: "Brain",
     skills: [
-      { name: "PyTorch", level: 90 },
-      { name: "TensorFlow", level: 86 },
-      { name: "LangChain & LlamaIndex", level: 92 },
-      { name: "Vector Databases", level: 91 },
-      { name: "Hugging Face Models", level: 89 },
-      { name: "Fine-Tuning & Quantization", level: 85 }
+      { name: "React", level: 94 },
+      { name: "Next.js", level: 92 },
+      { name: "Node.js", level: 88 },
+      { name: "FastAPI", level: 94 },
+      { name: "Flask", level: 88 },
+      { name: "TensorFlow", level: 90 },
+      { name: "Keras", level: 90 },
+      { name: "Scikit-learn", level: 91 },
+      { name: "React Native", level: 87 }
     ]
   },
   {
-    id: "backend-cloud",
-    title: "Backend & Cloud Infrastructure",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Scalable cloud architectures, container orchestration, and serverless.",
+    id: "devops-tools",
+    title: "DEVOPS & TOOLS",
+    description: "Version control, containerization, continuous integration pipelines, and Unix-based development environments.",
+    tag: "WORKFLOW // INFRA",
+    highlight: "Docker, Jenkins & Linux",
+    footerBadge: "CI/CD Ready",
     iconName: "Cloud",
     skills: [
-      { name: "Docker & Kubernetes", level: 89 },
-      { name: "Amazon Web Services (AWS)", level: 91 },
-      { name: "FastAPI & Express", level: 94 },
-      { name: "Redis & Caching", level: 88 },
-      { name: "GraphQL & RESTful APIs", level: 93 },
-      { name: "CI/CD & GitHub Actions", level: 90 }
+      { name: "Git", level: 94 },
+      { name: "Docker", level: 90 },
+      { name: "Jenkins", level: 84 },
+      { name: "Linux (WSL)", level: 91 }
+    ]
+  },
+  {
+    id: "core-engineering",
+    title: "CORE ENGINEERING",
+    description: "Fundamental software architecture patterns, algorithmic problem solving, and applied computer vision workflows.",
+    tag: "ARCHITECTURE // CS",
+    highlight: "Microservices & Computer Vision",
+    footerBadge: "Systems Design",
+    iconName: "Cpu",
+    skills: [
+      { name: "OOP", level: 94 },
+      { name: "Data Structures", level: 92 },
+      { name: "REST APIs", level: 95 },
+      { name: "Microservices", level: 90 },
+      { name: "Computer Vision", level: 91 }
     ]
   }
 ];
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
-    id: "ai-workspace-platform",
-    title: "AI WORKSPACE",
-    subtitle: "Synapse: Real-Time Collaborative Canvas",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A modern web application allowing cross-functional engineering teams to orchestrate AI workflows, draft architectures, and deploy intelligent assistance in real time.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-    tags: ["React", "TypeScript", "Python", "FastAPI", "WebSockets"],
+    id: "mystica",
+    title: "Mystica — Palmistry & Tarot AI",
+    subtitle: "FULL-STACK",
+    description: "Engineered a full-stack platform providing automated palm and tarot readings from user-uploaded images. Trained a custom U-Net computer vision model to extract specific palm features. Integrated the AI pipeline with a FastAPI backend and Next.js frontend.",
+    image: "https://images.unsplash.com/photo-1565492206137-0797f1ca6dc6?auto=format&fit=crop&w=1200&q=80",
+    tags: ["Python", "FastAPI", "Next.js", "Keras"],
     metrics: [
-      { label: "Active Users", value: "45,000+" },
-      { label: "Sync Latency", value: "< 16ms" },
-      { label: "Productivity", value: "+42%" }
+      { label: "Vision Model", value: "Custom U-Net" },
+      { label: "Backend API", value: "FastAPI" },
+      { label: "Frontend", value: "Next.js" }
     ],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com"
+    githubUrl: "https://github.com/KHAGESH8u/Mystica---An-AI-based-Palmistry-and-Tarot-Intelligence-Platform",
+    liveUrl: "https://palmistry-tarot-intelligence-platfo-seven.vercel.app"
   },
   {
-    id: "spatial-analytics-dashboard",
-    title: "DATA ANALYTICS",
-    subtitle: "Horizon: Spatial Observability & Metrics",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. An interactive data observability platform featuring 3D dimensional cluster visualization, performance telemetry, and automated anomaly alerts.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-    tags: ["Next.js", "Three.js", "Tailwind CSS", "Go", "PostgreSQL"],
+    id: "tracezero",
+    title: "TraceZero — Sanitization Engine",
+    subtitle: "DESKTOP APP",
+    description: "Developed an application to identify and remove hidden metadata from files. Implemented GUI and CLI interfaces. Automated report generation, file scanning, and folder-monitoring workflows.",
+    image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1200&q=80",
+    tags: ["Java", "JavaFX"],
     metrics: [
-      { label: "Daily Events", value: "12M+" },
-      { label: "Frame Rate", value: "60 FPS" },
-      { label: "Crash Rate", value: "< 0.01%" }
+      { label: "Interface", value: "CLI & GUI" },
+      { label: "Runtime", value: "Java / JavaFX" },
+      { label: "Workflow", value: "Auto-Sanitize" }
     ],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com"
+    githubUrl: "https://github.com/KHAGESH8u/TraceZero",
+    liveUrl: undefined
   },
   {
-    id: "fintech-payments-app",
-    title: "MODERN FINTECH",
-    subtitle: "Aura: Digital Asset & Wealth Management",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A modern banking interface offering intelligent portfolio balancing, real-time transaction streaming, and institutional-grade biometric security.",
-    image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80",
-    tags: ["React Native", "TypeScript", "Node.js", "Stripe API", "AWS"],
+    id: "safeflow",
+    title: "SafeFlow — Hybrid AI WAF",
+    subtitle: "MICROSERVICES",
+    description: "Built an AI-powered web application firewall for anomaly detection and network traffic analysis. Designed a modular microservice architecture and a real-time monitoring dashboard.",
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
+    tags: ["Python", "Node.js", "React", "SQLite"],
     metrics: [
-      { label: "Volume Processed", value: "$80M+" },
-      { label: "App Rating", value: "4.9 / 5.0" },
-      { label: "Conversion", value: "+28%" }
+      { label: "Detection", value: "Anomaly Engine" },
+      { label: "Architecture", value: "Microservices" },
+      { label: "Monitoring", value: "Live Dashboard" }
     ],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com"
+    githubUrl: "https://github.com/KHAGESH8u/SafeFlow",
+    liveUrl: undefined
   },
   {
-    id: "creative-cloud-studio",
-    title: "CREATIVE COMPUTING",
-    subtitle: "Prism: Shader Studio & Asset Pipeline",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A browser-based creative coding suite allowing digital artists to build, preview, and export high-performance GLSL shader effects and 3D assets.",
-    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
-    tags: ["WebGL", "Three.js", "WebAssembly", "Rust", "Tailwind CSS"],
+    id: "feargo",
+    title: "FearGo — Student Platform",
+    subtitle: "MOBILE APP",
+    description: "Developed a six-screen mobile application for anonymous student-teacher communication. Implemented authentication, role-based access control, polling, and reporting.",
+    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+    tags: ["React Native", "Expo", "Supabase"],
     metrics: [
-      { label: "Community Shaders", value: "18,000+" },
-      { label: "Export Speed", value: "Instant" },
-      { label: "Satisfaction", value: "98%" }
+      { label: "Access", value: "Role-Based Auth" },
+      { label: "Scope", value: "6-Screen App" },
+      { label: "Backend", value: "Supabase" }
     ],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com"
+    githubUrl: "https://github.com/KHAGESH8u/FEARGO",
+    liveUrl: undefined
   }
 ];
 
 export const TIMELINE_DATA: TimelineItem[] = [
   {
-    id: "exp-1",
-    period: "2024 - Present",
-    role: "Lead Machine Learning Architect",
-    organization: "Neural Dynamics Labs",
-    location: "San Francisco, CA",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Leading full-stack architecture for enterprise generative AI workflows, scaling platform infrastructure from inception to hundreds of thousands of users.",
+    id: "exp-infosys-springboard",
+    period: "JUL - OCT 2026",
+    role: "Internship Team Leader",
+    organization: "Infosys Springboard",
+    location: "Remote",
+    description: "Collaborated with a nine-member team to develop an AI-powered recommendation platform. Handled cross-functional feature development, testing workflows, debugging, and technical documentation.",
     type: "experience",
     highlights: [
-      "Architected distributed agent workflows reducing model execution latency by 35%.",
-      "Mentored a team of 8 frontend and machine learning engineers across two time zones.",
-      "Collaborated with product leadership to ship the flagship generative canvas."
+      "Led a nine-member team building an AI-powered recommendation platform.",
+      "Managed cross-functional feature development, testing workflows, debugging, and documentation.",
+      "Selected to present the final project in an internal presentation to company officials."
     ]
   },
   {
-    id: "exp-2",
-    period: "2022 - 2024",
-    role: "Senior Full-Stack & Graphics Engineer",
-    organization: "Quantum Computing Initiative",
-    location: "Boston, MA",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Built interactive WebGL simulation dashboards and distributed client-server applications for scientific computing teams.",
-    type: "experience",
-    highlights: [
-      "Engineered real-time 3D simulation tools utilized daily by academic partners.",
-      "Spearheaded transition to TypeScript and modern micro-frontend architecture.",
-      "Reduced build and bundle deployment times by over 40%."
-    ]
-  },
-  {
-    id: "exp-3",
-    period: "2020 - 2022",
-    role: "Software Engineer",
-    organization: "Synapse Computational Lab",
-    location: "Austin, TX",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Designed frontend user interfaces and RESTful backend APIs for data visualization and client analytics.",
-    type: "experience",
-    highlights: [
-      "Developed high-throughput data tables and interactive chart components.",
-      "Authored extensive documentation and component design guidelines."
-    ]
-  },
-  {
-    id: "edu-1",
-    period: "2018 - 2020",
-    role: "Master of Science in Computer Science & AI",
-    organization: "Institute of Advanced Technology",
-    location: "Cambridge, MA",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Graduate studies in machine learning, distributed computing systems, and human-computer interaction.",
+    id: "edu-be-aids",
+    period: "2023 - 2027",
+    role: "B.E. in AI & Data Science",
+    organization: "Datta Meghe College of Engineering, Navi Mumbai",
+    location: "Navi Mumbai",
+    description: "Undergraduate engineering degree focused on artificial intelligence, data science, machine learning pipelines, and scalable software systems.",
     type: "education",
     highlights: [
-      "Graduated with Highest Academic Distinction.",
-      "Graduate Research Assistant in Interactive Graphics and Computer Vision.",
-      "Published research in premier academic symposiums."
+      "CGPA: 8.5",
+      "Core focus in AI, Data Science, Microservices, and Computer Vision."
     ]
   },
   {
-    id: "edu-2",
-    period: "2014 - 2018",
-    role: "Bachelor of Science in Computer Science & Mathematics",
-    organization: "State Polytechnic University",
-    location: "Atlanta, GA",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Core focus in algorithms, linear algebra, software engineering, and web development.",
+    id: "edu-hsc",
+    period: "2021 - 2023",
+    role: "Higher Secondary Certificate (HSC)",
+    organization: "B. K. Birla College, Kalyan",
+    location: "Kalyan",
+    description: "Completed higher secondary education in Science stream.",
     type: "education",
     highlights: [
-      "Summa Cum Laude Honors.",
-      "President of Student Software Development Organization."
+      "Score: 67.0%"
+    ]
+  },
+  {
+    id: "edu-ssc",
+    period: "2021",
+    role: "Secondary School Certificate (SSC)",
+    organization: "C.R.M. Oak Highschool, Kalyan",
+    location: "Kalyan",
+    description: "Completed secondary school education with distinction.",
+    type: "education",
+    highlights: [
+      "Score: 91.6%"
     ]
   }
 ];
 
 export const ACHIEVEMENTS_DATA: AchievementItem[] = [
   {
-    id: "ach-1",
-    title: "Outstanding Engineering Leadership",
-    organization: "Tech Innovation Guild",
-    year: "2024",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Awarded for driving high-impact technical initiatives and open engineering culture.",
-    badge: "Leadership Award"
+    id: "ach-hackathon",
+    title: "1st Place Winner — College Hackathon",
+    organization: "College Hackathon",
+    year: "Winner",
+    description: "Architected and developed an AI-based study planner application.",
+    badge: "1st Place"
   },
   {
-    id: "ach-2",
-    title: "Best Web Application Design",
-    organization: "Design & Developer Awards",
-    year: "2023",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Recognized for creative execution, WebGL interactions, and accessibility standards.",
-    badge: "First Place"
+    id: "ach-nptel",
+    title: "NPTEL Certifications",
+    organization: "NPTEL",
+    year: "Certified",
+    description: "NPTEL Data Structures and Algorithms, NPTEL Cloud Computing.",
+    badge: "Certifications"
   },
   {
-    id: "ach-3",
-    title: "Open Source Creator Grant",
-    organization: "Open Software Foundation",
-    year: "2022",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Funded grant for community contributions to 3D web tooling and developer ergonomics.",
-    badge: "Grant Recipient"
-  },
-  {
-    id: "ach-4",
-    title: "Global Hackathon Winner",
-    organization: "Autonomous Software Summit",
-    year: "2021",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Built an automated collaborative workflow tool within a 48-hour challenge.",
-    badge: "Champion"
+    id: "ach-tensorflow",
+    title: "Google & Eduskills TensorFlow Internship",
+    organization: "Google & Eduskills",
+    year: "Training",
+    description: "Completed structured machine learning and deep learning training with TensorFlow.",
+    badge: "Training"
   }
 ];
