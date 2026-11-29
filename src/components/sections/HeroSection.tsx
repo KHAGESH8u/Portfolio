@@ -179,6 +179,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     alt={HERO_DATA.name}
                     className="w-full h-full object-cover object-top grayscale-[20%] contrast-[105%] hover:grayscale-0 transition-all duration-700"
                     loading="eager"
+                    decoding="sync"
+                    fetchPriority="high"
                   />
                   {/* Subtle gradient vignette over photo */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent pointer-events-none" />

@@ -214,7 +214,7 @@ export const BootSequenceV5: React.FC<BootSequenceV5Props> = ({ onComplete }) =>
         className="mt-8 text-center pointer-events-none z-10"
       >
         <div className="font-serif text-sm tracking-[0.35em] text-[#eed98d] uppercase font-medium mb-1 drop-shadow-[0_0_15px_rgba(212,175,55,0.6)]">
-          V2.2 // AUBERGINE NEURAL SIGNATURE [K]
+          AUBERGINE NEURAL SIGNATURE [K]
         </div>
         <div className="text-[10px] font-mono tracking-[0.25em] text-[#d4af37]/80 uppercase">
           SYNAPSE CALIBRATED // MMXXVI // {progress}%

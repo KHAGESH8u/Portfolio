@@ -10,7 +10,7 @@ const CIPHER_BLOCKS = [
   '#K8 $4F &9A %2C !7E ?0B *3D',
   '0x4A %8F !3C $7D &1E ?9B #5A',
   '*9C &3A $7F %1D !4E ?8B #0A',
-  'INJECTING V1 TYPOGRAPHY STACK [K]',
+  'INJECTING TYPOGRAPHY STACK [K]',
   'FONT OVERRIDE LOCKED // 100% ONLINE'
 ];
 
@@ -82,7 +82,7 @@ export const BootSequenceV3_2: React.FC<BootSequenceV3_2Props> = ({ onComplete }
               {activeCipher}
             </div>
             <div className="text-[9px] text-purple-400/70">
-              V3.2_TYPOGRAPHY_STACK // SYNC...
+              NEURAL_TYPOGRAPHY // SYNC...
             </div>
           </motion.div>
         ) : (
@@ -208,7 +208,7 @@ export const BootSequenceV3_2: React.FC<BootSequenceV3_2Props> = ({ onComplete }
         className="mt-8 text-center pointer-events-none z-10"
       >
         <div className="font-sans text-sm tracking-[0.25em] text-purple-200 uppercase font-extrabold mb-1 drop-shadow-[0_0_15px_rgba(168,85,247,0.7)]">
-          {isDecrypted ? 'V3.2 // FONT OVERRIDE SIGNATURE [K] ONLINE' : 'DECRYPTING V1 TYPOGRAPHY STACK...'}
+          {isDecrypted ? 'NEURAL FONT SIGNATURE [K] ONLINE' : 'SYNCHRONIZING TYPOGRAPHY STACK...'}
         </div>
         <div className="text-[10px] font-mono tracking-widest text-purple-400/80 uppercase">
           CYBERNETIC AI ARCHITECTURE // {progress}%

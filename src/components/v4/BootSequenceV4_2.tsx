@@ -207,7 +207,7 @@ export const BootSequenceV4_2: React.FC<BootSequenceV4_2Props> = ({ onComplete }
         className="mt-8 text-center pointer-events-none"
       >
         <div className="font-serif text-sm tracking-[0.35em] text-slate-300 uppercase font-medium mb-1.5 drop-shadow-[0_0_10px_rgba(203,213,225,0.4)]">
-          V4.2 // MUTED NEURAL TENSOR GRAPH
+          NEURAL TENSOR GRAPH // ACTIVE
         </div>
         <div className="text-[10px] font-mono tracking-[0.25em] text-cyan-200/80 uppercase">
           {stage === 'holding' ? 'TOPOLOGY STABILIZED // SUBDUED AMBIENCE' : `CALIBRATING SUBDUED SYNAPSES // ${progress}%`}

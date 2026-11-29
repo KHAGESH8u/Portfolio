@@ -219,7 +219,7 @@ export const BootSequenceV3: React.FC<BootSequenceV3Props> = ({ onComplete }) =>
         className="mt-8 text-center pointer-events-none z-10"
       >
         <div className="font-mono text-sm tracking-[0.3em] text-purple-300 uppercase font-bold mb-1 drop-shadow-[0_0_15px_rgba(168,85,247,0.7)]">
-          {isDecrypted ? 'V3.1 // NEON VIOLET SIGNATURE [K] ONLINE' : 'DECRYPTING CIPHER MATRIX...'}
+          {isDecrypted ? 'NEURAL VIOLET SIGNATURE [K] ONLINE' : 'DECRYPTING CIPHER MATRIX...'}
         </div>
         <div className="text-[10px] font-mono tracking-widest text-purple-400/80 uppercase">
           CYBERNETIC AI ARCHITECTURE // {progress}%

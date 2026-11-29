@@ -10,7 +10,7 @@ const BIO_TERMINAL_LOGS = [
   'WEAVING CYBER-VINES & BIO-DIGITAL TENDRILLARY MESH...',
   'PROPAGATING CHLOROPHYLL TRUNK INTO MONOGRAM [K]...',
   'SPLICING TOXIC EMERALD VEIN NETWORK (100% VIABILITY)...',
-  'SYSTEM V5.1 // BIO-DIGITAL SIGNATURE [K] ONLINE.'
+  'SYNCHRONIZING BIO-DIGITAL INTERFACE [K]'
 ];
 
 export const BootSequenceV6: React.FC<BootSequenceV6Props> = ({ onComplete }) => {
@@ -190,7 +190,7 @@ export const BootSequenceV6: React.FC<BootSequenceV6Props> = ({ onComplete }) =>
         </div>
         <div className="text-sm font-mono font-bold tracking-[0.2em] text-emerald-200">
           <span className="drop-shadow-[0_0_12px_rgba(52,211,153,0.7)]">
-            {isFormed ? 'V5.1 // VOLCANIC IVY SIGNATURE [K] ONLINE' : 'WEAVING CYBER-VINES INTO MONOGRAM...'}
+            {isFormed ? 'BIO-DIGITAL SIGNATURE [K] ONLINE' : 'WEAVING CYBER-VINES INTO MONOGRAM...'}
           </span>
         </div>
 

@@ -42,6 +42,8 @@ export const HeroSectionV4: React.FC = () => {
                     alt={HERO_DATA.name}
                     className="w-full h-full object-cover object-top filter contrast-[105%] hover:contrast-[115%] transition-all duration-700"
                     loading="eager"
+                    decoding="sync"
+                    fetchPriority="high"
                   />
                   {/* Subtle deep teal vignette overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#021b1b] via-transparent to-transparent pointer-events-none" />

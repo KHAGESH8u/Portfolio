@@ -41,6 +41,8 @@ export const HeroSectionV6: React.FC = () => {
                     alt={HERO_DATA.name}
                     className="w-full h-full object-cover object-top filter grayscale-[30%] contrast-[115%] hover:grayscale-0 transition-all duration-700"
                     loading="eager"
+                    decoding="sync"
+                    fetchPriority="high"
                   />
                   {/* Volcanic vignette overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
