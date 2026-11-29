@@ -131,60 +131,60 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: "mystica",
-    title: "MYSTICA // PALMISTRY & TAROT AI",
-    subtitle: "2026 | Full-Stack",
+    title: "Mystica — Palmistry & Tarot AI",
+    subtitle: "FULL-STACK",
     description: "Engineered a full-stack platform providing automated palm and tarot readings from user-uploaded images. Trained a custom U-Net computer vision model to extract specific palm features. Integrated the AI pipeline with a FastAPI backend and Next.js frontend.",
-    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
     tags: ["Python", "FastAPI", "Next.js", "Keras"],
     metrics: [
-      { label: "Year", value: "2026" },
-      { label: "Category", value: "Full-Stack" },
-      { label: "Vision Model", value: "Custom U-Net" }
+      { label: "Vision Model", value: "Custom U-Net" },
+      { label: "Backend API", value: "FastAPI" },
+      { label: "Frontend", value: "Next.js" }
     ],
     githubUrl: "https://github.com/KHAGESH8u",
     liveUrl: "https://github.com/KHAGESH8u"
   },
   {
     id: "tracezero",
-    title: "TRACEZERO // SANITIZATION ENGINE",
-    subtitle: "2026 | Desktop App",
+    title: "TraceZero — Sanitization Engine",
+    subtitle: "DESKTOP APP",
     description: "Developed an application to identify and remove hidden metadata from files. Implemented GUI and CLI interfaces. Automated report generation, file scanning, and folder-monitoring workflows.",
     image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1200&q=80",
     tags: ["Java", "JavaFX"],
     metrics: [
-      { label: "Year", value: "2026" },
-      { label: "Category", value: "Desktop App" },
-      { label: "Interfaces", value: "GUI & CLI" }
+      { label: "Interface", value: "CLI & GUI" },
+      { label: "Runtime", value: "Java / JavaFX" },
+      { label: "Workflow", value: "Auto-Sanitize" }
     ],
     githubUrl: "https://github.com/KHAGESH8u",
     liveUrl: "https://github.com/KHAGESH8u"
   },
   {
     id: "safeflow",
-    title: "SAFEFLOW // HYBRID AI WAF",
-    subtitle: "2025 | Microservices",
+    title: "SafeFlow — Hybrid AI WAF",
+    subtitle: "MICROSERVICES",
     description: "Built an AI-powered web application firewall for anomaly detection and network traffic analysis. Designed a modular microservice architecture and a real-time monitoring dashboard.",
-    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
     tags: ["Python", "Node.js", "React", "SQLite"],
     metrics: [
-      { label: "Year", value: "2025" },
-      { label: "Category", value: "Microservices" },
-      { label: "Focus", value: "Anomaly Detection" }
+      { label: "Detection", value: "Anomaly Engine" },
+      { label: "Architecture", value: "Microservices" },
+      { label: "Monitoring", value: "Live Dashboard" }
     ],
     githubUrl: "https://github.com/KHAGESH8u",
     liveUrl: "https://github.com/KHAGESH8u"
   },
   {
     id: "feargo",
-    title: "FEARGO // STUDENT PLATFORM",
-    subtitle: "2025 | Mobile App",
+    title: "FearGo — Student Platform",
+    subtitle: "MOBILE APP",
     description: "Developed a six-screen mobile application for anonymous student-teacher communication. Implemented authentication, role-based access control, polling, and reporting.",
     image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
     tags: ["React Native", "Expo", "Supabase"],
     metrics: [
-      { label: "Year", value: "2025" },
-      { label: "Category", value: "Mobile App" },
-      { label: "Scope", value: "6-Screen RBAC" }
+      { label: "Access", value: "Role-Based Auth" },
+      { label: "Scope", value: "6-Screen App" },
+      { label: "Backend", value: "Supabase" }
     ],
     githubUrl: "https://github.com/KHAGESH8u",
     liveUrl: "https://github.com/KHAGESH8u"

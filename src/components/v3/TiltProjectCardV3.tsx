@@ -108,7 +108,7 @@ export const TiltProjectCardV3: React.FC<TiltProjectCardV3Props> = ({ project, i
             <div className="relative aspect-[16/10] overflow-hidden bg-black/80">
               <img
                 src={project.image}
-                alt={project.subtitle}
+                alt={project.title}
                 className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 loading="lazy"
               />
@@ -121,14 +121,14 @@ export const TiltProjectCardV3: React.FC<TiltProjectCardV3Props> = ({ project, i
             <span className="text-[10px] font-mono tracking-widest text-purple-400 uppercase">
               EXHIBIT NO. 0{index + 1}
             </span>
-            <span className="text-[10px] font-serif tracking-widest px-2.5 py-0.5 rounded-full bg-purple-950/60 border border-purple-500/20 text-purple-200">
-              {project.title}
+            <span className="text-[10px] font-mono tracking-widest px-2.5 py-0.5 rounded-full bg-purple-950/60 border border-purple-500/20 text-purple-300 uppercase">
+              {project.subtitle}
             </span>
           </div>
 
           {/* Project Title */}
-          <h3 className="font-serif text-2xl font-normal text-white group-hover:text-purple-200 transition-colors">
-            {project.subtitle}
+          <h3 className="font-serif text-xl sm:text-2xl font-normal text-white group-hover:text-purple-200 transition-colors">
+            {project.title}
           </h3>
 
           {/* Project Narrative Description */}

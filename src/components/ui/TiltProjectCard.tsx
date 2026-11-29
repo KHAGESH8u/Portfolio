@@ -91,8 +91,8 @@ export const TiltProjectCard: React.FC<TiltProjectCardProps> = ({ project, index
           <div className="flex items-center justify-between mb-5 z-10">
             <div className="flex items-center space-x-2">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-              <span className="text-xs font-mono font-semibold tracking-wider text-cyan-400 uppercase">
-                {project.title}
+              <span className="text-[11px] font-mono font-semibold tracking-widest text-cyan-400/90 uppercase">
+                {project.subtitle}
               </span>
             </div>
 
@@ -143,7 +143,7 @@ export const TiltProjectCard: React.FC<TiltProjectCardProps> = ({ project, index
             <div className="relative aspect-[16/10] overflow-hidden bg-slate-950">
               <img
                 src={project.image}
-                alt={project.subtitle}
+                alt={project.title}
                 className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 loading="lazy"
               />
@@ -154,8 +154,8 @@ export const TiltProjectCard: React.FC<TiltProjectCardProps> = ({ project, index
 
           {/* Project Title and Description */}
           <div className="mb-4">
-            <h3 className="text-xl font-bold tracking-tight text-white group-hover:text-cyan-300 transition-colors duration-300 flex items-center justify-between">
-              <span>{project.subtitle}</span>
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-cyan-300 transition-colors duration-300 flex items-center justify-between">
+              <span>{project.title}</span>
               <ArrowUpRight className="w-5 h-5 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
             </h3>
             <p className="mt-2.5 text-sm text-slate-400 line-clamp-3 leading-relaxed font-normal">

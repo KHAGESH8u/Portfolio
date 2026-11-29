@@ -90,8 +90,8 @@ export const TiltProjectCardV2: React.FC<TiltProjectCardV2Props> = ({ project, i
           <div className="flex items-center justify-between mb-5 z-10">
             <div className="flex items-center space-x-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#e5c158]" />
-              <span className="text-xs font-serif tracking-[0.2em] text-[#eed98d] uppercase">
-                {project.title}
+              <span className="text-[11px] font-mono tracking-[0.2em] text-[#d4af37] uppercase">
+                {project.subtitle}
               </span>
             </div>
 
@@ -141,7 +141,7 @@ export const TiltProjectCardV2: React.FC<TiltProjectCardV2Props> = ({ project, i
             <div className="relative aspect-[16/10] overflow-hidden bg-[#07020d]">
               <img
                 src={project.image}
-                alt={project.subtitle}
+                alt={project.title}
                 className="w-full h-full object-cover object-top filter contrast-[105%] group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                 loading="lazy"
               />
@@ -152,7 +152,7 @@ export const TiltProjectCardV2: React.FC<TiltProjectCardV2Props> = ({ project, i
           {/* Title & Description */}
           <div className="mb-4">
             <h3 className="font-serif text-xl sm:text-2xl font-normal text-white group-hover:text-[#eed98d] transition-colors duration-300 flex items-center justify-between">
-              <span>{project.subtitle}</span>
+              <span>{project.title}</span>
               <ArrowUpRight className="w-5 h-5 text-[#d4af37] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
             </h3>
             <p className="mt-2.5 text-sm text-slate-300 font-light leading-relaxed font-sans">
